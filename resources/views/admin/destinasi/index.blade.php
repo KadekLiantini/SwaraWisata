@@ -298,11 +298,10 @@
 
         {{-- TABEL DESTINASI --}}
         <div id="daftar-destinasi-container" class="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
+            <div class="w-full min-w-0 overflow-x-auto">
 
-            {{-- Isi tabel --}}
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[900px] table-fixed text-left">
-
+                {{-- Isi tabel --}}
+                <table class="w-full min-w-[900px] text-left">
                     <colgroup>
                         <col style="width: 7%">
                         <col style="width: 21%">
@@ -438,34 +437,54 @@
 
 
                                 {{-- Aksi --}}
-                                <td class="px-2 py-3">
-                                    <div class="flex items-center justify-center gap-2">
-                                        <x-button
-                                            :href="route('admin.destinasi.edit', ['id_destinasi' => $item->id_destinasi])"
-                                            variant="ghost"
-                                            size="sm"
+                                <td class="whitespace-nowrap px-4 py-4">
+                                    <div class="flex items-center justify-end gap-2.5">
+                                        {{-- Edit --}}
+                                        <a
+                                            href="{{ route('admin.destinasi.edit', ['id_destinasi' => $item->id_destinasi]) }}"
+                                            class="text-xs font-semibold text-primary transition hover:text-primary-hover hover:underline"
                                         >
                                             Edit
-                                        </x-button>
+                                        </a>
 
+                                        {{-- Buat Akun --}}
+                                        @if (! $item->pengelola)
+                                            <a
+                                                href="{{ route('admin.pengelola.index', ['terbitkan' => 1, 'id_destinasi' => $item->id_destinasi]) }}"
+                                                class="inline-flex h-[38px] items-center justify-center gap-1.5 rounded-lg bg-secondary px-2.5 text-[11px] font-semibold leading-tight text-secondary-ink transition hover:bg-secondary/90"
+                                            >
+                                                <x-icon name="person_add" size="16" class="shrink-0" />
+                                                <span class="text-left">Buat<br>Akun</span>
+                                            </a>
+                                        @endif
+
+                                        {{-- Nonaktifkan / Aktifkan --}}
                                         <form
                                             method="POST"
                                             action="{{ route('admin.destinasi.status', ['id_destinasi' => $item->id_destinasi]) }}"
                                             data-form-status="1"
                                             data-nama="{{ $item->nama }}"
                                             data-aksi="{{ $item->is_active ? 'menonaktifkan' : 'mengaktifkan' }}"
+                                            class="inline-flex"
                                         >
                                             @csrf
                                             @method('PATCH')
 
-                                            <x-button
-                                                type="submit"
-                                                :variant="$item->is_active ? 'outline' : 'primary'"
-                                                size="sm"
-                                                class="min-w-[116px] justify-center whitespace-nowrap"
-                                            >
-                                                {{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
-                                            </x-button>
+                                            @if ($item->is_active)
+                                                <button
+                                                    type="submit"
+                                                    class="inline-flex h-[38px] min-w-[104px] items-center justify-center rounded-lg border border-line bg-white px-3 text-xs font-semibold text-primary transition hover:border-primary/40 hover:bg-soft"
+                                                >
+                                                    Nonaktifkan
+                                                </button>
+                                            @else
+                                                <button
+                                                    type="submit"
+                                                    class="inline-flex h-[38px] min-w-[104px] items-center justify-center rounded-lg bg-primary px-3 text-xs font-semibold text-white transition hover:bg-primary-hover"
+                                                >
+                                                    Aktifkan
+                                                </button>
+                                            @endif
                                         </form>
                                     </div>
                                 </td>
@@ -488,7 +507,6 @@
                     </tbody>
                 </table>
             </div>
-
 
             {{-- FOOTER DAN PAGINATION --}}
             <div class="flex flex-col gap-3 border-t border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">

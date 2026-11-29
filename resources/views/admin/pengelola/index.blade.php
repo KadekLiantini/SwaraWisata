@@ -405,7 +405,7 @@
                                 value="{{ $dest->id_destinasi }}"
                                 data-nama="{{ $dest->nama }}"
                                 data-kabupaten="{{ $kab ?? '' }}"
-                                @selected((string) old('id_destinasi') === (string) $dest->id_destinasi)
+                                @selected((string) old('id_destinasi', request('destinasi', '')) === (string) $dest->id_destinasi)
                             >
                                 {{ $dest->nama }}{{ $wilayahText ? ' - ' . $wilayahText : '' }}
                             </option>
@@ -1159,13 +1159,24 @@ Destinasi: -</pre>
 
             // Auto-buka modal jika dipicu dari ?terbitkan=1 atau validasi gagal
             @if ($bukaModalTambah)
-                if (inputTambahPass && !inputTambahPass.value.trim()) {
-                    inputTambahPass.value = buatSandiAcak('');
+                if (selectTambahDest && selectTambahDest.value) {
+                    selectTambahDest.dispatchEvent(new Event('change'));
+                } else {
+                    if (inputTambahPass && !inputTambahPass.value.trim()) {
+                        inputTambahPass.value = buatSandiAcak('');
+                    }
+                    perbaruiPreviewTambah();
                 }
-                perbaruiPreviewTambah();
                 bukaDialog(modalTambah);
             @elseif ($editErrorId > 0)
-                bukaDialog(modalEdit);
+                const tombolEditError = document.querySelector('[data-buka-edit][data-id="{{ $editErrorId }}"]');
+                if (tombolEditError) {
+                    bukaModalEditDariData({
+                        ...tombolEditError.dataset,
+                        username: @js(old('username', '')),
+                        destinasiId: @js((string) old('id_destinasi', '')),
+                    });
+                }
             @endif
         });
     </script>

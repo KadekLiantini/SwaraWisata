@@ -155,7 +155,7 @@
                     </div>
                 </div>
 
-                <x-button :href="route('admin.pengelola.index', ['tambah' => 1])" variant="outline" size="sm" class="w-full shrink-0 justify-center bg-white! text-[#6b4a12]! ring-[#e2d4bd]! shadow-xs! hover:bg-[#faf5ec]! sm:w-auto">
+                <x-button :href="route('admin.pengelola.index', ['terbitkan' => 1])" variant="outline" size="sm" class="w-full shrink-0 justify-center bg-white! text-[#6b4a12]! ring-[#e2d4bd]! shadow-xs! hover:bg-[#faf5ec]! sm:w-auto">
                     Terbitkan Akun
                 </x-button>
             </div>
