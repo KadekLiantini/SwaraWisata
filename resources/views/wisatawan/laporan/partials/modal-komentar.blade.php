@@ -7,7 +7,7 @@
 
         {{-- Header --}}
         <div class="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-4">
-            <div>
+            <div class="min-w-0">
                 <h2 class="flex items-center gap-2 font-heading text-lg font-bold text-ink">
                     <x-icon name="forum" size="22" class="shrink-0 text-primary" />
                     Ruang Tanggapan & Komentar Penanganan
@@ -23,7 +23,7 @@
                 type="button"
                 data-tutup-komentar
                 aria-label="Tutup modal"
-                class="rounded-lg p-2 text-subtle transition hover:bg-soft"
+                class="rounded-lg p-2 text-subtle transition hover:bg-soft cursor-pointer"
             >
                 <x-icon name="close" size="20" />
             </button>
@@ -79,12 +79,12 @@
                     <button
                         type="button"
                         data-tutup-komentar
-                        class="rounded-xl bg-soft-blue px-4 py-2 text-sm font-semibold text-ink transition hover:opacity-80"
+                        class="rounded-xl bg-soft-blue px-4 py-2 text-sm font-semibold text-ink transition hover:opacity-80 cursor-pointer"
                     >
                         Batal
                     </button>
 
-                    <x-button type="submit" size="md" icon="send">
+                    <x-button  type="submit" size="md" icon-left="send" class="cursor-pointer">
                         Kirim Komentar
                     </x-button>
                 </div>
