@@ -3,7 +3,7 @@
     <div class="space-y-6">
 
         {{-- Header halaman --}}
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div class="flex flex-col justify-between gap-3 xl:flex-row xl:items-center">
             <div>
                 <h1 class="text-2xl font-bold text-ink">
                     Daftar Laporan Kerusakan Destinasi
@@ -22,7 +22,7 @@
         </div>
         
         {{-- Kartu ringkasan laporan --}}
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
 
             {{-- Perlu Ditinjau Segera --}}
             <div class="rounded-xl bg-white p-5 shadow-md">
@@ -111,12 +111,11 @@
     </div>
 
     {{-- Form pencarian dan filter --}}
-    {{-- Form pencarian dan filter --}}
 <form
     id="filter-laporan"
     action="{{ route('pengelola.laporan.index') }}"
     method="GET"
-    class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+    class="mt-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between"
 >
     {{-- Pencarian judul, ID, atau pelapor --}}
     <div class="relative w-full sm:max-w-[360px]">
@@ -136,13 +135,13 @@
     </div>
 
     {{-- Dropdown filter --}}
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
 
         {{-- Filter status --}}
         <div class="relative min-w-[155px]">
             <select
                 name="filter"
-                onchange="this.form.submit()"
+                onchange="this.form.requestSubmit()"
                 class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
             >
                 <option value="semua" @selected($filter === 'semua')>
@@ -169,7 +168,7 @@
         <div class="relative min-w-[155px]">
             <select
                 name="kategori"
-                onchange="this.form.submit()"
+                onchange="this.form.requestSubmit()"
                 class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
             >
                 <option value="">Semua Kategori</option>
@@ -194,7 +193,7 @@
         <div class="relative min-w-[115px]">
             <select
                 name="sort"
-                onchange="this.form.submit()"
+                onchange="this.form.requestSubmit()"
                 class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
             >
                 <option value="terbaru" @selected($sort === 'terbaru')>
@@ -407,7 +406,7 @@
     </div>
 
     {{-- Footer jumlah laporan dan pagination --}}
-    <div class="flex flex-col justify-between gap-4 px-3 py-5 sm:flex-row sm:items-center">
+    <div class="flex flex-col justify-between gap-3 px-3 py-4 xl:flex-row xl:items-center xl:gap-4">
 
         <p class="text-sm text-muted">
             Menampilkan
@@ -429,7 +428,7 @@
                 $endPage = min($lastPage, $currentPage + 2);
             @endphp
 
-            <nav class="flex items-center gap-2" aria-label="Pagination">
+            <nav class="flex items-center gap-2" aria-label="Pagination" data-simpan-scroll>
 
                 {{-- Halaman sebelumnya --}}
                 <a
@@ -507,6 +506,41 @@
     document.addEventListener('DOMContentLoaded', function () {
         const form = document.getElementById('filter-laporan');
         const search = document.getElementById('search-laporan');
+
+        const scrollKey = 'filterLaporanScrollY';
+
+        // Simpan posisi scroll sebelum form melakukan reload
+        if (form) {
+            form.addEventListener('submit', function () {
+                sessionStorage.setItem(scrollKey, window.scrollY);
+            });
+        }
+
+        // Simpan posisi scroll saat link detail atau pagination diklik
+        document.addEventListener('click', function (event) {
+            const link = event.target.closest(
+                'a[data-simpan-scroll], [data-simpan-scroll] a'
+            );
+
+            if (!link || link.getAttribute('aria-disabled') === 'true') {
+                return;
+            }
+
+            sessionStorage.setItem(scrollKey, window.scrollY);
+        });
+
+        // Pulihkan posisi scroll setelah halaman dimuat atau dikunjungi kembali
+        window.addEventListener('pageshow', function () {
+            const savedScrollY = sessionStorage.getItem(scrollKey);
+
+            if (savedScrollY !== null) {
+                sessionStorage.removeItem(scrollKey);
+
+                requestAnimationFrame(function () {
+                    window.scrollTo(0, Number(savedScrollY));
+                });
+            }
+        });
 
         if (!form || !search) return;
 
