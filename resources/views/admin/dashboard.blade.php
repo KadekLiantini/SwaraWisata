@@ -63,13 +63,13 @@
     @endphp
 
     {{-- Empat statistik utama --}}
-    <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="mt-5 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
         @foreach ($kartuStatistik as $kartu)
             <x-card
                 padding="md"
                 @class([
                     'relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line shadow-[0_1px_3px_rgba(15,23,42,0.03)]',
-                    'self-start' => $kartu['kompak'],
+                    'py-5' => $kartu['kompak'],
                     'min-h-[140px]' => ! $kartu['kompak'],
                 ])
             >
@@ -97,13 +97,13 @@
 
                 <div @class([
                     'flex flex-wrap items-baseline gap-x-2 gap-y-1',
-                    'pt-1' => $kartu['kompak'],
+                    'pt-0.5' => $kartu['kompak'],
                     'mt-6' => ! $kartu['kompak'],
                 ])>
                     <span class="font-heading text-[34px] sm:text-[36px] leading-none font-bold tracking-tight tabular-nums {{ $kartu['warna'] }}">
                         {{ $kartu['angka'] }}
                     </span>
-                    <span class="font-heading text-[15px] leading-5 font-semibold {{ $kartu['warna'] }}">
+                    <span class="font-heading text-[14px] leading-5 font-semibold {{ $kartu['warna'] }}">
                         {{ $kartu['keterangan'] }}
                     </span>
                 </div>
@@ -155,7 +155,7 @@
                     </div>
                 </div>
 
-                <x-button :href="route('admin.pengelola.terbitkan')" variant="outline" size="sm" class="w-full shrink-0 justify-center bg-white! text-[#6b4a12]! ring-[#e2d4bd]! shadow-xs! hover:bg-[#faf5ec]! sm:w-auto">
+                <x-button :href="route('admin.pengelola.index', ['tambah' => 1])" variant="outline" size="sm" class="w-full shrink-0 justify-center bg-white! text-[#6b4a12]! ring-[#e2d4bd]! shadow-xs! hover:bg-[#faf5ec]! sm:w-auto">
                     Terbitkan Akun
                 </x-button>
             </div>
@@ -194,8 +194,8 @@
             </div>
         @else
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[900px] text-left text-sm">
-                    <thead class="bg-soft-blue/60 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+                <table class="w-full min-w-[920px] text-left text-sm">
+                    <thead class="border-b border-line bg-soft text-[11px] font-bold uppercase tracking-wider text-muted">
                         <tr>
                             <th scope="col" class="px-5 py-3.5 sm:pl-6">Nama Lokasi Usulan</th>
                             <th scope="col" class="px-5 py-3.5">Wilayah</th>
@@ -203,20 +203,22 @@
                             <th scope="col" class="px-5 py-3.5">Diajukan Oleh</th>
                             <th scope="col" class="px-5 py-3.5">Tanggal</th>
                             <th scope="col" class="px-5 py-3.5">Status</th>
-                            <th scope="col" class="px-5 py-3.5 text-center sm:pr-6">Aksi</th>
+                            <th scope="col" class="px-5 py-3.5 text-right sm:pr-6">Aksi Otoritas</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-line">
                         @foreach ($pengajuanMenunggu as $pengajuan)
-                            <tr class="transition hover:bg-soft-blue/25">
+                            <tr class="transition hover:bg-soft/50">
                                 <td class="px-5 py-4 sm:pl-6">
                                     <div class="flex items-center gap-3">
-                                        <span class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-soft-blue/70 text-primary">
-                                            <x-icon name="forest" size="16" />
+                                        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-soft-blue/70 text-primary">
+                                            <x-icon name="forest" size="18" />
                                         </span>
                                         <div class="min-w-0">
                                             <p class="font-semibold text-ink">{{ $pengajuan->nama_lokasi }}</p>
-                                            <p class="mt-0.5 text-[11px] tabular-nums text-muted">#{{ $pengajuan->id_pengajuan }}</p>
+                                            <p class="mt-0.5 text-[11px] tabular-nums text-muted">
+                                                {{ $pengajuan->kategoriWisata?->nama ?? 'Usulan Baru' }} &bull; #{{ $pengajuan->id_pengajuan }}
+                                            </p>
                                         </div>
                                     </div>
                                 </td>
@@ -245,14 +247,14 @@
                                 <td class="px-5 py-4">
                                     <x-status-badge :status="$pengajuan->status" size="sm" />
                                 </td>
-                                <td class="px-5 py-4 text-center sm:pr-6">
+                                <td class="px-5 py-4 text-right sm:pr-6">
                                     <a
-                                        href="{{ route('admin.pengajuan.show', ['pengajuan' => $pengajuan->id_pengajuan]) }}"
-                                        class="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-white shadow-xs transition hover:bg-primary-hover"
-                                        title="Lihat detail pengajuan"
-                                        aria-label="Lihat detail pengajuan {{ $pengajuan->nama_lokasi }}"
+                                        href="{{ route('admin.pengajuan.index', ['verifikasi' => $pengajuan->id_pengajuan]) }}"
+                                        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-primary-hover"
+                                        title="Periksa dan putuskan pengajuan {{ $pengajuan->nama_lokasi }}"
                                     >
-                                        <x-icon name="visibility" size="16" />
+                                        <x-icon name="visibility" size="15" />
+                                        <span>Periksa &amp; Putuskan</span>
                                     </a>
                                 </td>
                             </tr>
