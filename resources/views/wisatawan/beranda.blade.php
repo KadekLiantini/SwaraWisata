@@ -23,7 +23,12 @@
                         <span class="font-heading text-4xl font-bold text-ink">{{ $totalLaporan }}</span>
                         <span class="mb-1 text-xs text-muted">Laporan</span>
                     </div>
-                    <span class="text-xs font-semibold text-primary">Buka riwayat audit →</span>
+                    <a
+                        href="{{ route('wisatawan.profil', ['tab' => 'laporan']) }}#riwayat"
+                        class="text-xs font-semibold text-primary hover:underline"
+                    >
+                        Buka riwayat audit →
+                    </a>
                 </x-card>
 
                 <x-card padding="md">
@@ -174,7 +179,7 @@
                                     </p>
 
                                     <div class="mt-auto flex items-center justify-between gap-2 pt-4">
-                                        <span class="flex items-center gap-1 rounded-md bg-soft-strong px-2 py-1 text-xs font-semibold text-ink">
+                                        <span class="flex items-center gap-1 rounded-md bg-soft-strong px-2 py-1 text-xs font-semibold text-muted">
                                             <x-icon name="warning" size="14" />
                                             {{ $item->laporan_count }} Laporan Aktif
                                         </span>
@@ -296,16 +301,29 @@
                     <div class="mt-4 space-y-3">
                         @forelse ($pembaruan as $update)
                             <div class="rounded-lg bg-soft p-3">
-                                @if ($update->jenis_tindakan === 'penyelesaian')
-                                    <span class="inline-flex rounded-full bg-mint px-2 py-1 text-xs font-semibold text-primary">
-                                        ● Selesai
-                                    </span>
-                                @else
-                                    <span class="inline-flex rounded-full bg-secondary/30 px-2 py-1 text-xs font-semibold text-secondary-ink">
-                                        ● Ditindaklanjuti
-                                    </span>
-                                @endif
 
+                                {{-- Status dan waktu pembaruan --}}
+                                <div class="flex items-center justify-between gap-2">
+                                    @if ($update->jenis_tindakan === 'penyelesaian')
+                                        <span class="inline-flex rounded-full bg-mint px-2 py-1 text-xs font-semibold text-primary">
+                                            ● Selesai
+                                        </span>
+                                    @elseif ($update->jenis_tindakan === 'dilihat')
+                                        <span class="inline-flex rounded-full bg-soft-strong px-2 py-1 text-xs font-semibold text-muted">
+                                            ● Dilihat
+                                        </span>
+                                    @else
+                                        <span class="inline-flex rounded-full bg-secondary/30 px-2 py-1 text-xs font-semibold text-secondary-ink">
+                                            ● Ditindaklanjuti
+                                        </span>
+                                    @endif
+
+                                    <span class="shrink-0 text-xs text-subtle">
+                                        {{ $update->created_at?->diffForHumans() }}
+                                    </span>
+                                </div>
+
+                                {{-- Informasi laporan --}}
                                 <h3 class="mt-2 text-sm font-bold text-ink">
                                     {{ $update->laporan?->judul ?? 'Laporan' }}
                                 </h3>
@@ -314,12 +332,25 @@
                                     {{ $update->deskripsi ?: 'Pengelola telah memberikan pembaruan pada laporan Anda.' }}
                                 </p>
 
-                                <div class="mt-2 flex items-center justify-between gap-2 text-xs text-subtle">
-                                    <span class="flex items-center gap-1">
+                                {{-- Lokasi dan tautan detail --}}
+                                <div class="mt-2 flex items-center justify-between gap-2">
+                                    <span class="flex min-w-0 items-center gap-1 text-xs text-subtle">
                                         <x-icon name="location_on" size="13" />
-                                        {{ $update->laporan?->destinasi?->nama ?? '-' }}
+                                        <span class="truncate">
+                                            {{ $update->laporan?->destinasi?->nama ?? '-' }}
+                                        </span>
                                     </span>
-                                    <span>{{ $update->created_at?->diffForHumans() }}</span>
+
+                                    <a
+                                        href="{{ route('laporan.show', $update->laporan->id_laporan) }}"
+                                        class="shrink-0 text-xs font-semibold text-primary hover:underline"
+                                    >
+                                        @if ($update->jenis_tindakan === 'penyelesaian')
+                                            Lihat Foto Solusi →
+                                        @else
+                                            Periksa Detail →
+                                        @endif
+                                    </a>
                                 </div>
                             </div>
                         @empty
