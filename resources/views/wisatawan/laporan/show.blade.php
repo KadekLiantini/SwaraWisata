@@ -313,7 +313,7 @@
                                 <button
                                     type="submit"
                                     @disabled(!($laporanSaya && $bolehDiubah))
-                                    class="inline-flex items-center gap-1.5 rounded-lg bg-danger px-3.5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-90 disabled:cursor-not-allowed disabled:text-[#8d99ac] disabled:hover:translate-y-0 disabled:hover:brightness-100"
+                                    class="inline-flex items-center gap-1.5 rounded-lg bg-danger px-3.5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-90 disabled:cursor-not-allowed disabled:text-[#8d99ac]"
                                 >
                                     @if ($laporanSaya && $bolehDiubah)
                                         <x-icon name="delete" size="17" />
@@ -436,29 +436,43 @@
                             <x-icon name="build" size="17" />
                         </span>
 
+                        @php
+                            $riwayatTindakLanjutTerakhir = $riwayatTindakLanjut->last();
+                        @endphp
+
                         <div class="flex items-start justify-between gap-2">
                             <h3 class="font-heading text-[17px] font-medium leading-6 text-[#111c2d]">
                                 3. Ditindaklanjuti
                             </h3>
 
-                            <div class="flex flex-wrap justify-end gap-1.5">
-                                @if ($jumlahKomentar > 0)
-                                    <span class="inline-flex items-center gap-1 rounded-md bg-[#e7eeff] px-2.5 py-0.5 text-[11px] font-semibold leading-4 text-[#005f49]">
-                                        <x-icon name="chat_bubble" size="13" />
-                                        {{ $jumlahKomentar }} Komentar
-                                    </span>
+                            <div class="flex flex-wrap items-center justify-end gap-1.5">
+                                @if ($riwayatTindakLanjutTerakhir)
+                                    <button
+                                        type="button"
+                                        data-buka-komentar
+                                        data-komentar-action="{{ route('laporan.komentar.store', [
+                                            'laporan' => $laporan->id_laporan,
+                                            'riwayat' => $riwayatTindakLanjutTerakhir->id_riwayat,
+                                        ]) }}"
+                                        data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Ditindaklanjuti ({{ $riwayatTindakLanjutTerakhir->deskripsi }})"
+                                        data-komentar-template="komentar-template-{{ $riwayatTindakLanjutTerakhir->id_riwayat }}"
+                                        class="inline-flex items-center gap-1 rounded-md bg-[#ecfbf5] px-2.5 py-1 text-[11px] font-semibold text-[#005f49] transition hover:bg-[#d8f5e9]"
+                                    >
+                                        <x-icon name="chat" size="14" />
+                                        Komentar
+                                    </button>
                                 @endif
 
                                 @if ($riwayatPenyelesaian)
-                                    <span class="rounded-md bg-[#98f4d3] px-2.5 py-0.5 text-[11px] font-semibold leading-4 text-[#00513e]">
+                                    <span class="rounded-md bg-[#98f4d3] px-2.5 py-0.5 text-[11px] font-semibold text-[#00513e]">
                                         Selesai
                                     </span>
                                 @elseif ($riwayatTindakLanjut->isNotEmpty())
-                                    <span class="rounded-md bg-[#ffddb8] px-2.5 py-0.5 text-[11px] font-semibold leading-4 text-[#653e00]">
+                                    <span class="rounded-md bg-[#ffddb8] px-2.5 py-0.5 text-[11px] font-semibold text-[#653e00]">
                                         Tahap Terkini
                                     </span>
                                 @else
-                                    <span class="rounded-md bg-[#dee8ff] px-2.5 py-0.5 text-[11px] font-semibold leading-4 text-[#6e7a74]">
+                                    <span class="rounded-md bg-[#dee8ff] px-2.5 py-0.5 text-[11px] font-semibold text-[#6e7a74]">
                                         Menunggu
                                     </span>
                                 @endif
@@ -470,30 +484,6 @@
                                 <p class="{{ $loop->first ? 'mb-1.5' : 'mt-3 mb-1.5' }} text-[11px] font-medium leading-4 text-[#6e7a74]">
                                     {{ $riwayat->created_at?->format('d M Y, H:i') }}
                                 </p>
-
-                                <p class="text-sm leading-5 text-[#111c2d]">
-                                    {{ $riwayat->deskripsi }}
-                                </p>
-
-                                {{-- Tombol komentar --}}
-                                <div class="mt-2 flex justify-end">
-                                    <button
-                                        type="button"
-                                        data-buka-komentar
-                                        data-komentar-action="{{ route('laporan.komentar.store', [
-                                            'laporan' => $laporan->id_laporan,
-                                            'riwayat' => $riwayat->id_riwayat,
-                                        ]) }}"
-                                        data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Ditindaklanjuti ({{ $riwayat->deskripsi }})"
-                                        data-komentar-template="komentar-template-{{ $riwayat->id_riwayat }}"
-                                        aria-label="Beri komentar"
-                                        title="Beri komentar"
-                                        class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-primary transition hover:bg-soft"
-                                    >
-                                        <x-icon name="chat" size="17" />
-                                        Beri Komentar
-                                    </button>
-                                </div>
 
                                 {{-- Template diskusi --}}
                                 <template id="komentar-template-{{ $riwayat->id_riwayat }}">
@@ -588,17 +578,20 @@
 
                                                 <div class="grid grid-cols-2 gap-1">
                                                     @foreach ($riwayat->foto as $foto)
-                                                        <a
-                                                            href="{{ $foto->url }}"
-                                                            target="_blank"
-                                                            class="block h-[90px] overflow-hidden rounded-md"
+                                                        <button
+                                                            type="button"
+                                                            data-perbesar-foto
+                                                            data-foto-url="{{ $foto->url }}"
+                                                            data-keterangan-foto="Dokumentasi progres penanganan"
+                                                            aria-label="Perbesar foto dokumentasi progres"
+                                                            class="block h-[90px] w-full overflow-hidden rounded-md"
                                                         >
                                                             <img
                                                                 src="{{ $foto->url }}"
                                                                 alt="Dokumentasi progres penanganan"
                                                                 class="h-full w-full object-cover transition hover:scale-105"
                                                             >
-                                                        </a>
+                                                        </button>
                                                     @endforeach
                                                 </div>
                                             @endif
@@ -608,11 +601,14 @@
                             @endforeach
                         @else
                             <p class="text-sm leading-5 text-[#6e7a74]">
-                                Laporan belum memasuki tahap tindak lanjut oleh pengelola.
+                                @if ($riwayatPenyelesaian)
+                                    Laporan telah selesai ditangani oleh pengelola.
+                                @else
+                                    Laporan belum memasuki tahap tindak lanjut oleh pengelola.
+                                @endif
                             </p>
                         @endif
                     </li>
-
 
                             {{-- Tahap 4: Selesai --}}
                             <li class="relative pl-11">
@@ -628,10 +624,29 @@
                                         4. Selesai
                                     </h3>
 
-                                    <span class="rounded-md px-2.5 py-0.5 text-[11px] font-semibold leading-4
-                                        {{ $riwayatPenyelesaian ? 'bg-[#98f4d3] text-[#00513e]' : 'bg-[#dee8ff] text-[#6e7a74]' }}">
-                                        {{ $riwayatPenyelesaian ? 'Selesai Ditangani' : 'Menunggu' }}
-                                    </span>
+                                    <div class="flex flex-wrap items-center justify-end gap-1.5">
+                                        @if ($riwayatPenyelesaian)
+                                            <button
+                                                type="button"
+                                                data-buka-komentar
+                                                data-komentar-action="{{ route('laporan.komentar.store', [
+                                                    'laporan' => $laporan->id_laporan,
+                                                    'riwayat' => $riwayatPenyelesaian->id_riwayat,
+                                                ]) }}"
+                                                data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Penyelesaian ({{ $riwayatPenyelesaian->deskripsi }})"
+                                                data-komentar-template="komentar-template-{{ $riwayatPenyelesaian->id_riwayat }}"
+                                                class="inline-flex items-center gap-1 rounded-md bg-[#ecfbf5] px-2.5 py-1 text-[11px] font-semibold text-[#005f49] transition hover:bg-[#d8f5e9]"
+                                            >
+                                                <x-icon name="chat" size="14" />
+                                                Komentar
+                                            </button>
+                                        @endif
+
+                                        <span class="rounded-md px-2.5 py-0.5 text-[11px] font-semibold leading-4
+                                            {{ $riwayatPenyelesaian ? 'bg-[#98f4d3] text-[#00513e]' : 'bg-[#dee8ff] text-[#6e7a74]' }}">
+                                            {{ $riwayatPenyelesaian ? 'Selesai Ditangani' : 'Menunggu' }}
+                                        </span>
+                                    </div>
                                 </div>
 
                                @if ($riwayatPenyelesaian)
@@ -643,26 +658,33 @@
                                         {{ $riwayatPenyelesaian->deskripsi }}
                                     </p>
 
-                                    {{-- Tombol komentar penyelesaian --}}
-                                    <div class="mt-2 flex justify-end">
-                                        <button
-                                            type="button"
-                                            data-buka-komentar
-                                            data-komentar-action="{{ route('laporan.komentar.store', [
-                                                'laporan' => $laporan->id_laporan,
-                                                'riwayat' => $riwayatPenyelesaian->id_riwayat,
-                                            ]) }}"
-                                            data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Penyelesaian ({{ $riwayatPenyelesaian->deskripsi }})"
-                                            data-komentar-template="komentar-template-{{ $riwayatPenyelesaian->id_riwayat }}"
-                                            aria-label="Beri komentar"
-                                            title="Beri komentar"
-                                            class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-primary transition hover:bg-soft"
-                                        >
-                                            <x-icon name="chat" size="17" />
-                                            Beri Komentar
-                                        </button>
-                                    </div>
+                                {{-- Foto bukti hasil penyelesaian --}}
+                                @if ($riwayatPenyelesaian->foto->isNotEmpty())
+                                    <div class="mt-3">
+                                        <p class="mb-2 text-xs font-semibold text-[#3e4944]">
+                                            Dokumentasi Hasil Penyelesaian:
+                                        </p>
 
+                                        <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                                            @foreach ($riwayatPenyelesaian->foto as $foto)
+                                                <button
+                                                    type="button"
+                                                    data-perbesar-foto
+                                                    data-foto-url="{{ $foto->url }}"
+                                                    data-keterangan-foto="Dokumentasi hasil penyelesaian"
+                                                    aria-label="Perbesar foto hasil penyelesaian"
+                                                    class="block h-28 w-full overflow-hidden rounded-lg"
+                                                >
+                                                    <img
+                                                        src="{{ $foto->url }}"
+                                                        alt="Dokumentasi hasil penyelesaian"
+                                                        class="h-full w-full object-cover transition hover:scale-105"
+                                                    >
+                                                </button>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
                                     {{-- Template diskusi penyelesaian --}}
                                     <template id="komentar-template-{{ $riwayatPenyelesaian->id_riwayat }}">
                                         @forelse ($riwayatPenyelesaian->komentar as $komentar)
