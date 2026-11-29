@@ -68,17 +68,36 @@ class DashboardController extends Controller
         $kabupaten = Kabupaten::orderBy('nama')->get();
         $kategoriWisata = KategoriWisata::orderBy('nama')->get();
 
-        // Pembaruan laporan milik wisatawan
-        $pembaruan = RiwayatPenanganan::with([
+        // Pembaruan laporan yang sudah dilihat pengelola
+        $laporanDilihat = Laporan::with('destinasi')
+            ->where('id_akun', $akun->id_akun)
+            ->where('status', Laporan::STATUS_DILIHAT)
+            ->whereNotNull('dilihat_pada')
+            ->get()
+            ->map(fn ($laporan) => (object) [
+                'jenis_tindakan' => 'dilihat',
+                'laporan' => $laporan,
+                'deskripsi' => 'Pengelola telah melihat laporan Anda.',
+                'created_at' => $laporan->dilihat_pada,
+            ]);
+
+        // Pembaruan tindak lanjut dan penyelesaian
+        $riwayatPenanganan = RiwayatPenanganan::with([
                 'laporan.destinasi',
             ])
             ->whereHas('laporan', function ($query) use ($akun) {
                 $query->where('id_akun', $akun->id_akun);
             })
-            ->latest('created_at')
-            ->take(3)
             ->get();
 
+        // Gabungkan kedua sumber pembaruan
+        $pembaruan = $laporanDilihat
+            ->concat($riwayatPenanganan)
+            ->sortByDesc('created_at')
+            ->take(3)
+            ->values();
+
+        // Kembalikan halaman dashboard
         return view('wisatawan.beranda', compact(
             'akun',
             'totalLaporan',
