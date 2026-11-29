@@ -67,88 +67,129 @@
                 method="GET"
                 action="{{ route('admin.pengajuan.index') }}"
                 autocomplete="off"
-                class="space-y-3"
+                class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-4"
             >
                 <input type="hidden" id="filter_status" name="status" value="{{ $status }}">
 
-                <div class="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(15rem,1fr)_auto] xl:items-center">
-                    <div class="relative min-w-0">
-                        <label for="search" class="sr-only">Cari nama tempat wisata atau pengaju</label>
-                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted">
-                            <x-icon name="search" size="17" />
-                        </span>
-                        <input
-                            id="search"
-                            name="search"
-                            type="search"
-                            value="{{ $search }}"
-                            maxlength="100"
-                            placeholder="Cari nama tempat wisata, tautan maps, atau pengaju..."
-                            class="w-full rounded-lg border border-line bg-white px-3 py-2.5 pl-10 text-xs text-ink outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
-                        >
-                    </div>
-
-                    <div id="tab-status-pengajuan" class="max-w-full overflow-x-auto">
-                        <div class="flex w-max items-center gap-1 rounded-lg bg-soft p-1">
-                            @foreach ($tabStatus as $tab)
-                                @php $aktif = $status === $tab['key']; @endphp
-                                <a
-                                    href="{{ route('admin.pengajuan.index', array_merge($parameterTab, ['status' => $tab['key']])) }}"
-                                    data-tab-status="{{ $tab['key'] }}"
-                                    @if ($aktif) aria-current="page" @endif
-                                    class="inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-[11px] font-semibold transition {{ $aktif ? 'bg-white text-primary shadow-sm' : 'text-ink hover:bg-white/70' }}"
-                                >
-                                    @if ($tab['key'] === \App\Models\PengajuanDestinasi::MENUNGGU)
-                                        <span class="size-1.5 rounded-full bg-secondary"></span>
-                                    @endif
-                                    <span>{{ $tab['label'] }}</span>
-                                    @if ($tab['key'] !== 'semua')
-                                        <span class="tabular-nums {{ $aktif ? 'text-primary' : 'text-muted' }}">({{ $tab['jumlah'] }})</span>
-                                    @endif
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
+                {{-- Sisi Kiri: Kotak Pencarian --}}
+                <div class="relative w-full lg:w-[34%] lg:shrink-0">
+                    <label for="search" class="sr-only">Cari nama tempat wisata, tautan maps, atau pengaju</label>
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-muted">
+                        <x-icon name="search" size="17" />
+                    </span>
+                    <input
+                        id="search"
+                        name="search"
+                        type="search"
+                        value="{{ $search }}"
+                        maxlength="100"
+                        placeholder="Cari nama tempat wisata, koordinat, atau pengaju..."
+                        class="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 pl-10 text-xs text-ink outline-none transition placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
+                    >
                 </div>
 
-                <div class="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
-                    <div>
-                        <label for="id_kabupaten" class="sr-only">Filter kabupaten</label>
-                        <select
-                            id="id_kabupaten"
-                            name="id_kabupaten"
-                            class="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-xs text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
-                        >
-                            <option value="">Semua Kabupaten</option>
-                            @foreach ($kabupaten as $item)
-                                <option value="{{ $item->id_kabupaten }}" @selected($idKabupaten === (int) $item->id_kabupaten)>
-                                    {{ $item->label }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="sort" class="sr-only">Urutan pengajuan</label>
-                        <select
-                            id="sort"
-                            name="sort"
-                            class="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-xs text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
-                        >
-                            <option value="terbaru" @selected($sort === 'terbaru')>Urutan: Terbaru Masuk</option>
-                            <option value="terlama" @selected($sort === 'terlama')>Urutan: Terlama Masuk</option>
-                        </select>
-                    </div>
-
-                    <a
-                        href="{{ route('admin.pengajuan.index') }}"
-                        id="tombol-reset-filter"
-                        aria-label="Reset filter"
-                        title="Reset filter"
-                        class="flex h-[38px] w-full items-center justify-center rounded-lg border border-line bg-white text-ink transition hover:border-primary/40 hover:bg-soft hover:text-primary sm:w-[38px]"
+                {{-- Sisi Kanan: Baris 1 Tab Status, Baris 2 Dropdown Kabupaten + Urutan + Reset --}}
+                <div class="flex min-w-0 flex-1 flex-col gap-2.5">
+                    {{-- Baris 1 Kanan: Tab Status (lebar penuh menyamai baris dropdown di bawahnya) --}}
+                    <div
+                        id="tab-status-pengajuan"
+                        role="tablist"
+                        aria-label="Filter status pengajuan"
+                        class="grid w-full grid-cols-2 gap-1 rounded-lg bg-soft p-1 sm:grid-cols-4"
                     >
-                        <x-icon name="refresh" size="16" />
-                    </a>
+                        <button
+                            type="button"
+                            data-tab-status="semua"
+                            @class([
+                                'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition',
+                                'bg-white text-primary shadow-2xs' => $status === 'semua',
+                                'text-muted hover:text-ink' => $status !== 'semua',
+                            ])
+                        >
+                            <span>Semua</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-tab-status="menunggu_verifikasi"
+                            @class([
+                                'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition',
+                                'bg-white text-primary shadow-2xs' => $status === 'menunggu_verifikasi',
+                                'text-muted hover:text-ink' => $status !== 'menunggu_verifikasi',
+                            ])
+                        >
+                            <span class="size-1.5 rounded-full bg-secondary"></span>
+                            <span>Menunggu</span>
+                            <span class="tabular-nums text-[11px] font-medium opacity-80">({{ $ringkasan['menunggu_verifikasi'] ?? 0 }})</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-tab-status="disetujui"
+                            @class([
+                                'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition',
+                                'bg-white text-primary shadow-2xs' => $status === 'disetujui',
+                                'text-muted hover:text-ink' => $status !== 'disetujui',
+                            ])
+                        >
+                            <span>Disetujui</span>
+                            <span class="tabular-nums text-[11px] font-medium opacity-80">({{ $ringkasan['disetujui'] ?? 0 }})</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-tab-status="ditolak"
+                            @class([
+                                'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition',
+                                'bg-white text-primary shadow-2xs' => $status === 'ditolak',
+                                'text-muted hover:text-ink' => $status !== 'ditolak',
+                            ])
+                        >
+                            <span>Ditolak</span>
+                            <span class="tabular-nums text-[11px] font-medium opacity-80">({{ $ringkasan['ditolak'] ?? 0 }})</span>
+                        </button>
+                    </div>
+
+                    {{-- Baris 2 Kanan: Filter Kabupaten, Urutan & Reset --}}
+                    <div class="flex w-full flex-col gap-2.5 sm:flex-row sm:items-center">
+                        <div class="min-w-0 flex-1">
+                            <label for="id_kabupaten" class="sr-only">Filter Kabupaten</label>
+                            <select
+                                id="id_kabupaten"
+                                name="id_kabupaten"
+                                class="w-full rounded-lg border border-line bg-white px-3.5 py-2 text-xs font-medium text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
+                            >
+                                <option value="">Semua Kabupaten</option>
+                                @foreach ($kabupaten as $kab)
+                                    <option value="{{ $kab->id_kabupaten }}" @selected($idKabupaten === (int) $kab->id_kabupaten)>
+                                        {{ $kab->label }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div class="min-w-0 flex-1">
+                            <label for="sort" class="sr-only">Urutkan Pengajuan</label>
+                            <select
+                                id="sort"
+                                name="sort"
+                                class="w-full rounded-lg border border-line bg-white px-3.5 py-2 text-xs font-medium text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
+                            >
+                                <option value="terbaru" @selected($sort === 'terbaru')>Urutan: Terbaru Masuk</option>
+                                <option value="terlama" @selected($sort === 'terlama')>Urutan: Terlama Masuk</option>
+                            </select>
+                        </div>
+
+                        <a
+                            href="{{ route('admin.pengajuan.index') }}"
+                            data-reset-pengajuan
+                            aria-label="Reset pencarian dan filter"
+                            title="Reset pencarian & filter"
+                            class="flex h-[34px] w-full shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink transition hover:border-primary/40 hover:bg-soft hover:text-primary sm:w-[34px]"
+                        >
+                            <x-icon name="refresh" size="16" />
+                        </a>
+                    </div>
                 </div>
             </form>
         </section>
@@ -288,26 +329,6 @@
                                 <td class="whitespace-nowrap px-4 py-4">
                                     <div class="flex items-center justify-end gap-2">
                                         @if ($menunggu)
-                                            {{-- Ikon mata --}}
-                                            <button
-                                                type="button"
-                                                title="Periksa & Verifikasi"
-                                                aria-label="Periksa dan verifikasi {{ $item->nama_lokasi }}"
-                                                data-buka-verifikasi
-                                                data-id="{{ $item->id_pengajuan }}"
-                                                data-action="{{ route('admin.pengajuan.setujui', ['pengajuan' => $item->id_pengajuan]) }}"
-                                                data-nama="{{ $item->nama_lokasi }}"
-                                                data-kategori="{{ $item->id_kategori_wisata }}"
-                                                data-kabupaten="{{ $item->kecamatan?->id_kabupaten }}"
-                                                data-kecamatan="{{ $item->id_kecamatan }}"
-                                                data-maps="{{ $linkMapsAman }}"
-                                                data-pengaju="{{ $item->pengaju?->username ? '@'.$item->pengaju->username : '' }}"
-                                                data-tanggal="{{ $item->created_at?->locale('id')->translatedFormat('d F Y, H:i') ? $item->created_at->locale('id')->translatedFormat('d F Y, H:i').' WITA' : '' }}"
-                                                class="inline-flex h-[36px] w-[36px] items-center justify-center rounded-lg border border-line bg-white text-ink transition hover:border-primary/40 hover:bg-soft hover:text-primary"
-                                            >
-                                                <x-icon name="visibility" size="18" />
-                                            </button>
-
                                             {{-- Tombol Setujui --}}
                                             <button
                                                 type="button"
@@ -327,7 +348,7 @@
                                                 <span>Setujui</span>
                                             </button>
 
-                                            {{-- Tombol Tolak (ukuran & bingkai sama dengan tombol Hapus) --}}
+                                            {{-- Tombol Tolak --}}
                                             <button
                                                 type="button"
                                                 data-buka-tolak
@@ -339,11 +360,11 @@
                                                 <span>Tolak</span>
                                             </button>
                                         @else
-                                            {{-- Status Disetujui / Ditolak: buka modal ringkasan read-only --}}
+                                            {{-- Status Disetujui / Ditolak: buka modal detail usulan --}}
                                             <button
                                                 type="button"
-                                                title="Lihat ringkasan pengajuan"
-                                                aria-label="Lihat ringkasan {{ $item->nama_lokasi }}"
+                                                title="Lihat detail usulan"
+                                                aria-label="Lihat detail {{ $item->nama_lokasi }}"
                                                 data-buka-info
                                                 data-id="{{ $item->id_pengajuan }}"
                                                 data-nama="{{ $item->nama_lokasi }}"
@@ -359,9 +380,10 @@
                                                 data-diverifikasi-pada="{{ $item->diverifikasi_pada?->locale('id')->translatedFormat('d F Y, H:i') ? $item->diverifikasi_pada->locale('id')->translatedFormat('d F Y, H:i').' WITA' : '-' }}"
                                                 data-destinasi-nama="{{ $item->destinasi?->nama ?? '' }}"
                                                 data-destinasi-id="{{ $item->destinasi?->id_destinasi ?? '' }}"
-                                                class="inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-line bg-white text-ink transition hover:border-primary/40 hover:bg-soft hover:text-primary"
+                                                class="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-lg border border-line bg-soft-blue/70 px-3 text-xs font-semibold text-ink transition hover:border-primary/40 hover:bg-soft-blue hover:text-primary"
                                             >
-                                                <x-icon name="visibility" size="18" />
+                                                <x-icon name="visibility" size="17" />
+                                                <span>Detail</span>
                                             </button>
                                         @endif
                                     </div>
@@ -461,7 +483,7 @@
                 </span>
                 <div class="min-w-0">
                     <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">
-                        Ringkasan Usulan <span id="info-id"></span>
+                        Detail Usulan <span id="info-id"></span>
                     </p>
                     <h2 id="judul-modal-info" class="break-words font-heading text-base font-bold leading-snug text-ink">-</h2>
                 </div>
@@ -544,17 +566,6 @@
                 data-tutup-dialog="modal-info-pengajuan"
             >
                 Tutup
-            </x-button>
-
-            <x-button
-                type="button"
-                id="info-tombol-verifikasi"
-                variant="primary"
-                size="sm"
-                class="hidden"
-            >
-                <x-icon name="verified_user" size="16" />
-                Lanjut Verifikasi
             </x-button>
         </div>
     </dialog>
@@ -1364,7 +1375,7 @@
                     if (inputStatusHidden) {
                         inputStatusHidden.value = linkTab.dataset.tabStatus || 'semua';
                     }
-                    muatDaftarPengajuan(linkTab.href, 'push');
+                    muatDaftarPengajuan(bangunUrlFilter(), 'push');
                     return;
                 }
 
