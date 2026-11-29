@@ -42,8 +42,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.classList.remove('overflow-hidden');
     }
 
-    // Klik foto mana pun untuk memperbesar
-    carouselFoto?.addEventListener('click', event => {
+    // Klik foto mana pun untuk memperbesar melalui modal
+    document.addEventListener('click', event => {
         const tombolFoto = event.target.closest('[data-perbesar-foto]');
 
         if (!tombolFoto) return;
