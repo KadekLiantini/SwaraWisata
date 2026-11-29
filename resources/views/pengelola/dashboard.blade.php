@@ -4,7 +4,7 @@
     <x-page-header
     :title="'Selamat datang kembali, ' . $pengelola->username . '!'"
     :description="'Berikut ringkasan pemantauan dan status laporan kerusakan fasilitas di Kawasan Wisata ' . ($pengelola->destinasi?->nama ?? 'destinasi Anda') . '.'"
-    class="mb-6 rounded-xl bg-gradient-to-r from-[#dee8ff] via-[#e7eeff] to-white p-6 shadow-sm"
+    class="mb-4 rounded-xl bg-gradient-to-r from-[#dee8ff] via-[#e7eeff] to-white p-4 shadow-sm sm:mb-5 sm:p-5 lg:mb-6 lg:p-6"
 />
 
     <div class="space-y-6">
@@ -14,130 +14,100 @@
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
             {{-- Kartu Total Laporan Masuk --}}
-            <x-card padding="md">
-                <div class="flex items-center justify-between">
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-muted text-lg font-semibold">
+                        <p class="text-sm font-semibold text-muted">
                             Total Laporan Masuk
                         </p>
-
-                        <div class="mt-2 flex items-baseline gap-2">
-                            <p class="font-heading text-3xl font-bold text-ink">
-                                {{ $totalLaporan }}
-                            </p>
-                            <span class="text-muted text-sm font-semibold">
-                                Laporan
-                            </span>
-                        </div>
+                        <p class="mt-2 text-3xl font-bold text-ink">
+                            {{ $totalLaporan }}
+                        </p>
                     </div>
 
-                    {{-- Icon --}}
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-soft">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-soft-strong">
                         <img
                             src="{{ asset('images/Icon-file.svg') }}"
-                            alt="Icon Laporan"
-                            class="h-8 w-8"
-                        />
+                            alt=""
+                            class="h-6 w-6"
+                        >
                     </div>
                 </div>
-            </x-card>
+            </div>
 
             {{-- Kartu Belum Dilihat --}}
-            <x-card padding="md">
-                <div class="flex items-center justify-between">
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-[#855300] text-lg font-semibold">
-                            Belum Dilihat <span class="text-[#855300]">●</span>
+                        <p class="text-sm font-semibold text-danger">
+                            Belum Dilihat
                         </p>
-
-                        <div class="mt-2 flex items-baseline gap-2">
-                            <p class="font-heading text-3xl font-bold text-[#855300]">
-                                {{ $belumDilihat }}
-                            </p>
-                            <span class="text-[#855300] text-sm font-semibold">
-                                Perlu Respon
-                            </span>
-                        </div>
+                        <p class="mt-2 text-3xl font-bold text-danger">
+                            {{ $belumDilihat }}
+                        </p>
                     </div>
 
-                    {{-- Icon --}}
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-peach">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-danger-soft">
                         <img
                             src="{{ asset('images/Icon-blm-diliat.svg') }}"
-                            alt="Icon Laporan"
-                            class="h-8 w-8"
-                        />
+                            alt=""
+                            class="h-6 w-6 "
+                        >
                     </div>
                 </div>
-            </x-card>
-
+            </div>
 
             {{-- Kartu Ditindaklanjuti --}}
-            <x-card padding="md">
-                <div class="flex items-center justify-between">
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-muted text-lg font-semibold">
+                        <p class="text-sm font-semibold text-secondary-ink">
                             Sedang Ditindaklanjuti
                         </p>
-
-                        <div class="mt-2 flex items-baseline gap-2">
-                            <p class="font-heading text-3xl font-bold text-ink">
-                                {{ $ditindaklanjuti }}
-                            </p>
-                            <span class="text-muted text-sm font-semibold">
-                                Laporan Aktif
-                            </span>
-                        </div>
+                        <p class="mt-2 text-3xl font-bold text-secondary-ink">
+                            {{ $ditindaklanjuti }}
+                        </p>
                     </div>
 
-                    {{-- Icon --}}
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-soft">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-peach">
                         <img
                             src="{{ asset('images/icon-ditindaklanjuti.svg') }}"
-                            alt="Icon Laporan"
-                            class="h-8 w-8"
-                        />
+                            alt=""
+                            class="h-6 w-6"
+                        >
                     </div>
                 </div>
-            </x-card>
-
+            </div>
 
             {{-- Kartu Selesai Ditangani --}}
-            <x-card padding="md">
-                <div class="flex items-center justify-between">
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-primary text-sm font-semibold">
+                        <p class="text-sm font-semibold text-primary">
                             Selesai Ditangani
                         </p>
-
-                        <div class="mt-2 flex items-baseline gap-2">
-                            <p class="font-heading text-3xl font-bold text-primary">
-                                {{ $selesai }}
-                            </p>
-                            <span class="text-primary text-sm font-semibold">
-                                Tuntas
-                            </span>
-                        </div>
+                        <p class="mt-2 text-3xl font-bold text-primary">
+                            {{ $selesai }}
+                        </p>
                     </div>
 
-                    {{-- Icon --}}
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-mint/40">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/50">
                         <img
                             src="{{ asset('images/icon-selesai-ditangani.svg') }}"
-                            alt="Icon Laporan"
-                            class="h-8 w-8"
-                        />
+                            alt=""
+                            class="h-6 w-6"
+                        >
                     </div>
                 </div>
-            </x-card>
+            </div>
 
         </div>
 
         {{-- Visualisasi status dan distribusi kategori --}}
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="grid grid-cols-1 gap-4 xl:grid-cols-12 xl:gap-6">
 
             {{-- Visualisasi respon dan status laporan --}}
-            <div class="lg:col-span-7">
+            <div class="xl:col-span-7">
                 <x-card padding="md">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
@@ -150,7 +120,7 @@
                         </span>
                     </div>
 
-                    <div class="mt-7 flex w-full items-center justify-between gap-4">
+                    <div class="mt-5 flex w-full items-center justify-between gap-3 sm:mt-6">
                     {{-- Teks sebelah kiri --}}
                     <p class="text-[11px] leading-[14px] font-bold text-muted">
                         Tingkat Penyelesaian Keseluruhan
@@ -184,7 +154,7 @@
                     </div>
 
                     {{-- Keterangan warna grafik --}}
-                    <div class="mt-4 flex w-full -translate-x-2 items-start justify-center gap-2 pt-1">
+                    <div class="mt-3 flex w-full items-start justify-center gap-2 pt-1">
 
                         {{-- Selesai --}}
                         <div class="flex min-w-0 flex-1 items-center justify-center gap-2">
@@ -215,7 +185,7 @@
             </div>
 
             {{-- Distribusi kategori kerusakan --}}
-            <div class="lg:col-span-5">
+            <div class="xl:col-span-5">
                 <x-card padding="md">
                     {{-- Judul panel --}}
                     <div class="flex items-center justify-between pb-2">
@@ -234,7 +204,7 @@
                     </div>
 
         {{-- Daftar kategori --}}
-        <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-2.5 sm:gap-3">
            @forelse ($kategoriTeratas as $index => $kategori)
             
             @php
@@ -252,7 +222,7 @@
     
 
             <div>
-                <div class="mb-2 flex items-center justify-between gap-3">
+                <div class="mb-1.5 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-2">
                         <x-icon
                             :name="$kategori->icon()"
@@ -294,7 +264,7 @@
         @endphp
 
         {{-- Header panel --}}
-        <div class="flex flex-col justify-between gap-2 lg:flex-row lg:items-start">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
                 <h3 class="font-heading text-lg font-bold text-ink">
                     Laporan Terbaru yang Perlu Ditangani
@@ -320,7 +290,7 @@
     
     action="{{ route('pengelola.dashboard') }}"
     method="GET"
-    class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+    class="mt-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between"
 >
     {{-- Pencarian judul atau ID laporan --}}
     <div class="relative w-full sm:max-w-[360px]">
@@ -335,19 +305,19 @@
             name="search"
             value="{{ request('search') }}"
             placeholder="Cari judul atau ID laporan (#16)..."
-            class="w-full rounded-xl border border-transparent bg-[#F0F3FF] py-2 pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+            class="w-full rounded-xl border border-transparent bg-[#F0F3FF] py-1.5 pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
         />
     </div>
 
     {{-- Dropdown filter --}}
-    <div class="flex flex-wrap items-center gap-2">
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
 
         {{-- Filter status --}}
         <div class="relative min-w-[155px]">
             <select
                 name="status"
                 onchange="this.form.submit()"
-                class="w-full appearance-none rounded-xl border border-transparent bg-[#F0F3FF] px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+                class="w-full appearance-none rounded-xl border border-transparent bg-[#F0F3FF] px-2.5 py-1.5 pr-8 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
             >
                 <option value="">Semua Status</option>
                 <option value="dilihat" @selected(request('status') === 'dilihat')>
@@ -393,16 +363,16 @@
 
         {{-- Tabel laporan --}}
         <div class="mt-3 w-full overflow-x-auto">
-            <table class="w-full min-w-[1328px] text-left">
+            <table class="w-full min-w-[1000px] text-left xl:min-w-[1100px]">
                 <thead>
                     <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-muted">
-                        <th class="px-3 py-3 font-bold">Bukti / ID</th>
-                        <th class="px-3 py-3 font-bold">Judul Laporan & Lokasi Detail</th>
-                        <th class="px-3 py-3 font-bold">Kategori Kerusakan</th>
-                        <th class="px-3 py-3 font-bold">Waktu Masuk</th>
-                        <th class="px-3 py-3 font-bold">Status Lapor</th>
-                        <th class="px-3 py-3 font-bold">Pelapor</th>
-                        <th class="px-3 py-3 text-right font-bold">Aksi Tindak Lanjut</th>
+                        <th class="px-2 py-2 font-bold">Bukti / ID</th>
+                        <th class="px-2 py-2 font-bold">Judul Laporan & Lokasi Detail</th>
+                        <th class="px-2 py-2 font-bold">Kategori Kerusakan</th>
+                        <th class="px-2 py-2 font-bold">Waktu Masuk</th>
+                        <th class="px-2 py-2 font-bold">Status Lapor</th>
+                        <th class="px-2 py-2 font-bold">Pelapor</th>
+                        <th class="px-2 py-2 text-right font-bold">Aksi Tindak Lanjut</th>
                     </tr>
                 </thead>
 
@@ -445,7 +415,7 @@
                         <tr class="text-sm transition-colors hover:bg-soft/30">
                             
                         {{-- ID laporan dan bukti foto --}}
-                        <td class="whitespace-nowrap px-3 py-4">
+                        <td class="whitespace-nowrap px-2 py-3">
                             @php
                                 $fotoUtama = $item->foto->first();
                             @endphp
@@ -474,7 +444,7 @@
 
 
                             {{-- Judul dan lokasi --}}
-                            <td class="min-w-[190px] px-3 py-4">
+                            <td class="min-w-[190px] px-2 py-3">
                                 <p class="font-semibold text-ink">
                                     {{ $item->judul }}
                                 </p>
@@ -484,7 +454,7 @@
                             </td>
 
                             {{-- Kategori kerusakan --}}
-                            <td class="whitespace-nowrap px-3 py-4">
+                            <td class="whitespace-nowrap px-2 py-3">
                                 <span class="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-xs font-semibold text-muted">
                                     <x-icon
                                         :name="$item->kategoriKerusakan?->icon() ?? 'construction'"
@@ -495,7 +465,7 @@
                             </td>
 
                             {{-- Waktu masuk --}}
-                            <td class="whitespace-nowrap px-3 py-4">
+                            <td class="whitespace-nowrap px-2 py-3">
                                 @if ($waktuMasuk)
                                     <p class="text-xs font-semibold text-ink">
                                         {{ $waktuMasuk->format('d M Y') }}
@@ -512,7 +482,7 @@
                             </td>
 
                             {{-- Status laporan --}}
-                            <td class="whitespace-nowrap px-3 py-4">
+                            <td class="whitespace-nowrap px-2 py-3">
                                 <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold {{ $statusTampilan['class'] }}">
                                 <span class="h-2 w-2 rounded-full {{ $statusTampilan['dot'] }}"></span>
                                 {{ $statusTampilan['label'] }}
@@ -520,7 +490,7 @@
                             </td>
 
                             {{-- Pelapor --}}
-                            <td class="whitespace-nowrap px-3 py-4">
+                            <td class="whitespace-nowrap px-2 py-3">
                                 <div class="flex items-center gap-2">
                                     {{-- Foto profil sementara menggunakan inisial --}}
                                     <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-soft-strong text-xs font-bold text-muted">
@@ -537,7 +507,7 @@
                                 </div>
                             </td>
                             {{-- Aksi tindak lanjut --}}
-                            <td class="whitespace-nowrap px-3 py-4">
+                            <td class="whitespace-nowrap px-2 py-3">
                                 <div class="flex justify-end">
                                     <a
                                         href="{{ route('pengelola.laporan.show', $item->id_laporan) }}"
