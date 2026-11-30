@@ -2,27 +2,40 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Akun;
 use App\Models\Destinasi;
+use Illuminate\Database\Seeder;
 
 class AkunSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Akun::create(['username' => 'admin', 'password' => 'admin12345', 'role' => Akun::ROLE_ADMIN]);
-        Akun::create(['username' => 'wisatawan1', 'password' => 'password', 'role' => Akun::ROLE_WISATAWAN]);
-        Akun::create(['username' => 'wisatawan2', 'password' => 'password', 'role' => Akun::ROLE_WISATAWAN]);
+        // Admin & wisatawan
+        $this->akun('admin', 'admin12345', Akun::ROLE_ADMIN);
+        $this->akun('wisatawan1', 'password', Akun::ROLE_WISATAWAN);
+        $this->akun('wisatawan2', 'password', Akun::ROLE_WISATAWAN);
 
-        Akun::create([
-            'username'     => 'pengelola_kuta',
-            'password'     => 'password',
-            'role'         => Akun::ROLE_PENGELOLA,
-            'id_destinasi' => Destinasi::where('nama', 'Pantai Kuta')->value('id_destinasi'),
-        ]);
+        // DIUBAH: pengelola terhubung ke destinasi yang ada di DestinasiSeeder (satu akun, satu destinasi)
+        $pengelola = [
+            'pengelola_tamblingan' => 'Danau Tamblingan',
+            'pengelola_pandawa'    => 'Pantai Pandawa',
+            'pengelola_tanahlot'   => 'Tanah Lot',
+        ];
+
+        foreach ($pengelola as $username => $namaDestinasi) {
+            // firstOrFail: seeding langsung berhenti bila nama destinasi salah ketik, jadi tidak ada pengelola tanpa destinasi
+            $destinasi = Destinasi::where('nama', $namaDestinasi)->firstOrFail();
+
+            $this->akun($username, 'password', Akun::ROLE_PENGELOLA, $destinasi->id_destinasi);
+        }
+    }
+
+    /** updateOrCreate: aman bila "php artisan db:seed" dijalankan lebih dari sekali (username unik tidak bentrok). */
+    private function akun(string $username, string $password, string $role, ?int $idDestinasi = null): void
+    {
+        Akun::updateOrCreate(
+            ['username' => $username],
+            ['password' => $password, 'role' => $role, 'id_destinasi' => $idDestinasi], // password di-hash otomatis oleh cast model Akun
+        );
     }
 }
