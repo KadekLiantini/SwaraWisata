@@ -2,19 +2,24 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\File;    
+use Illuminate\Support\Facades\Storage; 
 
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
+        // Salin foto contoh laporan ke storage/app/public/laporan
+        if (File::isDirectory(database_path('seeders/foto/laporan'))) {
+            foreach (File::files(database_path('seeders/foto/laporan')) as $foto) {
+                Storage::disk('public')->put('laporan/'.$foto->getFilename(), File::get($foto->getPathname()));
+            }
+        }
+
         $this->call([
             WilayahSeeder::class,
             KategoriSeeder::class,
