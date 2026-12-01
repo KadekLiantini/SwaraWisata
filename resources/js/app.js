@@ -4,6 +4,9 @@ import "./modal-edit-laporan";
 import "./admin-destinasi.js";
 import "./pengajuan-destinasi.js";
 import "./admin-kategori.js";
+import "./navbar-transparan";
+import "./teks-ketik";
+import "./hitung-angka";
 
 /*
  | Interaksi kecil untuk komponen form SwaraWisata.
@@ -73,5 +76,6 @@ document.addEventListener("input", (event) => {
     if (!input.id) return;
 
     const counter = document.querySelector(`[data-counter-for="${input.id}"]`);
-    if (counter) counter.textContent = `${input.value.length}/${input.maxLength}`;
+    if (counter)
+        counter.textContent = `${input.value.length}/${input.maxLength}`;
 });

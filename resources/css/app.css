@@ -38,4 +38,36 @@
     --color-danger: #ba1a1a;
     --color-danger-soft: #ffdad6;
     --color-admin: #263143; /* latar sidebar admin */
+
+    --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
+    --animate-kedip: kedip 1s steps(1) infinite;
+}
+
+body:has(.landing-palet) {
+    --color-page: #f4f3ee;
+    --color-page-alt: #fbfaf7;
+    --color-soft: #ecebe4;
+    --color-soft-strong: #e2e1d8;
+    --color-soft-blue: #d9ddd3;
+    --color-mint: #d3e5d3;
+    --color-peach: #f3e1bf;
+}
+
+@keyframes kenburns {
+    from {
+        transform: scale(1) translate(0, 0);
+    }
+    to {
+        transform: scale(1.15) translate(-2%, -1.5%);
+    }
+}
+
+@keyframes kedip {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
 }

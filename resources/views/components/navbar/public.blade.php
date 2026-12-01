@@ -7,6 +7,7 @@
 --}}
 @props([
     'cta' => 'login',
+    'transparan' => false, // BARU
 ])
 
 @php
@@ -14,15 +15,26 @@
     $link = fn (string $route) => Route::has($route) ? route($route) : '#';
 @endphp
 
-<header {{ $attributes->class('fixed inset-x-0 top-0 z-40 bg-page/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl') }}>
+<header
+    @if ($transparan) data-navbar-transparan @else data-solid @endif
+    {{ $attributes->class([
+        'group/nav fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-300',
+        'data-[solid]:bg-page/90 data-[solid]:shadow-[0_1px_8px_rgba(0,0,0,0.04)] data-[solid]:backdrop-blur-xl',
+    ]) }}>
     <div class="mx-auto flex h-20 w-full max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-8">
-        <x-logo />
+        @if ($transparan)
+            {{-- BARU: logo putih saat transparan, logo hijau saat solid --}}
+            <span class="block group-data-[solid]/nav:hidden"><x-logo variant="white" /></span>
+            <span class="hidden group-data-[solid]/nav:block"><x-logo /></span>
+        @else
+            <x-logo />
+        @endif
 
         @if ($slot->isEmpty() && $akun?->isWisatawan())
             <nav class="hidden md:flex">
             </nav>
         @elseif ($slot->isNotEmpty())
-            <nav class="hidden items-center gap-6 font-heading text-sm leading-5 font-semibold text-muted md:flex [&_a]:transition [&_a:hover]:text-primary">
+            <nav class="hidden items-center gap-6 font-heading text-sm leading-5 font-semibold text-white/90 group-data-[solid]/nav:text-muted md:flex [&_a]:transition [&_a:hover]:text-secondary group-data-[solid]/nav:[&_a:hover]:text-primary">
                 {{ $slot }}
             </nav>
         @endif
@@ -33,7 +45,7 @@
                     <span class="flex size-10 items-center justify-center rounded-full bg-primary text-white shadow-sm">
                         <x-icon name="person" size="16" />
                     </span>
-                    <span class="hidden max-w-36 truncate font-heading text-sm leading-[17.5px] font-semibold text-ink sm:block">{{ $akun->username }}</span>
+                    <span class="hidden max-w-36 truncate font-heading text-sm leading-[17.5px] font-semibold text-white group-data-[solid]/nav:text-ink sm:block">{{ $akun->username }}</span>
                     <x-icon name="expand_more" size="20" class="text-subtle transition group-open:rotate-180" />
                 </summary>
 
@@ -61,8 +73,12 @@
                 <div class="flex items-center gap-2">
                     <a href="{{ route('login') }}" class="rounded-lg bg-primary px-4 py-2 font-heading text-sm leading-5 font-semibold text-white transition hover:bg-primary-hover">Masuk</a>
                     <a href="{{ route('register') }}" aria-label="Daftar akun wisatawan" title="Daftar akun"
-                       class="ml-1 flex size-8 items-center justify-center rounded-full bg-primary text-white transition hover:bg-primary-hover">
+                    class="flex items-center justify-center gap-2 rounded-lg border border-white bg-transparent px-4 py-2 font-heading text-sm leading-5 font-semibold text-white transition
+                            hover:border-primary-hover hover:bg-primary-hover
+                            group-data-[solid]/nav:border-primary group-data-[solid]/nav:text-primary
+                            group-data-[solid]/nav:hover:bg-primary group-data-[solid]/nav:hover:text-white">
                         <x-icon name="person" size="14" />
+                        Daftar
                     </a>
                 </div>
             @elseif ($cta === 'login')

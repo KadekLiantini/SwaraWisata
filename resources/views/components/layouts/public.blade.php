@@ -20,6 +20,7 @@
     'cta' => 'login',
     'glow' => false,
     'footer' => true,
+    'navbarTransparan' => false,
 ])
 
 <!DOCTYPE html>
@@ -28,9 +29,10 @@
     <x-head :title="$title" />
 </head>
 <body class="flex min-h-screen flex-col bg-page font-sans text-ink antialiased">
-    <x-navbar.public :cta="$cta">{{ $nav ?? '' }}</x-navbar.public>
+    <x-navbar.public :cta="$cta" :transparan="$navbarTransparan">{{ $nav ?? '' }}</x-navbar.public>
 
-    <main class="relative flex-1 overflow-x-clip pt-20">
+    {{-- DIUBAH: tanpa jarak atas bila navbar transparan, agar hero berada di belakang navbar --}}
+    <main @class(['relative flex-1 overflow-x-clip', 'pt-20' => ! $navbarTransparan])>
         @if ($glow)
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
                 <div class="absolute -top-32 left-1/2 h-[340px] w-[900px] max-w-full -translate-x-1/2 rounded-full bg-[rgba(152,244,211,0.3)] blur-[64px]"></div>
@@ -40,7 +42,7 @@
 
         <div class="relative">
             @if (session()->hasAny(['success', 'error', 'info']))
-                <div class="mx-auto w-full max-w-[1280px] px-4 pt-6 sm:px-8">
+                <div @class(['mx-auto w-full max-w-[1280px] px-4 sm:px-8', 'pt-6' => ! $navbarTransparan, 'pt-26' => $navbarTransparan])>
                     <x-flash />
                 </div>
             @endif
