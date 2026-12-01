@@ -14,7 +14,7 @@ class KategoriSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (['Pantai', 'Pura', 'Air Terjun', 'Danau', 'Gunung', 'Taman', 'Sawah/Terasering', 'Desa Wisata', 'Museum', 'Hutan'] as $nama) {
+        foreach (['Pantai', 'Pura', 'Air Terjun', 'Danau', 'Gunung', 'Taman', 'Sawah/Terasering', 'Desa Wisata', 'Museum', 'Hutan', 'Buatan'] as $nama) {
             KategoriWisata::firstOrCreate(['nama' => $nama]);
         }
 
