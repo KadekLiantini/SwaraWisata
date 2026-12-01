@@ -8,10 +8,9 @@
     $urlDetail = fn ($laporan) => Route::has('laporan.show') ? route('laporan.show', $laporan) : route('login');
     $urlSemua = Route::has('laporan.index') ? route('laporan.index') : route('login');
     $whatsapp = 'https://wa.me/6281234567890';
-    $progresStatus = ['belum_dilihat' => 25, 'dilihat' => 50, 'ditindaklanjuti' => 80, 'selesai' => 100];
 @endphp
 
-<x-layouts.public cta="landing" footer="landing">
+<x-layouts.public cta="landing" footer="landing" navbar-transparan>
     @push('head')
         <style>html { scroll-behavior: smooth; }</style>
     @endpush
@@ -24,80 +23,78 @@
         <a href="#kontak">Kontak Kami</a>
     </x-slot:nav>
 
-    {{-- ============ HERO ============ --}}
-    <section class="relative overflow-hidden bg-page py-16 lg:py-24">
-        <div aria-hidden="true" class="pointer-events-none absolute -top-40 -right-40 size-96 rounded-full bg-mint/25 blur-[64px]"></div>
-        <div aria-hidden="true" class="pointer-events-none absolute top-[calc(50%+160px)] -left-32 size-80 -translate-y-1/2 rounded-full bg-peach/30 blur-[64px]"></div>
+    {{-- ============ HERO (DIUBAH: teks rata kiri, kartu kaca kanan, strip alur di bawah) ============ --}}
+    <section class="text-white relative isolate flex min-h-svh flex-col overflow-hidden bg-primary">
+        {{-- Foto latar: public/images/hero.jpg. Bila belum ada, tampil gradien hijau --}}
+        @if (file_exists(public_path('images/hero-5.jpeg')))
+            <img src="{{ asset('images/hero-5.jpeg') }}" alt=""
+                 class="absolute inset-0 -z-20 size-full origin-center object-cover will-change-transform motion-safe:animate-kenburns">
+        @else
+            <div aria-hidden="true" class="absolute inset-0 -z-20 bg-gradient-to-br from-primary via-primary-soft to-admin"></div>
+        @endif
+        {{-- Gelap di kiri (tempat teks) dan di bawah (strip alur), terang di kanan agar foto tetap terlihat --}}
+        <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/75 via-ink/35 to-ink/5"></div>
+        <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 h-[30rem] bg-[linear-gradient(to_bottom,transparent_0%,rgb(17_28_45/0.6)_38%,rgb(17_28_45/0.55)_58%,var(--color-page)_100%)] sm:h-[34rem]"></div>
 
-        <div class="relative mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
-            <div class="grid items-center gap-10 lg:grid-cols-12">
-                {{-- Teks --}}
-                <div class="flex flex-col gap-6 lg:col-span-7">
-                    <h1 class="font-heading text-[36px] leading-[44px] font-extrabold tracking-[-1.2px] text-ink sm:text-[48px] sm:leading-[56px]">
-                        Suarakan Kerusakan,<br>Wujudkan Wisata<br>
-                        yang <span class="text-primary underline decoration-secondary decoration-4 underline-offset-[6px]">Aman &amp; Nyaman</span>
-                    </h1>
-                    <p class="max-w-[672px] text-lg leading-7 text-muted">
-                        Wisatawan dapat melaporkan kerusakan infrastruktur wisata secara langsung dan memantau proses
-                        penanganannya oleh pengelola destinasi secara terbuka, transparan, dan akuntabel.
-                    </p>
-                    <div class="flex flex-wrap items-center gap-4 pt-1">
-                        <a href="{{ $urlLapor }}" class="inline-flex items-center gap-1 rounded-lg bg-primary px-6 py-3 font-heading text-[15px] leading-[22px] font-semibold text-white shadow-md transition hover:bg-primary-hover">
-                            Laporkan Kerusakan <x-icon name="arrow_forward" size="16" />
-                        </a>
-                        <a href="#tentang" class="inline-flex items-center gap-1 rounded-lg bg-soft-strong px-6 py-3 font-heading text-[15px] leading-[22px] font-semibold text-ink transition hover:bg-soft-blue">
-                            <x-icon name="explore" size="18" /> Pelajari Lebih Lanjut
-                        </a>
-                    </div>
-                </div>
+        <div class="mx-auto flex w-full max-w-[1280px] flex-1 items-center gap-10 px-4 pt-28 pb-10 sm:px-8">
+            {{-- Teks utama --}}
+            <div class="flex max-w-3xl flex-col items-start gap-6">
+                <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 font-heading text-xs leading-4 font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">
+                    <x-icon name="location_on" size="14" class="text-secondary" />
+                    {{ $format($statistik['destinasi']) }} Destinasi Wisata Terpantau Aktif
+                </span>
 
-                {{-- Kartu visual --}}
-                <div class="relative h-[460px] overflow-hidden rounded-2xl bg-soft-strong shadow-xl lg:col-span-5">
-                    @if (file_exists(public_path('images/hero.jpg')))
-                        <img src="{{ asset('images/hero.jpg') }}" alt="Jalur kayu di kawasan wisata alam Bali" class="absolute inset-0 size-full object-cover">
-                    @endif
-                    <div class="absolute inset-0 bg-gradient-to-t from-[rgba(38,49,67,0.9)] via-[rgba(38,49,67,0.3)] to-[rgba(38,49,67,0)]"></div>
-
-                    <span class="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-page/95 px-4 py-1.5 font-heading text-[15px] leading-[22px] font-semibold text-ink shadow-md backdrop-blur-md">
-                        <x-icon name="location_on" size="16" class="text-secondary-ink" />
-                        {{ $format($statistik['destinasi']) }} Destinasi Wisata Terpantau Aktif
+                {{-- DIUBAH: baris kedua diketik bergantian (resources/js/teks-ketik.js) --}}
+                @php
+                    $kalimatKetik = ['Wisata Aman & Nyaman', 'Fasilitas Terawat', 'Pantau Hingga Tuntas'];
+                    $kalimatTerpanjang = array_reduce($kalimatKetik, fn ($a, $b) => mb_strlen($b) > mb_strlen($a) ? $b : $a, '');
+                @endphp
+                
+                <h1 class="font-heading text-[44px] leading-[1.05] font-bold tracking-[-1.5px] text-white sm:text-6xl lg:text-[68px]">
+                    Suarakan Kerusakan,<br>
+                    <span class="sr-only">{{ $kalimatKetik[0] }}</span>
+                    <span aria-hidden="true" data-ketik='@json($kalimatKetik)' class="inline-grid text-white">
+                        <span class="invisible col-start-1 row-start-1 sm:whitespace-nowrap">{{ $kalimatTerpanjang }}</span>
+                        <span class="col-start-1 row-start-1 sm:whitespace-nowrap"><span data-ketik-teks>{{ $kalimatKetik[0] }}</span><span class="ml-1 inline-block h-[0.85em] w-[4px] translate-y-[0.08em] rounded-full bg-white motion-safe:animate-kedip"></span></span>
                     </span>
+                </h1>
 
-                    @if ($pembaruanTerakhir)
-                        <div class="absolute inset-x-4 bottom-4 flex flex-col gap-2 rounded-xl bg-page/95 p-4 shadow-lg backdrop-blur-md">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="flex items-center gap-1 font-heading text-[15px] leading-[22px] font-semibold text-muted">
-                                    <span class="size-2 rounded-full bg-primary-soft"></span>
-                                    Pembaruan Penanganan Terakhir
-                                </span>
-                                <span class="font-heading text-[15px] leading-[22px] font-bold text-primary">
-                                    {{ $pembaruanTerakhir->created_at->locale('id')->diffForHumans() }}
-                                </span>
-                            </div>
-                            <p class="truncate font-heading text-[15px] leading-[22px] font-semibold text-ink">{{ $pembaruanTerakhir->laporan->judul }}</p>
-                            <div class="h-1.5 overflow-hidden rounded-full bg-soft-blue">
-                                <div class="h-full rounded-full bg-primary" style="width: {{ $progresStatus[$pembaruanTerakhir->laporan->status] ?? 25 }}%"></div>
-                            </div>
-                        </div>
-                    @endif
+                <p class="max-w-lg text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
+                    Laporkan kerusakan infrastruktur wisata di Bali secara langsung dan pantau penanganannya
+                    oleh pengelola destinasi secara terbuka dan transparan.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-6 pt-2">
+                    <a href="{{ $urlLapor }}"
+                       class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-heading text-sm leading-5 font-bold text-ink shadow-lg transition hover:bg-mint">
+                        Laporkan Kerusakan <x-icon name="arrow_forward" size="18" />
+                    </a>
+                    <a href="#tentang" class="group inline-flex items-center gap-3 font-heading text-sm leading-5 font-semibold text-white/90 transition hover:text-white">
+                        <span class="motion-safe:animate-bounce flex size-11 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25 backdrop-blur-md transition-color group-hover:bg-white/25">
+                            <x-icon name="arrow_downward" size="20" />
+                        </span>
+                        Pelajari Lebih Lanjut
+                    </a>
                 </div>
             </div>
+        </div>
 
-            {{-- Statistik --}}
-            <div class="grid gap-6 md:grid-cols-3">
+        {{-- Strip bawah: statistik (DIUBAH: menggantikan alur status & section statistik) --}}
+        <div class="mx-auto w-full max-w-[1280px] px-4 pb-32 sm:px-8 sm:pb-40">
+            <div class="grid grid-cols-3 gap-3 border-t border-white/20 pt-6 sm:gap-6">
                 @foreach ([
-                    ['ikon' => 'assignment',   'kotak' => 'bg-mint text-primary',          'angka' => $statistik['total'],     'label' => 'Total Laporan Masuk',      'warna' => 'text-primary',       'teks' => 'Aspirasi wisatawan domestik dan mancanegara di destinasi wisata Bali.'],
-                    ['ikon' => 'check_circle', 'kotak' => 'bg-primary/10 text-primary',    'angka' => $statistik['selesai'],   'label' => 'Laporan Selesai Ditangani', 'warna' => 'text-primary',       'teks' => 'Fasilitas publik kembali berfungsi aman dengan foto bukti perbaikan.'],
-                    ['ikon' => 'forest',       'kotak' => 'bg-peach text-secondary-ink',   'angka' => $statistik['destinasi'], 'label' => 'Destinasi Terdaftar',      'warna' => 'text-secondary-ink', 'teks' => 'Mencakup pantai, pura, air terjun, hingga desa wisata di Bali.'],
+                    ['ikon' => 'assignment',   'angka' => $statistik['total'],     'label' => 'Total Laporan Masuk',       'teks' => 'Aspirasi wisatawan di destinasi wisata Bali'],
+                    ['ikon' => 'check_circle', 'angka' => $statistik['selesai'],   'label' => 'Laporan Selesai Ditangani', 'teks' => 'Kembali aman dengan foto bukti perbaikan'],
+                    ['ikon' => 'forest',       'angka' => $statistik['destinasi'], 'label' => 'Destinasi Terdaftar',       'teks' => 'Pantai, pura, air terjun, hingga desa wisata'],
                 ] as $stat)
-                    <div class="flex items-start gap-4 rounded-xl bg-soft p-6 drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-                        <span class="flex size-12 shrink-0 items-center justify-center rounded-lg {{ $stat['kotak'] }}">
+                    <div class="flex items-start gap-3 text-white sm:items-center">
+                        <span class="hidden size-12 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/20 backdrop-blur-md sm:flex">
                             <x-icon :name="$stat['ikon']" size="22" />
                         </span>
-                        <div>
-                            <p class="font-heading text-[32px] leading-10 font-bold text-ink">{{ $format($stat['angka']) }}</p>
-                            <p class="font-heading text-[15px] leading-[22px] font-bold {{ $stat['warna'] }}">{{ $stat['label'] }}</p>
-                            <p class="pt-1 text-[15px] leading-[22px] text-muted">{{ $stat['teks'] }}</p>
+                        <div class="flex min-w-0 flex-col">
+                            <p data-hitung="{{ $stat['angka'] }}" class="font-heading text-2xl leading-8 font-bold sm:text-[28px] sm:leading-9">{{ $format($stat['angka']) }}</p>
+                            <p class="font-heading text-xs leading-4 font-semibold text-white/85 sm:text-sm sm:leading-5">{{ $stat['label'] }}</p>
+                            <p class="hidden truncate text-xs leading-4 text-white/65 lg:block">{{ $stat['teks'] }}</p>
                         </div>
                     </div>
                 @endforeach
@@ -105,8 +102,11 @@
         </div>
     </section>
 
+    <div class="landing-palet">
     {{-- ============ TENTANG ============ --}}
-    <section id="tentang" class="scroll-mt-20 bg-white py-16 lg:py-24">
+    <section id="tentang" class="relative scroll-mt-20 bg-page py-16 lg:py-24">
+        <div aria-hidden="true"
+             class="pointer-events-none absolute inset-x-0 -top-48 h-48 bg-gradient-to-b from-page/0 via-page/60 to-page backdrop-blur-md [mask-image:linear-gradient(to_bottom,transparent,black_70%)]"></div>
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
             <x-section-header
                 eyebrow="Tentang Platform"
@@ -167,7 +167,7 @@
     </section>
 
     {{-- ============ TOP 3 DESTINASI ============ --}}
-    <section id="destinasi" class="scroll-mt-20 bg-white py-16 lg:py-24">
+    <section id="destinasi" class="scroll-mt-20 bg-page-alt py-16 lg:py-24">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
             <x-section-header
                 eyebrow="Data Infrastruktur"
@@ -258,7 +258,7 @@
     </section>
 
     {{-- ============ KONTAK ============ --}}
-    <section id="kontak" class="scroll-mt-20 bg-white py-16 lg:py-24">
+    <section id="kontak" class="scroll-mt-20 bg-page-alt py-16 lg:py-24">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
             <x-section-header
                 eyebrow="Pusat Bantuan"
@@ -316,4 +316,5 @@
             </div>
         </div>
     </section>
+    </div>
 </x-layouts.public>
