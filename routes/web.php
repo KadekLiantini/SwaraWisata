@@ -116,6 +116,10 @@ Route::middleware(['auth', 'role:pengelola'])
 
     Route::post('/laporan/{laporan}/riwayat/{riwayat}/komentar/{komentar}/balasan', [PengelolaLaporanController::class, 'storeBalasanKomentar'])
     ->name('laporan.komentar.balasan.store');
+    Route::put('/laporan/{laporan}/riwayat/{riwayat}/komentar/{komentar}', [PengelolaLaporanController::class, 'updateBalasanKomentar'])
+    ->name('laporan.komentar.balasan.update');
+    Route::delete('/laporan/{laporan}/riwayat/{riwayat}/komentar/{komentar}', [PengelolaLaporanController::class, 'destroyBalasanKomentar'])
+        ->name('laporan.komentar.balasan.destroy');
 });
 
 // Admin

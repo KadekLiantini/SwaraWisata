@@ -22,127 +22,127 @@ class PengelolaLaporanController extends Controller
         );
     }
     
-public function index(Request $request)
-{
-    $pengelola = auth()->user();
-    $idDestinasi = $pengelola->id_destinasi;
+    public function index(Request $request)
+    {
+        $pengelola = auth()->user();
+        $idDestinasi = $pengelola->id_destinasi;
 
-    // Filter status
-    $filter = $request->query('filter', 'semua');
+        // Filter status
+        $filter = $request->query('filter', 'semua');
 
-    if (!in_array($filter, [
-        'semua',
-        'dilihat',
-        'ditindaklanjuti',
-        'selesai',
-    ], true)) {
-        $filter = 'semua';
+        if (!in_array($filter, [
+            'semua',
+            'dilihat',
+            'ditindaklanjuti',
+            'selesai',
+        ], true)) {
+            $filter = 'semua';
+        }
+
+        // Pencarian
+        $search = trim($request->query('search', ''));
+
+        // Filter kategori
+        $kategori = $request->query('kategori', '');
+
+        // Pengurutan
+        $sort = $request->query('sort', 'terbaru');
+
+        if (!in_array($sort, ['terbaru', 'terlama'], true)) {
+            $sort = 'terbaru';
+        }
+
+        // Query dasar laporan milik destinasi pengelola
+        $laporanDasar = Laporan::query()
+            ->where('id_destinasi', $idDestinasi ?: 0);
+
+        // Hitung ringkasan status
+        $perluDitinjau = (clone $laporanDasar)
+            ->where('status', Laporan::STATUS_BELUM_DILIHAT)
+            ->count();
+
+        $dalamPeninjauan = (clone $laporanDasar)
+            ->where('status', Laporan::STATUS_DILIHAT)
+            ->count();
+
+        $sedangDiperbaiki = (clone $laporanDasar)
+            ->where('status', Laporan::STATUS_DITINDAKLANJUTI)
+            ->count();
+
+        $selesaiDiverifikasi = (clone $laporanDasar)
+            ->where('status', Laporan::STATUS_SELESAI)
+            ->count();
+
+        // Ambil laporan beserta relasinya
+        $query = Laporan::with([
+            'pelapor',
+            'destinasi',
+            'kategoriKerusakan',
+            'foto',
+        ])->where('id_destinasi', $idDestinasi ?: 0);
+
+        // Filter status
+        if ($filter === 'dilihat') {
+            $query->where('status', Laporan::STATUS_DILIHAT);
+        } elseif ($filter === 'ditindaklanjuti') {
+            $query->where('status', Laporan::STATUS_DITINDAKLANJUTI);
+        } elseif ($filter === 'selesai') {
+            $query->where('status', Laporan::STATUS_SELESAI);
+        }
+
+        // Pencarian judul, ID, atau username pelapor
+        if ($search !== '') {
+            $idSearch = ltrim($search, '#');
+
+            $query->where(function ($q) use ($search, $idSearch) {
+                $q->where('judul', 'like', "%{$search}%")
+                    ->orWhereHas('pelapor', function ($pelaporQuery) use ($search) {
+                        $pelaporQuery->where(
+                            'username',
+                            'like',
+                            "%{$search}%"
+                        );
+                    });
+
+                if ($idSearch !== '' && ctype_digit($idSearch)) {
+                    $q->orWhere('id_laporan', (int) $idSearch);
+                }
+            });
+        }
+
+        // Filter kategori
+        if ($kategori !== '') {
+            $query->where('id_kategori_kerusakan', $kategori);
+        }
+
+        // Pengurutan laporan
+        $query->orderBy(
+            'created_at',
+            $sort === 'terbaru' ? 'desc' : 'asc'
+        );
+
+        // Pagination: 6 laporan per halaman
+        $laporan = $query->paginate(6)->withQueryString();
+
+        // Daftar kategori untuk dropdown
+        $daftarKategori = KategoriKerusakan::query()
+        ->orderByRaw("CASE WHEN LOWER(nama) = 'lainnya' THEN 1 ELSE 0 END")
+        ->orderBy('nama')
+        ->get();
+
+        return view('pengelola.laporan.daftar', compact(
+            'laporan',
+            'filter',
+            'search',
+            'kategori',
+            'sort',
+            'daftarKategori',
+            'perluDitinjau',
+            'dalamPeninjauan',
+            'sedangDiperbaiki',
+            'selesaiDiverifikasi'
+        ));
     }
-
-    // Pencarian
-    $search = trim($request->query('search', ''));
-
-    // Filter kategori
-    $kategori = $request->query('kategori', '');
-
-    // Pengurutan
-    $sort = $request->query('sort', 'terbaru');
-
-    if (!in_array($sort, ['terbaru', 'terlama'], true)) {
-        $sort = 'terbaru';
-    }
-
-    // Query dasar laporan milik destinasi pengelola
-    $laporanDasar = Laporan::query()
-        ->where('id_destinasi', $idDestinasi ?: 0);
-
-    // Hitung ringkasan status
-    $perluDitinjau = (clone $laporanDasar)
-        ->where('status', Laporan::STATUS_BELUM_DILIHAT)
-        ->count();
-
-    $dalamPeninjauan = (clone $laporanDasar)
-        ->where('status', Laporan::STATUS_DILIHAT)
-        ->count();
-
-    $sedangDiperbaiki = (clone $laporanDasar)
-        ->where('status', Laporan::STATUS_DITINDAKLANJUTI)
-        ->count();
-
-    $selesaiDiverifikasi = (clone $laporanDasar)
-        ->where('status', Laporan::STATUS_SELESAI)
-        ->count();
-
-    // Ambil laporan beserta relasinya
-    $query = Laporan::with([
-        'pelapor',
-        'destinasi',
-        'kategoriKerusakan',
-        'foto',
-    ])->where('id_destinasi', $idDestinasi ?: 0);
-
-    // Filter status
-    if ($filter === 'dilihat') {
-        $query->where('status', Laporan::STATUS_DILIHAT);
-    } elseif ($filter === 'ditindaklanjuti') {
-        $query->where('status', Laporan::STATUS_DITINDAKLANJUTI);
-    } elseif ($filter === 'selesai') {
-        $query->where('status', Laporan::STATUS_SELESAI);
-    }
-
-    // Pencarian judul, ID, atau username pelapor
-    if ($search !== '') {
-        $idSearch = ltrim($search, '#');
-
-        $query->where(function ($q) use ($search, $idSearch) {
-            $q->where('judul', 'like', "%{$search}%")
-                ->orWhereHas('pelapor', function ($pelaporQuery) use ($search) {
-                    $pelaporQuery->where(
-                        'username',
-                        'like',
-                        "%{$search}%"
-                    );
-                });
-
-            if ($idSearch !== '' && ctype_digit($idSearch)) {
-                $q->orWhere('id_laporan', (int) $idSearch);
-            }
-        });
-    }
-
-    // Filter kategori
-    if ($kategori !== '') {
-        $query->where('id_kategori_kerusakan', $kategori);
-    }
-
-    // Pengurutan laporan
-    $query->orderBy(
-        'created_at',
-        $sort === 'terbaru' ? 'desc' : 'asc'
-    );
-
-    // Pagination: 6 laporan per halaman
-    $laporan = $query->paginate(6)->withQueryString();
-
-    // Daftar kategori untuk dropdown
-    $daftarKategori = KategoriKerusakan::query()
-    ->orderByRaw("CASE WHEN LOWER(nama) = 'lainnya' THEN 1 ELSE 0 END")
-    ->orderBy('nama')
-    ->get();
-
-    return view('pengelola.laporan.daftar', compact(
-        'laporan',
-        'filter',
-        'search',
-        'kategori',
-        'sort',
-        'daftarKategori',
-        'perluDitinjau',
-        'dalamPeninjauan',
-        'sedangDiperbaiki',
-        'selesaiDiverifikasi'
-    ));
-}
 
     private function pastikanMilikPengelola(
         Laporan $laporan,
@@ -362,8 +362,8 @@ public function index(Request $request)
         Storage::disk('public')->delete($fotoLama);
 
         return redirect()
-            ->route('pengelola.laporan.show', $laporan->id_laporan)
-            ->with('success', 'Riwayat penanganan berhasil diperbarui.');
+            ->route('pengelola.laporan.show', $laporan->id_laporan);
+
     }
 
     public function destroyRiwayat(
@@ -390,6 +390,72 @@ public function index(Request $request)
 
     public function storeBalasanKomentar(Request $request, Laporan $laporan, RiwayatPenanganan $riwayat, Komentar $komentar
     ) {
+    $this->pastikanMilikDestinasi($laporan);
+
+    abort_unless(
+    (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+    404
+    );
+
+    abort_unless(
+    (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat
+    && $komentar->id_parent === null,
+    404
+    );
+
+    $validated = $request->validate([
+    'isi' => ['required', 'string', 'max:300'],
+    ]);
+
+    if ($komentar->balasan()->exists()) {
+    if ($request->expectsJson()) {
+        return response()->json([
+            'message' => 'Komentar ini sudah memiliki tanggapan resmi.',
+        ], 422);
+    }
+
+    return redirect()
+        ->route('pengelola.laporan.show', $laporan->id_laporan)
+        ->with('error', 'Komentar ini sudah memiliki tanggapan resmi.');
+    }
+
+    $balasan = Komentar::create([
+    'id_riwayat' => $riwayat->id_riwayat,
+    'id_akun' => auth()->user()->id_akun,
+    'id_parent' => $komentar->id_komentar,
+    'isi' => $validated['isi'],
+    ]);
+
+    if ($request->expectsJson()) {
+
+    $balasan->load('penulis');
+
+    return response()->json([
+    'message' => 'Tanggapan berhasil dikirim.',
+    'balasan' => [
+        'id' => $balasan->id_komentar,
+        'isi' => $balasan->isi,
+        'penulis' => $balasan->penulis->username,
+        'update_url' => route('pengelola.laporan.komentar.balasan.update', [
+            $laporan->id_laporan,
+            $riwayat->id_riwayat,
+            $balasan->id_komentar,
+        ]),
+        'delete_url' => route('pengelola.laporan.komentar.balasan.destroy', [
+            $laporan->id_laporan,
+            $riwayat->id_riwayat,
+            $balasan->id_komentar,
+        ]),
+        ],
+    ], 201);
+    }
+
+    return redirect()
+     ->route('pengelola.laporan.show', $laporan->id_laporan);
+    }
+
+    public function updateBalasanKomentar(Request $request, Laporan $laporan, RiwayatPenanganan $riwayat, Komentar $komentar
+    ) {
         $this->pastikanMilikDestinasi($laporan);
 
         abort_unless(
@@ -399,30 +465,58 @@ public function index(Request $request)
 
         abort_unless(
             (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat
-            && $komentar->id_parent === null,
+            && $komentar->id_parent !== null,
             404
+        );
+
+        abort_unless(
+            (int) $komentar->id_akun === (int) auth()->user()->id_akun,
+            403,
+            'Kamu hanya dapat mengubah tanggapan milik sendiri.'
         );
 
         $validated = $request->validate([
             'isi' => ['required', 'string', 'max:300'],
         ]);
-        
-        // Cegah pengelola membalas komentar yang sudah ditanggapi
-        if ($komentar->balasan()->exists()) {
-            return redirect()
-                ->route('pengelola.laporan.show', $laporan->id_laporan)
-                ->with('error', 'Komentar ini sudah memiliki tanggapan resmi.');
-        }
 
-        Komentar::create([
-            'id_riwayat' => $riwayat->id_riwayat,
-            'id_akun' => auth()->user()->id_akun,
-            'id_parent' => $komentar->id_komentar,
+        $komentar->update([
             'isi' => $validated['isi'],
         ]);
 
-        return redirect()
-            ->route('pengelola.laporan.show', $laporan->id_laporan)
-            ->with('success', 'Tanggapan berhasil dikirim.');
+        return response()->json([
+            'message' => 'Tanggapan berhasil diperbarui.',
+            'komentar' => [
+                'id' => $komentar->id_komentar,
+                'isi' => $komentar->isi,
+            ],
+        ]);
+    }
+
+    public function destroyBalasanKomentar(Request $request, Laporan $laporan, RiwayatPenanganan $riwayat, Komentar $komentar
+    ) {
+        $this->pastikanMilikDestinasi($laporan);
+
+        abort_unless(
+            (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat
+            && $komentar->id_parent !== null,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_akun === (int) auth()->user()->id_akun,
+            403,
+            'Kamu hanya dapat menghapus tanggapan milik sendiri.'
+        );
+
+        $komentar->delete();
+
+        return response()->json([
+            'message' => 'Tanggapan berhasil dihapus.',
+        ]);
     }
 }

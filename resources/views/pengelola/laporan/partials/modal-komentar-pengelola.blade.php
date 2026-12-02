@@ -1,8 +1,10 @@
+
 {{-- =========================================================
      MODAL KOMENTAR PENGELOLA (VERSI DINAMIS)
      Isi daftar komentar diambil JavaScript dari <template>
      di bagian bawah file ini, sesuai data-riwayat-id tombol.
 ========================================================== --}}
+
 <div
     id="modal-komentar-pengelola"
     class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/50 p-4"
@@ -29,7 +31,7 @@
                 aria-label="Tutup modal"
                 class="rounded-lg p-2 text-subtle transition hover:bg-soft cursor-pointer"
             >
-                <x-icon name="close" size="20" />
+                <x-icon name="close" size="16" />
             </button>
         </div>
 
@@ -99,11 +101,25 @@
     </div>
 </div>
 
-{{-- Template komentar berdasarkan riwayat penanganan --}}
+{{-- =========================================================
+     TEMPLATE KOMENTAR BERDASARKAN RIWAYAT PENANGANAN
+========================================================== --}}
+
 @foreach ($laporan->riwayat as $riwayat)
     <template data-komentar-riwayat="{{ $riwayat->id_riwayat }}">
+
         @forelse ($riwayat->komentar as $komentar)
-            <div class="rounded-xl border border-line bg-white p-4">
+
+            {{-- Komentar utama --}}
+            <div
+                data-komentar-induk="{{ $komentar->id_komentar }}"
+                data-balasan-action="{{ route('pengelola.laporan.komentar.balasan.store', [
+                    $laporan->id_laporan,
+                    $riwayat->id_riwayat,
+                    $komentar->id_komentar,
+                ]) }}"
+                class="rounded-xl border border-line bg-white p-4"
+            >
 
                 {{-- Informasi penulis komentar --}}
                 <div class="flex items-start justify-between gap-3">
@@ -136,45 +152,105 @@
                     </span>
                 </div>
 
-                {{-- Isi komentar --}}
-                <p class="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-ink">
+                {{-- Isi komentar utama --}}
+                <p class="mt-0 whitespace-pre-line break-words text-sm leading-relaxed text-ink">
                     {{ $komentar->isi }}
                 </p>
 
-                {{-- Balasan pengelola --}}
-                @foreach ($komentar->balasan as $balasan)
-                    <div class="mt-4 rounded-lg bg-soft p-3">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex min-w-0 flex-wrap items-center gap-2">
-                                <x-icon name="reply" size="17" class="shrink-0 text-primary" />
+                {{-- =================================================
+                     DAFTAR BALASAN PENGELOLA
+                ================================================== --}}
+                <div data-daftar-balasan>
 
-                                <span class="text-sm font-semibold text-primary">
-                                    {{ $balasan->penulis->username ?? 'Pengelola' }}
-                                </span>
+                    @foreach ($komentar->balasan as $balasan)
 
-                                <span class="rounded-full bg-mint/50 px-2 py-0.5 text-xs font-medium text-primary">
-                                    Tanggapan Resmi
-                                </span>
+                        <div
+                            data-komentar-item="{{ $balasan->id_komentar }}"
+                            class="mt-3 rounded-lg bg-soft p-3"
+                        >
+
+                            {{-- Identitas pengelola --}}
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex min-w-0 items-center gap-2">
+                                    <x-icon name="reply" class="text-primary" />
+                                    <p class="text-sm font-semibold text-primary">
+                                        {{ $balasan->penulis->username ?? 'Pengelola' }}
+                                    </p>
+
+                                    <span class="inline-flex items-center rounded-full bg-mint/50 px-2 py-0.5 text-xs font-semibold text-primary">
+                                        Tanggapan Resmi
+                                    </span>
+                                </div>
+
+                                <p class="shrink-0 text-right text-xs text-subtle">
+                                    {{ $balasan->created_at?->timezone('Asia/Makassar')->locale('id')->translatedFormat('j F Y, H:i') ?? '-' }} WITA
+                                </p>
                             </div>
 
-                            <span class="shrink-0 text-xs text-subtle">
-                                {{ $balasan->created_at->timezone('Asia/Makassar')->locale('id')->translatedFormat('j F Y, H:i') }} WITA
-                            </span>
+                            {{-- Isi balasan --}}
+                            <p
+                                data-komentar-isi
+                                class="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-ink"
+                            >{{ $balasan->isi }}</p>
+
+                            {{-- Tombol edit dan hapus hanya untuk pemilik balasan --}}
+                            @if ((int) $balasan->id_akun === (int) auth()->user()->id_akun)
+
+                                <div class="mt-1 flex justify-end gap-0">
+
+                                    {{-- Edit --}}
+                                    <button
+                                        type="button"
+                                        data-edit-komentar
+                                        data-update-url="{{ route('pengelola.laporan.komentar.balasan.update', [
+                                            $laporan->id_laporan,
+                                            $riwayat->id_riwayat,
+                                            $balasan->id_komentar,
+                                        ]) }}"
+                                        aria-label="Edit tanggapan"
+                                        title="Edit tanggapan"
+                                        class="flex h-6 w-6 items-center justify-center p-0 text-primary/80 transition hover:text-primary cursor-pointer"
+                                    >
+                                        <x-icon name="edit" size="16" />
+                                    </button>
+
+                                    {{-- Hapus --}}
+                                    <button
+                                        type="button"
+                                        data-hapus-komentar
+                                        data-delete-url="{{ route('pengelola.laporan.komentar.balasan.destroy', [
+                                            $laporan->id_laporan,
+                                            $riwayat->id_riwayat,
+                                            $balasan->id_komentar,
+                                        ]) }}"
+                                        aria-label="Hapus tanggapan"
+                                        title="Hapus tanggapan"
+                                        class="flex h-6 w-6 items-center justify-center p-0 text-danger/80 transition hover:text-danger cursor-pointer"
+                                    >
+                                        <x-icon name="delete" size="16" />
+                                    </button>
+
+                                </div>
+                            @endif
+
                         </div>
 
-                        <p class="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-ink">
-                            {{ $balasan->isi }}
-                        </p>
-                    </div>
-                @endforeach
+                    @endforeach
+
+                </div>
+                {{-- Akhir daftar balasan --}}
 
                 {{-- Status atau tombol balas komentar --}}
-                <div class="mt-3 flex justify-end">
+                <div data-status-balasan class="mt-3 flex justify-end">
+
                     @if ($komentar->balasan->isNotEmpty())
+
                         <span class="rounded-lg bg-soft px-3 py-2 text-xs font-semibold text-muted">
                             Sudah Ditanggapi
                         </span>
+
                     @else
+
                         <button
                             type="button"
                             data-pilih-komentar
@@ -187,13 +263,20 @@
                         >
                             Balas Komentar
                         </button>
+
                     @endif
+
                 </div>
+
             </div>
+
         @empty
+
             <p class="rounded-xl bg-soft p-4 text-sm text-subtle">
                 Belum ada komentar pada tahap penanganan ini.
             </p>
+
         @endforelse
+
     </template>
 @endforeach
