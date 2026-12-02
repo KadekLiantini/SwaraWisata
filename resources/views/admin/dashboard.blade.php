@@ -250,11 +250,10 @@
                                 <td class="px-5 py-4 text-center ">
                                     <a
                                         href="{{ route('admin.pengajuan.index', ['verifikasi' => $pengajuan->id_pengajuan]) }}"
-                                        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-primary-hover"
+                                        class="inline-flex size-9 items-center justify-center rounded-lg bg-primary text-white shadow-xs transition hover:bg-primary-hover"
                                         title="Periksa dan putuskan pengajuan {{ $pengajuan->nama_lokasi }}"
                                     >
-                                        <x-icon name="visibility" size="15" />
-                                        <span>Periksa &amp; Putuskan</span>
+                                        <x-icon name="visibility" size="18" />
                                     </a>
                                 </td>
                             </tr>

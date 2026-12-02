@@ -192,14 +192,7 @@
                                 {{-- AKSI --}}
                                 <td class="px-2 py-4">
                                     <div class="flex items-center justify-center gap-2">
-                                        <x-button
-                                            :href="route('admin.kategori.edit', ['id_kategori_kerusakan' => $item->id_kategori_kerusakan])"
-                                            variant="ghost"
-                                            size="sm"
-                                            class="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap"
-                                        >
-                                            Edit
-                                        </x-button>
+                                        <a href="{{ route('admin.kategori.edit', ['id_kategori_kerusakan' => $item->id_kategori_kerusakan]) }}" title="Edit kategori {{ $item->nama }}" aria-label="Edit kategori {{ $item->nama }}" class="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-soft-blue text-ink transition hover:bg-primary hover:text-white"><x-icon name="edit" size="18" /></a>
 
                                         <form
                                             method="POST"
@@ -211,14 +204,7 @@
                                             @csrf
                                             @method('PATCH')
 
-                                            <x-button
-                                                type="submit"
-                                                variant="{{ $item->is_active ? 'outline' : 'primary' }}"
-                                                size="sm"
-                                                class="min-w-[105px] justify-center whitespace-nowrap"
-                                            >
-                                                {{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
-                                            </x-button>
+                                            <button type="submit" title="{{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }} kategori {{ $item->nama }}" aria-label="{{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }} kategori {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg transition {{ $item->is_active ? 'bg-danger-soft text-danger hover:bg-danger hover:text-white' : 'bg-primary/15 text-primary hover:bg-primary hover:text-white' }}"><x-icon :name="$item->is_active ? 'toggle_off' : 'toggle_on'" size="20" /></button>
                                         </form>
                                     </div>
                                 </td>
