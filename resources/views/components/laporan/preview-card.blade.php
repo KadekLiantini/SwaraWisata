@@ -8,7 +8,7 @@
 @props([
     'laporan',
     'href' => '#',
-    'action' => 'Lihat Selengkapnya (Masuk)',
+    'action' => 'Lihat Selengkapnya',
     'actionIcon' => 'lock',
 ])
 
