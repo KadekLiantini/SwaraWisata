@@ -76,13 +76,13 @@
                 </div>
 
                 <div>
-                    <label for="id_kabupaten" class="sr-only">Filter Kabupaten / Kota</label>
+                    <label for="id_kabupaten" class="sr-only">Filter Kabupaten &amp; Kecamatan</label>
                     <select
                         id="id_kabupaten"
                         name="id_kabupaten"
                         class="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-xs font-medium text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
                     >
-                        <option value="">Semua Kabupaten / Kota</option>
+                        <option value="">Semua Kabupaten</option>
                         @foreach ($kabupaten as $item)
                             <option value="{{ $item->id_kabupaten }}" @selected($idKabupaten === (int) $item->id_kabupaten)>
                                 {{ $item->label }}
@@ -133,10 +133,10 @@
                         <tr class="text-[10px] font-semibold uppercase tracking-wider text-muted">
                             <th class="px-5 py-3.5">Username</th>
                             <th class="px-3 py-3.5">Destinasi yang<br>Dikelola</th>
-                            <th class="px-3 py-3.5">Kabupaten<br>/ Kota</th>
+                            <th class="px-3 py-3.5">Kabupaten &amp;<br>Kecamatan</th>
                             <th class="px-3 py-3.5">Tanggal<br>Dibuat</th>
                             <th class="px-3 py-3.5">Status</th>
-                            <th class="px-5 py-3.5 text-right">Aksi</th>
+                            <th class="px-5 py-3.5 text-center">Aksi</th>
                         </tr>
                     </thead>
 
@@ -189,7 +189,7 @@
                                     @endif
                                 </td>
 
-                                {{-- Kolom 3: Kabupaten / Kota --}}
+                                {{-- Kolom 3: Kabupaten &amp; Kecamatan --}}
                                 <td class="px-3 py-4">
                                     <p class="text-xs font-medium text-ink">
                                         {{ $destinasi?->kecamatan?->kabupaten?->label ?? '-' }}
@@ -225,7 +225,7 @@
 
                                 {{-- Kolom 6: Aksi Edit & Hapus --}}
                                 <td class="whitespace-nowrap px-5 py-4">
-                                    <div class="flex items-center justify-end gap-5">
+                                    <div class="flex items-center justify-center gap-5">
                                         <button
                                             type="button"
                                             data-buka-edit

@@ -66,7 +66,7 @@
 
                         <x-form.select
                             name="id_kecamatan"
-                            label="Kecamatan / Wilayah"
+                            label="Kecamatan / Kabupaten"
                             :options="$kecamatan"
                             :selected="old('id_kecamatan', $destinasi->id_kecamatan)"
                             required
@@ -79,6 +79,7 @@
                             placeholder="https://maps.google.com/..."
                             value="{{ old('link_maps', $destinasi->link_maps) }}"
                             maxlength="500"
+                            required
                         />
                     </div>
 
