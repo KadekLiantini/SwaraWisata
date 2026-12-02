@@ -11,6 +11,7 @@ use App\Models\Laporan;
 use App\Models\RiwayatPenanganan;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class DashboardController extends Controller
 {
@@ -71,7 +72,6 @@ class DashboardController extends Controller
         // Pembaruan laporan yang sudah dilihat pengelola
         $laporanDilihat = Laporan::with('destinasi')
             ->where('id_akun', $akun->id_akun)
-            ->where('status', Laporan::STATUS_DILIHAT)
             ->whereNotNull('dilihat_pada')
             ->get()
             ->map(fn ($laporan) => (object) [
@@ -90,12 +90,27 @@ class DashboardController extends Controller
             })
             ->get();
 
-        // Gabungkan kedua sumber pembaruan
-        $pembaruan = $laporanDilihat
+        // Gabungkan dan urutkan seluruh pembaruan
+        $semuaPembaruan = $laporanDilihat
             ->concat($riwayatPenanganan)
             ->sortByDesc('created_at')
-            ->take(3)
             ->values();
+
+        // Pagination pembaruan: 5 card per halaman
+        $perHalaman = 5;
+        $halaman = LengthAwarePaginator::resolveCurrentPage('pembaruan_page');
+
+        $pembaruan = new LengthAwarePaginator(
+            $semuaPembaruan->forPage($halaman, $perHalaman)->values(),
+            $semuaPembaruan->count(),
+            $perHalaman,
+            $halaman,
+            [
+                'path' => $request->url(),
+                'pageName' => 'pembaruan_page',
+                'query' => $request->query(),
+            ]
+        );
 
         // Kembalikan halaman dashboard
         return view('wisatawan.beranda', compact(

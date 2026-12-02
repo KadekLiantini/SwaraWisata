@@ -209,7 +209,7 @@
                     <div>
                         {{-- Pagination --}}
                         @if ($destinasi->hasPages())
-                            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white px-6 py-4 shadow-sm">
+                            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white px-4 py-4 shadow-sm">
 
                                 <p class="text-sm text-text">
                                     Menampilkan
@@ -221,7 +221,7 @@
                                     destinasi
                                 </p>
 
-                                <nav class="flex items-center gap-2" aria-label="Halaman">
+                                <nav class="flex max-w-full flex-wrap items-center justify-center gap-1.5" aria-label="Halaman">
                                     @if ($destinasi->onFirstPage())
                                         <span class="grid size-10 place-items-center rounded-lg bg-soft text-ink opacity-40">&lsaquo;</span>
                                     @else
@@ -230,15 +230,39 @@
                                             class="grid size-10 place-items-center rounded-lg bg-soft text-ink transition hover:bg-[#dee8ff]">&lsaquo;</a>
                                     @endif
 
-                                    @foreach ($destinasi->getUrlRange(1, $destinasi->lastPage()) as $page => $url)
-                                        @if ($page == $destinasi->currentPage())
-                                            <span class="grid size-10 place-items-center rounded-lg bg-[#005f49] text-sm font-semibold text-white">
+                                    @php
+                                        $currentPage = $destinasi->currentPage();
+                                        $lastPage = $destinasi->lastPage();
+
+                                        if ($currentPage <= 2) {
+                                            $visiblePages = range(1, min(3, $lastPage));
+                                        } elseif ($currentPage >= $lastPage - 1) {
+                                            $visiblePages = range(max(1, $lastPage - 2), $lastPage);
+                                        } else {
+                                            $visiblePages = range($currentPage - 1, $currentPage + 1);
+                                        }
+
+                                        $visiblePages = collect([1, ...$visiblePages, $lastPage])
+                                            ->unique()
+                                            ->sort()
+                                            ->values();
+                                    @endphp
+
+                                    @foreach ($visiblePages as $index => $page)
+                                        @if ($index > 0 && $page - $visiblePages[$index - 1] > 1)
+                                            <span class="grid size-10 shrink-0 place-items-center text-sm text-muted">
+                                                ...
+                                            </span>
+                                        @endif
+
+                                        @if ($page == $currentPage)
+                                            <span class="grid size-10 shrink-0 place-items-center rounded-lg bg-[#005f49] text-sm font-semibold text-white">
                                                 {{ $page }}
                                             </span>
                                         @else
-                                            <a href="{{ $url }}"
+                                            <a href="{{ $destinasi->url($page) }}"
                                                 data-live-link
-                                                class="grid size-10 place-items-center rounded-lg bg-soft text-sm font-semibold text-ink transition hover:bg-[#dee8ff]">
+                                                class="grid size-10 shrink-0 place-items-center rounded-lg bg-soft text-sm font-semibold text-ink transition hover:bg-[#dee8ff]">
                                                 {{ $page }}
                                             </a>
                                         @endif
@@ -363,6 +387,84 @@
                             </div>
                         @endforelse
                     </div>
+
+                    {{-- Pagination pembaruan --}}
+                    @if ($pembaruan->hasPages())
+                        <div class="mt-4 border-t border-soft-strong pt-3">
+                            <p class="mb-3 text-xs text-muted">
+                                Menampilkan
+                                <strong class="text-ink">
+                                    {{ $pembaruan->firstItem() }}–{{ $pembaruan->lastItem() }}
+                                </strong>
+                                dari
+                                <strong class="text-ink">{{ $pembaruan->total() }}</strong>
+                                pembaruan
+                            </p>
+
+                            <nav class="flex max-w-full flex-wrap items-center justify-center gap-1.5"
+                                aria-label="Pagination pembaruan">
+
+                                @if ($pembaruan->onFirstPage())
+                                    <span class="grid size-8 place-items-center rounded-lg bg-soft text-ink opacity-40">
+                                        &lsaquo;
+                                    </span>
+                                @else
+                                    <a href="{{ $pembaruan->previousPageUrl() }}"
+                                        class="grid size-8 place-items-center rounded-lg bg-soft text-ink transition hover:bg-[#dee8ff]">
+                                        &lsaquo;
+                                    </a>
+                                @endif
+
+                                @php
+                                    $currentPage = $pembaruan->currentPage();
+                                    $lastPage = $pembaruan->lastPage();
+
+                                    if ($currentPage <= 2) {
+                                        $visiblePages = range(1, min(3, $lastPage));
+                                    } elseif ($currentPage >= $lastPage - 1) {
+                                        $visiblePages = range(max(1, $lastPage - 2), $lastPage);
+                                    } else {
+                                        $visiblePages = range($currentPage - 1, $currentPage + 1);
+                                    }
+
+                                    $visiblePages = collect([1, ...$visiblePages, $lastPage])
+                                        ->unique()
+                                        ->sort()
+                                        ->values();
+                                @endphp
+
+                                @foreach ($visiblePages as $index => $page)
+                                    @if ($index > 0 && $page - $visiblePages[$index - 1] > 1)
+                                        <span class="grid size-8 shrink-0 place-items-center text-xs text-muted">
+                                            ...
+                                        </span>
+                                    @endif
+
+                                    @if ($page == $currentPage)
+                                        <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#005f49] text-xs font-semibold text-white">
+                                            {{ $page }}
+                                        </span>
+                                    @else
+                                        <a href="{{ $pembaruan->url($page) }}"
+                                            class="grid size-8 shrink-0 place-items-center rounded-lg bg-soft text-xs font-semibold text-ink transition hover:bg-[#dee8ff]">
+                                            {{ $page }}
+                                        </a>
+                                    @endif
+                                @endforeach
+
+                                @if ($pembaruan->hasMorePages())
+                                    <a href="{{ $pembaruan->nextPageUrl() }}"
+                                        class="grid size-8 place-items-center rounded-lg bg-soft text-ink transition hover:bg-[#dee8ff]">
+                                        &rsaquo;
+                                    </a>
+                                @else
+                                    <span class="grid size-8 place-items-center rounded-lg bg-soft text-ink opacity-40">
+                                        &rsaquo;
+                                    </span>
+                                @endif
+                            </nav>
+                        </div>
+                    @endif
 
                     <div class="mt-3">
                         @if (Route::has('laporan.index'))
