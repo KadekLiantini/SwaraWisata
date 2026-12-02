@@ -52,6 +52,7 @@
         <x-footer />
     @endif
 
+    <x-dialog.konfirmasi-logout />
     @stack('scripts')
 </body>
 </html>
