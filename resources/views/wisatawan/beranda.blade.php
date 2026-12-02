@@ -33,7 +33,7 @@
 
                 <x-card padding="md">
                     <div class="flex items-center justify-between">
-                        <p class="text-xs font-semibold uppercase text-subtle">Menunggu / Dilihat</p>
+                        <p class="text-xs font-semibold uppercase text-subtle">Belum Dilihat / Dilihat</p>
                         <span class="rounded-lg bg-soft-strong p-2 text-ink">
                             <x-icon name="visibility" />
                         </span>
@@ -53,20 +53,20 @@
                     </div>
                     <div class="mt-3 flex items-end gap-2">
                         <span class="font-heading text-4xl font-bold text-secondary-ink">{{ $ditindaklanjuti }}</span>
-                        <span class="mb-1 text-xs text-muted">Sedang aksi</span>
+                        <span class="mb-1 text-xs text-muted">Sedang ditindaklanjuti</span>
                     </div>
                 </x-card>
 
                 <x-card padding="md">
                     <div class="flex items-center justify-between">
-                        <p class="text-xs font-semibold uppercase text-primary">Selesai Ditangani</p>
+                        <p class="text-xs font-semibold uppercase text-primary">Selesai</p>
                         <span class="rounded-lg bg-mint p-2 text-primary">
                             <x-icon name="verified" />
                         </span>
                     </div>
                     <div class="mt-3 flex items-end gap-2">
                         <span class="font-heading text-4xl font-bold text-primary">{{ $selesai }}</span>
-                        <span class="mb-1 text-xs text-muted">Tuntas dipulihkan</span>
+                        <span class="mb-1 text-xs text-muted">Selesai Ditindaklanjuti</span>
                     </div>
                 </x-card>
             </div>
@@ -96,14 +96,14 @@
                     <div>
                         <label for="kabupaten" class="mb-1 flex items-center gap-1 text-xs font-semibold text-subtle">
                             <x-icon name="location_on" size="15" />
-                            Wilayah
+                            Kabupaten / Kota
                         </label>
                         <select
                             name="kabupaten"
                             id="kabupaten"
                             class="w-full rounded-lg border-0 bg-soft px-3 py-3 text-sm text-ink focus:ring-1 focus:ring-primary"
                         >
-                            <option value="">Semua Wilayah Terdaftar</option>
+                            <option value="">Semua Kabupaten / Kota</option>
                             @foreach ($kabupaten as $wilayah)
                                 <option value="{{ $wilayah->id_kabupaten }}"
                                     @selected(request('kabupaten') == $wilayah->id_kabupaten)>

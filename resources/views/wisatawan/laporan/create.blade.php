@@ -82,10 +82,10 @@
         {{-- Statistik Laporan --}}
         <section class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
 
-            {{-- Total Aduan --}}
+            {{-- Total Laporan --}}
             <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted">Total Aduan</span>
+                    <span class="text-xs font-semibold text-muted">Total Laporan</span>
                     <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                         <x-icon name="description" size="19" />
                     </span>
@@ -96,10 +96,10 @@
                 <p class="mt-1 text-xs text-muted">Laporan wisatawan</p>
             </div>
 
-            {{-- Menunggu Tindakan --}}
+            {{-- Laporan Dilihat --}}
             <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted">Menunggu Tindakan</span>
+                    <span class="text-xs font-semibold text-muted">Dilihat</span>
                     <span class="flex size-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                         <x-icon name="schedule" size="19" />
                     </span>
@@ -107,13 +107,13 @@
                 <p class="mt-3 font-heading text-3xl font-extrabold text-ink">
                     {{ $menungguTindakan }}
                 </p>
-                <p class="mt-1 text-xs text-muted">Telah dilihat pengelola</p>
+                <p class="mt-1 text-xs text-muted">Laporan telah dilihat pengelola</p>
             </div>
 
-            {{-- Sedang Diproses --}}
+            {{-- Laporan Ditindaklanjuti --}}
             <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-[#855300]">Sedang Diproses</span>
+                    <span class="text-xs font-semibold text-[#855300]">Ditindaklanjuti</span>
                     <span class="flex size-9 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
                         <x-icon name="engineering" size="19" />
                     </span>
@@ -124,10 +124,10 @@
                 <p class="mt-1 text-xs text-muted">Tim Teknis dalam perbaikan</p>
             </div>
 
-            {{-- Tuntas Diperbaiki --}}
+            {{-- Selesai --}}
             <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-[#005F49]">Tuntas Diperbaiki</span>
+                    <span class="text-xs font-semibold text-[#005F49]">Selesai</span>
                     <span class="flex size-9 items-center justify-center rounded-lg bg-green-50 text-green-600">
                         <x-icon name="check_circle" size="19" />
                     </span>
