@@ -7,6 +7,7 @@ import "./admin-kategori.js";
 import "./navbar-transparan";
 import "./teks-ketik";
 import "./hitung-angka";
+import "./ganti-isi.js";
 
 /*
  | Interaksi kecil untuk komponen form SwaraWisata.

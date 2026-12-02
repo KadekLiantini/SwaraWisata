@@ -18,8 +18,8 @@
     <x-slot:nav>
         <a href="#tentang">Tentang</a>
         <a href="#cara-lapor">Cara Lapor</a>
-        <a href="#destinasi">Destinasi</a>
-        <a href="#laporan">Laporan</a>
+        <a href="#destinasi">Peringkat Destinasi</a>
+        <a href="#laporan">Laporan Terbaru</a>
         <a href="#kontak">Kontak Kami</a>
     </x-slot:nav>
 
@@ -50,7 +50,7 @@
                     $kalimatTerpanjang = array_reduce($kalimatKetik, fn ($a, $b) => mb_strlen($b) > mb_strlen($a) ? $b : $a, '');
                 @endphp
                 
-                <h1 class="font-heading text-[44px] leading-[1.05] font-bold tracking-[-1.5px] text-white sm:text-6xl lg:text-[68px]">
+                <h1 class="font-heading text-[40px] leading-[1.05] font-bold tracking-[-1.5px] text-white sm:text-5xl lg:text-[62px]">
                     Suarakan Kerusakan,<br>
                     <span class="sr-only">{{ $kalimatKetik[0] }}</span>
                     <span aria-hidden="true" data-ketik='@json($kalimatKetik)' class="inline-grid text-white">
@@ -104,7 +104,7 @@
 
     <div class="landing-palet">
     {{-- ============ TENTANG ============ --}}
-    <section id="tentang" class="relative scroll-mt-20 bg-page py-16 lg:py-24">
+    <section id="tentang" class="relative scroll-mt-10 bg-page py-16 lg:py-24">
         <div aria-hidden="true"
              class="pointer-events-none absolute inset-x-0 -top-48 h-48 bg-gradient-to-b from-page/0 via-page/60 to-page backdrop-blur-md [mask-image:linear-gradient(to_bottom,transparent,black_70%)]"></div>
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
@@ -139,7 +139,7 @@
     </section>
 
     {{-- ============ CARA LAPOR ============ --}}
-    <section id="cara-lapor" class="scroll-mt-20 bg-page py-16 lg:py-24">
+    <section id="cara-lapor" class="scroll-mt-10 bg-page py-16 lg:py-24">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
             <x-section-header
                 eyebrow="Panduan & Prosedur"
@@ -166,73 +166,156 @@
         </div>
     </section>
 
-    {{-- ============ TOP 3 DESTINASI ============ --}}
-    <section id="destinasi" class="scroll-mt-20 bg-page-alt py-16 lg:py-24">
-        <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
-            <x-section-header
-                eyebrow="Data Infrastruktur"
-                tone="mint"
-                align="left"
-                title="Top 3 Destinasi dengan Laporan Terbanyak"
-                description="Berdasarkan seluruh laporan akumulatif"
-            />
+    {{-- ============ TOP 3 DESTINASI (DIUBAH: grafik batang bentuk podium) ============ --}}
+    @php
+        // Podium: juara 2 di kiri, juara 1 di tengah, juara 3 di kanan
+        $urutanPodium = collect([1, 0, 2])->filter(fn ($i) => isset($top3[$i]))->values();
+        $gayaPeringkat = [
+            0 => ['cincin' => 'ring-secondary',  'lencana' => 'bg-secondary text-[#684000]', 'alas' => 'h-24 bg-gradient-to-b from-secondary/35 to-secondary/10', 'foto' => 'size-24'],
+            1 => ['cincin' => 'ring-[#b9c3c9]',  'lencana' => 'bg-[#dfe4e7] text-ink',        'alas' => 'h-16 bg-gradient-to-b from-[#cfd6da]/70 to-[#cfd6da]/20', 'foto' => 'size-20'],
+            2 => ['cincin' => 'ring-[#d39a6a]',  'lencana' => 'bg-[#f1d2b6] text-[#6b3d16]',  'alas' => 'h-10 bg-gradient-to-b from-[#e3b48c]/60 to-[#e3b48c]/15', 'foto' => 'size-20'],
+        ];
+        $fotoDestinasi = fn ($d) => ! $d->foto ? null
+            : (str_starts_with($d->foto, 'http') || str_starts_with($d->foto, '/') ? $d->foto : asset('storage/'.$d->foto));
+    @endphp
+    <section id="destinasi" class="scroll-mt-14 bg-page-alt py-16 lg:py-24">
+        {{-- DIUBAH: id grafik-top3 = bagian yang diganti saat filter periode diklik (resources/js/ganti-isi.js) --}}
+        <div id="grafik-top3" class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <x-section-header
+                    eyebrow="Data Infrastruktur"
+                    tone="mint"
+                    align="left"
+                    title="Top 3 Destinasi dengan Laporan Terbanyak"
+                    :description="($periode === '30-hari' ? 'Berdasarkan laporan 30 hari terakhir.' : 'Berdasarkan seluruh laporan akumulatif.').' Arahkan kursor atau ketuk podium untuk melihat rinciannya.'"
+                />
+                <div class="flex flex-col items-start gap-3 sm:items-end">
+                    {{-- BARU: filter periode --}}
+                    <nav aria-label="Periode data" class="inline-flex rounded-full bg-soft p-1 font-heading text-xs leading-4 font-semibold">
+                        @foreach (['semua' => 'Semua Periode', '30-hari' => '30 Hari Terakhir'] as $nilai => $teks)
+                            <a href="{{ route('home', $nilai === 'semua' ? [] : ['periode' => $nilai]) }}#destinasi"
+                               data-ganti-isi="#grafik-top3"
+                               @if ($periode === $nilai) aria-current="true" @endif
+                               @class([
+                                   'rounded-full px-4 py-2 transition',
+                                   'bg-primary text-white shadow-sm' => $periode === $nilai,
+                                   'text-muted hover:text-primary' => $periode !== $nilai,
+                               ])>{{ $teks }}</a>
+                        @endforeach
+                    </nav>
+                    {{-- Legenda --}}
+                    <div class="flex items-center gap-4 font-heading text-xs leading-4 font-semibold text-muted">
+                        <span class="flex items-center gap-1.5"><span class="size-3 rounded-sm bg-secondary"></span> Laporan Masuk</span>
+                        <span class="flex items-center gap-1.5"><span class="size-3 rounded-sm bg-primary"></span> Selesai Ditangani</span>
+                    </div>
+                </div>
+            </div>
 
             @if ($top3->isEmpty())
-                <x-alert variant="info">Belum ada laporan yang masuk. Jadilah yang pertama melaporkan kerusakan fasilitas wisata.</x-alert>
+                <x-alert variant="info">
+                    {{ $periode === '30-hari'
+                        ? 'Belum ada laporan dalam 30 hari terakhir. Pilih "Semua Periode" untuk melihat seluruh data.'
+                        : 'Belum ada laporan yang masuk. Jadilah yang pertama melaporkan kerusakan fasilitas wisata.' }}
+                </x-alert>
             @else
-                <div class="grid gap-6 md:grid-cols-3">
-                    @foreach ($top3 as $destinasi)
+                <div class="group/podium mx-auto grid w-full max-w-4xl grid-cols-3 items-end gap-2 pt-10 sm:gap-6 sm:pt-20">
+                    @foreach ($urutanPodium as $indeks)
                         @php
-                            $kecamatan = $destinasi->kecamatan;
-                            $kabupaten = $kecamatan?->kabupaten?->nama;
-                            $peringkat = [
-                                1 => 'bg-secondary text-[#684000]',
-                                2 => 'bg-soft-blue text-primary',
-                                3 => 'bg-soft-blue text-muted',
-                            ][$loop->iteration];
+                            $destinasi = $top3[$indeks];
+                            $gaya = $gayaPeringkat[$indeks];
+                            $kabupaten = $destinasi->kecamatan?->kabupaten?->nama;
+                            $tinggiMasuk = $maksLaporan > 0 ? max(4, round($destinasi->laporan_count / $maksLaporan * 100)) : 0;
+                            $tinggiSelesai = $maksLaporan > 0 ? round($destinasi->selesai_count / $maksLaporan * 100) : 0;
+                            $persenSelesai = $destinasi->laporan_count > 0 ? round($destinasi->selesai_count / $destinasi->laporan_count * 100) : 0;
+                            $urlFoto = $fotoDestinasi($destinasi);
+                            // Tooltip kolom kiri/kanan tidak keluar layar di HP
+                            $posisiTooltip = [
+                                0 => 'left-0 sm:left-1/2 sm:-translate-x-1/2',
+                                1 => 'left-1/2 -translate-x-1/2',
+                                2 => 'right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2',
+                            ][$loop->index];
                         @endphp
-                        <article class="flex flex-col justify-between rounded-xl bg-soft p-6 drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-                            <div class="flex flex-col gap-1">
-                                <span class="flex size-9 items-center justify-center rounded-full font-heading text-[15px] leading-[22px] font-bold {{ $peringkat }}">#{{ $loop->iteration }}</span>
-                                <h3 class="pt-3 font-heading text-xl leading-7 font-semibold text-ink">{{ $destinasi->nama }}</h3>
-                                <p class="flex items-center gap-1 text-[13px] leading-[18px] text-muted">
-                                    <x-icon name="location_on" size="14" />
-                                    {{ $kecamatan?->nama }}{{ $kabupaten ? ', '.$kabupaten : '' }}
-                                </p>
 
-                                <p class="flex items-baseline justify-between pt-3 pb-1 font-heading font-semibold">
-                                    <span class="text-[15px] leading-[22px] text-muted">Volume Laporan</span>
-                                    <span class="text-base leading-6 text-primary">{{ $format($destinasi->laporan_count) }} Laporan</span>
-                                </p>
-                                <div class="h-3 overflow-hidden rounded-full bg-soft-blue">
-                                    <div class="h-full rounded-full bg-primary" style="width: {{ round($destinasi->laporan_count / $maksLaporan * 100) }}%"></div>
+                        {{-- Satu kolom podium; tabindex agar tooltip juga bisa dibuka dengan keyboard / ketuk di HP --}}
+                        <article tabindex="0"
+                                 aria-label="Peringkat {{ $indeks + 1 }}: {{ $destinasi->nama }}, {{ $destinasi->laporan_count }} laporan masuk, {{ $destinasi->selesai_count }} selesai"
+                                 class="group/kolom relative flex cursor-default flex-col items-center rounded-xl outline-none transition duration-300 focus-visible:ring-2 focus-visible:ring-primary/40 group-hover/podium:opacity-60 hover:!opacity-100 focus-visible:!opacity-100">
+                            {{-- Foto destinasi bulat + lencana peringkat --}}
+                            <div class="relative mb-3">
+                                <div class="{{ $gaya['foto'] }} overflow-hidden rounded-full bg-soft-strong shadow-lg ring-4 {{ $gaya['cincin'] }} ring-offset-2 ring-offset-page-alt transition duration-300 group-hover/kolom:scale-105">
+                                    @if ($urlFoto)
+                                        <img src="{{ $urlFoto }}" alt="Foto {{ $destinasi->nama }}" class="size-full object-cover" loading="lazy">
+                                    @else
+                                        <span class="flex size-full items-center justify-center text-muted"><x-icon name="landscape" size="28" /></span>
+                                    @endif
                                 </div>
-
-                                <div class="grid grid-cols-2 gap-2 pt-3">
-                                    <div class="flex flex-col items-center gap-[1.5px] rounded-lg bg-soft-strong p-2">
-                                        <span class="font-heading text-[15px] leading-[22px] font-bold text-primary">{{ $format($destinasi->selesai_count) }}</span>
-                                        <span class="font-heading text-[11px] leading-[22px] font-semibold text-muted">Selesai</span>
-                                    </div>
-                                    <div class="flex flex-col items-center gap-[1.5px] rounded-lg bg-soft-strong p-2">
-                                        <span class="font-heading text-[15px] leading-[22px] font-bold text-secondary-ink">{{ $format($destinasi->proses_count) }}</span>
-                                        <span class="font-heading text-[11px] leading-[22px] font-semibold text-muted">Sedang Proses</span>
-                                    </div>
-                                </div>
+                                <span class="absolute -bottom-2 left-1/2 flex size-8 -translate-x-1/2 items-center justify-center rounded-full font-heading text-sm font-bold shadow ring-2 ring-page-alt {{ $gaya['lencana'] }}">
+                                    {{ $indeks + 1 }}
+                                </span>
                             </div>
 
-                            <p class="flex items-center justify-between gap-2 pt-8">
-                                <span class="text-[15px] leading-[22px] text-muted">Fasilitas Terbanyak:</span>
-                                <span class="text-right font-heading text-[15px] leading-[22px] font-semibold text-ink">{{ $destinasi->fasilitas_terbanyak ?? '-' }}</span>
+                            <h3 class="mt-2 line-clamp-2 text-center font-heading text-sm leading-5 font-semibold text-ink sm:text-base sm:leading-6">{{ $destinasi->nama }}</h3>
+                            <p class="mb-3 hidden items-center gap-1 text-center text-xs leading-4 text-muted sm:flex">
+                                <x-icon name="location_on" size="12" /> {{ $kabupaten }}
                             </p>
+
+                            {{-- Grafik batang: laporan masuk & selesai --}}
+                            <div class="relative flex h-48 w-full items-end justify-center gap-1.5 sm:h-56 sm:gap-3">
+                                @foreach ([
+                                    ['tinggi' => $tinggiMasuk,   'angka' => $destinasi->laporan_count, 'warna' => 'bg-secondary', 'label' => 'Laporan masuk'],
+                                    ['tinggi' => $tinggiSelesai, 'angka' => $destinasi->selesai_count, 'warna' => 'bg-primary',   'label' => 'Selesai ditangani'],
+                                ] as $batang)
+                                    <div class="flex h-full w-8 flex-col items-center justify-end sm:w-12">
+                                        <span class="pb-1 font-heading text-xs leading-4 font-bold text-ink tabular-nums sm:text-sm">{{ $format($batang['angka']) }}</span>
+                                        <div title="{{ $batang['label'] }}: {{ $format($batang['angka']) }}"
+                                             class="w-full rounded-t-lg {{ $batang['warna'] }} shadow-sm transition-[height,filter] duration-500 group-hover/kolom:brightness-110"
+                                             style="height: {{ $batang['tinggi'] }}%"></div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            {{-- Tooltip rincian (muncul saat hover / fokus) --}}
+                            <div role="tooltip"
+                                 class="pointer-events-none invisible absolute bottom-full z-20 mb-3 w-64 translate-y-2 rounded-xl bg-ink/95 p-3 text-left text-white opacity-0 shadow-xl transition duration-200 group-hover/kolom:visible group-hover/kolom:translate-y-0 group-hover/kolom:opacity-100 group-focus/kolom:visible group-focus/kolom:translate-y-0 group-focus/kolom:opacity-100 {{ $posisiTooltip }}">
+                                <p class="font-heading text-sm leading-5 font-bold">{{ $destinasi->nama }}</p>
+                                <p class="pb-2 text-[11px] leading-4 text-white/70">{{ $destinasi->kecamatan?->nama }}{{ $kabupaten ? ', '.$kabupaten : '' }}</p>
+                                <dl class="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 text-xs leading-4">
+                                    <dt class="flex items-center gap-1.5 whitespace-nowrap text-white/80"><span class="size-2 rounded-sm bg-secondary"></span> Laporan masuk</dt>
+                                    <dd class="text-right font-semibold tabular-nums">{{ $format($destinasi->laporan_count) }}</dd>
+                                    <dt class="flex items-center gap-1.5 whitespace-nowrap text-white/80"><span class="size-2 rounded-sm bg-primary ring-1 ring-white/40"></span> Selesai</dt>
+                                    <dd class="text-right font-semibold tabular-nums">{{ $format($destinasi->selesai_count) }}</dd>
+                                    <dt class="whitespace-nowrap text-white/80">Sedang diproses</dt>
+                                    <dd class="text-right font-semibold tabular-nums">{{ $format($destinasi->proses_count) }}</dd>
+                                    <dt class="whitespace-nowrap text-white/80">Kategori kerusakan</dt>
+                                    <dd class="text-right font-semibold">{{ $destinasi->fasilitas_terbanyak ?? '-' }}</dd>
+                                </dl>
+                                <div class="mt-3 border-t border-white/15 pt-2">
+                                    <div class="flex items-center justify-between pb-1 text-[11px] leading-4 text-white/80">
+                                        <span>Progres penyelesaian</span>
+                                        <span class="font-semibold text-mint tabular-nums">{{ $persenSelesai }}%</span>
+                                    </div>
+                                    <div class="h-1.5 overflow-hidden rounded-full bg-white/15">
+                                        <div class="h-full rounded-full bg-mint" style="width: {{ $persenSelesai }}%"></div>
+                                    </div>
+                                </div>
+                                <span class="absolute top-full left-1/2 hidden -translate-x-1/2 border-x-8 border-t-8 border-x-transparent border-t-ink/95 sm:block"></span>
+                            </div>
+
+                            {{-- Alas podium --}}
+                            <div class="flex w-full items-start justify-center rounded-t-xl pt-2 {{ $gaya['alas'] }}">
+                                <span class="font-heading text-2xl leading-8 font-extrabold text-ink/25 sm:text-3xl">#{{ $indeks + 1 }}</span>
+                            </div>
                         </article>
                     @endforeach
                 </div>
+                {{-- Garis lantai podium --}}
+                <div class="mx-auto -mt-10 h-px w-full max-w-4xl bg-line/60"></div>
             @endif
         </div>
     </section>
 
     {{-- ============ LAPORAN TERBARU ============ --}}
-    <section id="laporan" class="scroll-mt-20 bg-page py-16 lg:py-24">
+    <section id="laporan" class="scroll-mt-10 bg-page py-16 lg:py-24">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 px-4 sm:px-8">
             <x-section-header
                 eyebrow="Pratinjau Aspirasi"
@@ -258,7 +341,7 @@
     </section>
 
     {{-- ============ KONTAK ============ --}}
-    <section id="kontak" class="scroll-mt-20 bg-page-alt py-16 lg:py-24">
+    <section id="kontak" class="scroll-mt-10 bg-page-alt py-16 lg:py-24">
         <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-10 px-4 sm:px-8">
             <x-section-header
                 eyebrow="Pusat Bantuan"
