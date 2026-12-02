@@ -9,6 +9,7 @@ import "./teks-ketik";
 import "./hitung-angka";
 import "./ganti-isi.js";
 import "./toast.js";
+import "./loading.js";
 
 /*
  | Interaksi kecil untuk komponen form SwaraWisata.
