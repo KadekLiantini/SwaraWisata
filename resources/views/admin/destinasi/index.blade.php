@@ -212,14 +212,14 @@
 
                 {{-- Wilayah: tengah atas --}}
                 <div class="lg:col-span-3">
-                    <label for="id_kabupaten" class="sr-only">Wilayah</label>
+                    <label for="id_kabupaten" class="sr-only">Kabupaten</label>
 
                     <select
                         id="id_kabupaten"
                         name="id_kabupaten"
                         class="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10"
                     >
-                        <option value="">Semua Wilayah</option>
+                        <option value="">Semua Kabupaten</option>
 
                         @foreach ($kabupaten as $id => $nama)
                             <option
@@ -316,10 +316,10 @@
                         <tr class="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">
                             <th class="px-3 py-3.5">Foto</th>
                             <th class="px-3 py-3.5">Nama Destinasi</th>
-                            <th class="px-3 py-3.5">Wilayah</th>
+                            <th class="px-3 py-3.5">Kabupaten &amp; Kecamatan</th>
                             <th class="px-3 py-3.5">Kategori</th>
                             <th class="px-3 py-3.5">Pengelola</th>
-                            <th class="px-2 py-3.5 text-center">Audit</th>
+                            <th class="px-2 py-3.5 text-center">Laporan</th>
                             <th class="px-2 py-3.5 text-center">Aksi</th>
                         </tr>
                     </thead>

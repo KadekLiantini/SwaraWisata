@@ -198,12 +198,12 @@
                     <thead class="border-b border-line bg-soft text-[11px] font-bold uppercase tracking-wider text-muted">
                         <tr>
                             <th scope="col" class="px-5 py-3.5 sm:pl-6">Nama Lokasi Usulan</th>
-                            <th scope="col" class="px-5 py-3.5">Wilayah</th>
+                            <th scope="col" class="px-5 py-3.5">Kabupaten &amp; Kecamatan</th>
                             <th scope="col" class="px-5 py-3.5">Kategori</th>
                             <th scope="col" class="px-5 py-3.5">Diajukan Oleh</th>
-                            <th scope="col" class="px-5 py-3.5">Tanggal</th>
+                            <th scope="col" class="px-5 py-3.5">Tanggal Masuk</th>
                             <th scope="col" class="px-5 py-3.5">Status</th>
-                            <th scope="col" class="px-5 py-3.5 text-right sm:pr-6">Aksi Otoritas</th>
+                            <th scope="col" class="px-5 py-3.5 text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-line">
@@ -247,7 +247,7 @@
                                 <td class="px-5 py-4">
                                     <x-status-badge :status="$pengajuan->status" size="sm" />
                                 </td>
-                                <td class="px-5 py-4 text-right sm:pr-6">
+                                <td class="px-5 py-4 text-center ">
                                     <a
                                         href="{{ route('admin.pengajuan.index', ['verifikasi' => $pengajuan->id_pengajuan]) }}"
                                         class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-primary-hover"

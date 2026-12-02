@@ -65,7 +65,7 @@
 
                         <x-form.select
                             name="id_kecamatan"
-                            label="Kecamatan / Wilayah"
+                            label="Kecamatan / Kabupaten"
                             :options="$kecamatan"
                             placeholder="Pilih kecamatan"
                             required
@@ -77,6 +77,7 @@
                             type="url"
                             placeholder="https://maps.google.com/..."
                             maxlength="500"
+                            required
                         />
                     </div>
 

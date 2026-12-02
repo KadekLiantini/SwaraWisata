@@ -216,7 +216,7 @@
                             <th scope="col" class="px-4 py-3.5">Diajukan Oleh</th>
                             <th scope="col" class="px-4 py-3.5">Tanggal Masuk</th>
                             <th scope="col" class="px-4 py-3.5">Status</th>
-                            <th scope="col" class="px-4 py-3.5 text-right">Aksi</th>
+                            <th scope="col" class="px-4 py-3.5 text-center">Aksi</th>
                         </tr>
                     </thead>
 
@@ -327,7 +327,7 @@
                                 </td>
 
                                 <td class="whitespace-nowrap px-4 py-4">
-                                    <div class="flex items-center justify-end gap-2">
+                                    <div class="flex items-center justify-center gap-2">
                                         @if ($menunggu)
                                             {{-- Tombol Setujui --}}
                                             <button
@@ -429,7 +429,7 @@
                 </p>
 
                 @if ($pengajuan->hasPages())
-                    <nav aria-label="Navigasi halaman" class="flex flex-wrap items-center justify-end gap-1.5">
+                    <nav aria-label="Navigasi halaman" class="flex flex-wrap items-center justify-center gap-1.5">
                         @if ($pengajuan->onFirstPage())
                             <span aria-disabled="true" class="flex size-7 items-center justify-center rounded-md bg-white/70 text-muted">
                                 <x-icon name="chevron_left" size="16" />
@@ -502,7 +502,7 @@
         <div class="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                    <p class="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">Kabupaten / Kota</p>
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.06em] text-muted">Kabupaten</p>
                     <p id="info-kabupaten" class="mt-1 text-sm font-medium text-ink">-</p>
                 </div>
                 <div>
@@ -558,7 +558,7 @@
             </div>
         </div>
 
-        <div class="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-5 py-3.5">
+        <div class="flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-line bg-white px-5 py-3.5">
             <x-button
                 type="button"
                 variant="outline"
@@ -673,7 +673,7 @@
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <label for="verifikasi_id_kabupaten" class="mb-1.5 block text-[11px] font-semibold text-ink">
-                            Kabupaten / Kota <span class="text-danger">*</span>
+                            Kabupaten <span class="text-danger">*</span>
                         </label>
                         <select
                             id="verifikasi_id_kabupaten"
@@ -681,7 +681,7 @@
                             required
                             class="w-full rounded-lg border bg-soft/40 px-3 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10 @error('id_kabupaten') border-danger @else border-line @enderror"
                         >
-                            <option value="">Pilih kabupaten/kota</option>
+                            <option value="">Pilih Kabupaten</option>
                             @foreach ($kabupaten as $item)
                                 <option
                                     value="{{ $item->id_kabupaten }}"
@@ -836,7 +836,7 @@
             </div>
 
             {{-- Footer modal --}}
-            <div class="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-5 py-3.5">
+            <div class="flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-line bg-white px-5 py-3.5">
                 <x-button
                     type="button"
                     variant="outline"
@@ -883,7 +883,7 @@
                 </div>
             </div>
 
-            <form id="form-tolak-pengajuan" method="POST" action="#" class="mt-5 flex items-center justify-end gap-2">
+            <form id="form-tolak-pengajuan" method="POST" action="#" class="mt-5 flex items-center justify-center gap-2">
                 @csrf
                 <x-button
                     type="button"
