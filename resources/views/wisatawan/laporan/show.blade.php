@@ -759,7 +759,7 @@
                 </section>
             </div>
 
-            {{-- Laporan Terkait Lainnya --}}
+            {{-- Laporan Lainnya --}}
             <section class="mt-10">
                 <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
                     <div>
@@ -768,7 +768,7 @@
                         </p>
 
                         <h2 class="mt-1 font-heading text-xl font-bold text-[#111c2d]">
-                            Laporan Terkait Lainnya di {{ $laporan->destinasi->nama }}
+                            Laporan Lainnya di {{ $laporan->destinasi->nama }}
                         </h2>
                     </div>
 
