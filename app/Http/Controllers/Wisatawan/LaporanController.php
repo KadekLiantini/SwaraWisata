@@ -15,6 +15,7 @@ use App\Models\Akun;
 use App\Models\RiwayatPenanganan;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use App\Models\Komentar;
 
 class LaporanController extends Controller
 {
@@ -479,27 +480,248 @@ class LaporanController extends Controller
             ->with('success', 'Laporan berhasil dihapus.');
     }
 
-    // Komentar
+    // Komentar wisatawan
     public function storeKomentar(Request $request, Laporan $laporan, RiwayatPenanganan $riwayat
     ) {
-        // Pastikan riwayat penanganan termasuk dalam laporan ini
-        if ($riwayat->id_laporan !== $laporan->id_laporan) {
-            abort(404);
-        }
+        abort_unless(
+            (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+            404
+        );
 
-        // Validasi komentar
         $validated = $request->validate([
             'isi' => ['required', 'string', 'max:300'],
         ]);
 
-        // Simpan komentar dari wisatawan yang sedang login
-        $riwayat->komentar()->create([
+        $komentar = $riwayat->komentar()->create([
             'id_akun' => auth()->user()->id_akun,
             'isi' => $validated['isi'],
         ]);
 
+        if ($request->expectsJson()) {
+            $komentar->load('penulis');
+
+            return response()->json([
+                'message' => 'Komentar berhasil dikirim.',
+                'komentar' => [
+                'id' => $komentar->id_komentar,
+                'isi' => $komentar->isi,
+                'penulis' => $komentar->penulis?->username,
+                'update_url' => route('laporan.komentar.update', [
+                    'laporan' => $laporan->id_laporan,
+                    'riwayat' => $riwayat->id_riwayat,
+                    'komentar' => $komentar->id_komentar,
+                ]),
+                'delete_url' => route('laporan.komentar.destroy', [
+                    'laporan' => $laporan->id_laporan,
+                    'riwayat' => $riwayat->id_riwayat,
+                    'komentar' => $komentar->id_komentar,
+                ]),
+            ], 
+            ], 201);
+        }
+
         return redirect()
             ->route('laporan.show', $laporan->id_laporan)
             ->with('success', 'Komentar berhasil dikirim.');
+    }
+
+        public function storeBalasanKomentar(
+        Request $request,
+        Laporan $laporan,
+        RiwayatPenanganan $riwayat,
+        Komentar $komentar
+    ) {
+        abort_unless(
+            (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat,
+            404
+        );
+
+        $komentar->loadMissing(['penulis', 'induk']);
+
+        abort_unless(
+            $komentar->penulis?->role === Akun::ROLE_PENGELOLA,
+            404
+        );
+
+        // Balasan Wisatawan selalu menjadi anak komentar utama.
+        $komentarUtama = $komentar->id_parent === null
+            ? $komentar
+            : $komentar->induk;
+
+        abort_unless(
+            $komentarUtama
+            && $komentarUtama->id_parent === null
+            && (int) $komentarUtama->id_riwayat === (int) $riwayat->id_riwayat,
+            404
+        );
+
+        $validated = $request->validate([
+            'isi' => ['required', 'string', 'max:300'],
+        ]);
+
+        $balasan = $riwayat->komentar()->create([
+            'id_akun' => auth()->user()->id_akun,
+            'id_parent' => $komentarUtama->id_komentar,
+            'isi' => $validated['isi'],
+        ]);
+
+        $balasan->load('penulis');
+
+        return response()->json([
+            'message' => 'Balasan berhasil dikirim.',
+            'balasan' => [
+                'id' => $balasan->id_komentar,
+                'isi' => $balasan->isi,
+                'penulis' => $balasan->penulis?->username,
+                'parent_id' => $komentarUtama->id_komentar,
+                'update_url' => route('laporan.komentar.balasan.update', [
+                    $laporan->id_laporan,
+                    $riwayat->id_riwayat,
+                    $balasan->id_komentar,
+                ]),
+                'delete_url' => route('laporan.komentar.balasan.destroy', [
+                    $laporan->id_laporan,
+                    $riwayat->id_riwayat,
+                    $balasan->id_komentar,
+                ]),
+            ],
+        ], 201);
+    }
+
+    public function updateBalasanKomentar(
+        Request $request,
+        Laporan $laporan,
+        RiwayatPenanganan $riwayat,
+        Komentar $komentar
+    ) {
+        abort_unless(
+            (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat
+            && $komentar->id_parent !== null,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_akun === (int) auth()->user()->id_akun,
+            403,
+            'Kamu hanya dapat mengubah balasan milik sendiri.'
+        );
+
+        $validated = $request->validate([
+            'isi' => ['required', 'string', 'max:300'],
+        ]);
+
+        $komentar->update([
+            'isi' => $validated['isi'],
+        ]);
+
+        return response()->json([
+            'message' => 'Balasan berhasil diperbarui.',
+            'komentar' => [
+                'id' => $komentar->id_komentar,
+                'isi' => $komentar->isi,
+            ],
+        ]);
+    }
+
+    public function destroyBalasanKomentar(
+        Request $request,
+        Laporan $laporan,
+        RiwayatPenanganan $riwayat,
+        Komentar $komentar
+    ) {
+        abort_unless(
+            (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat
+            && $komentar->id_parent !== null,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_akun === (int) auth()->user()->id_akun,
+            403,
+            'Kamu hanya dapat menghapus balasan milik sendiri.'
+        );
+
+        $komentar->delete();
+
+        return response()->json([
+            'message' => 'Balasan berhasil dihapus.',
+        ]);
+    }
+
+    public function updateKomentar(Request $request, Laporan $laporan, RiwayatPenanganan $riwayat, Komentar $komentar
+) {
+    abort_unless(
+        (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+        404
+    );
+
+    abort_unless(
+        (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat
+        && $komentar->id_parent === null,
+        404
+    );
+
+    abort_unless(
+        (int) $komentar->id_akun === (int) auth()->user()->id_akun,
+        403,
+        'Kamu hanya dapat mengubah komentar milik sendiri.'
+    );
+
+    $validated = $request->validate([
+        'isi' => ['required', 'string', 'max:300'],
+    ]);
+
+    $komentar->update([
+        'isi' => $validated['isi'],
+    ]);
+
+    return response()->json([
+        'message' => 'Komentar berhasil diperbarui.',
+        'komentar' => [
+            'id' => $komentar->id_komentar,
+            'isi' => $komentar->isi,
+        ],
+    ]);
+}
+
+    public function destroyKomentar(Request $request, Laporan $laporan, RiwayatPenanganan $riwayat, Komentar $komentar
+    ) {
+        abort_unless(
+            (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_riwayat === (int) $riwayat->id_riwayat
+            && $komentar->id_parent === null,
+            404
+        );
+
+        abort_unless(
+            (int) $komentar->id_akun === (int) auth()->user()->id_akun,
+            403,
+            'Kamu hanya dapat menghapus komentar milik sendiri.'
+        );
+
+        $komentar->delete();
+
+        return response()->json([
+            'message' => 'Komentar berhasil dihapus.',
+        ]);
     }
 }
