@@ -41,11 +41,7 @@
         @endif
 
         <div class="relative">
-            @if (session()->hasAny(['success', 'error', 'info']))
-                <div @class(['mx-auto w-full max-w-[1280px] px-4 sm:px-8', 'pt-6' => ! $navbarTransparan, 'pt-26' => $navbarTransparan])>
-                    <x-flash />
-                </div>
-            @endif
+            <x-flash />
             {{ $slot }}
         </div>
     </main>
