@@ -65,9 +65,32 @@ Route::middleware(['auth', 'role:wisatawan'])->group(function () {
 
     Route::post('/pengajuan-destinasi', [PengajuanDestinasiController::class, 'store'])
         ->name('pengajuan.store');    
+    
     // Komentar
-    Route::post('/laporan/{laporan:id_laporan}/riwayat/{riwayat:id_riwayat}/komentar', [LaporanController::class, 'storeKomentar',])->name('laporan.komentar.store')
+    Route::post('/laporan/{laporan:id_laporan}/riwayat/{riwayat:id_riwayat}/komentar', [LaporanController::class, 'storeKomentar'])
+        ->name('laporan.komentar.store')
         ->withoutScopedBindings();
+
+    Route::post('/laporan/{laporan:id_laporan}/riwayat/{riwayat:id_riwayat}/komentar/{komentar}/balasan', [LaporanController::class, 'storeBalasanKomentar'])
+        ->name('laporan.komentar.balasan.store')
+        ->withoutScopedBindings();
+
+    Route::put('/laporan/{laporan:id_laporan}/riwayat/{riwayat:id_riwayat}/komentar/{komentar}/balasan', [LaporanController::class, 'updateBalasanKomentar'])
+        ->name('laporan.komentar.balasan.update')
+        ->withoutScopedBindings();
+
+    Route::delete('/laporan/{laporan:id_laporan}/riwayat/{riwayat:id_riwayat}/komentar/{komentar}/balasan', [LaporanController::class, 'destroyBalasanKomentar'])
+        ->name('laporan.komentar.balasan.destroy')
+        ->withoutScopedBindings();
+
+    Route::put('/laporan/{laporan:id_laporan}/riwayat/{riwayat:id_riwayat}/komentar/{komentar}', [LaporanController::class, 'updateKomentar'])
+        ->name('laporan.komentar.update')
+        ->withoutScopedBindings();
+
+    Route::delete('/laporan/{laporan:id_laporan}/riwayat/{riwayat:id_riwayat}/komentar/{komentar}', [LaporanController::class, 'destroyKomentar'])
+        ->name('laporan.komentar.destroy')
+        ->withoutScopedBindings();
+
 });
 
 // Pengelola
