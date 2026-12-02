@@ -10,6 +10,7 @@ import "./hitung-angka";
 import "./ganti-isi.js";
 import "./toast.js";
 import "./loading.js";
+import "./konfirmasi-logout.js";
 
 /*
  | Interaksi kecil untuk komponen form SwaraWisata.

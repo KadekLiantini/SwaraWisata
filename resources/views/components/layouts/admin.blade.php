@@ -29,6 +29,7 @@
         </div>
     </div>
 
+    <x-dialog.konfirmasi-logout />
     @stack('scripts')
 </body>
 </html>
