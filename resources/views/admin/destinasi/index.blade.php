@@ -438,23 +438,17 @@
 
                                 {{-- Aksi --}}
                                 <td class="whitespace-nowrap px-4 py-4">
-                                    <div class="flex items-center justify-end gap-2.5">
+                                    <div class="flex items-center justify-center gap-2">
                                         {{-- Edit --}}
                                         <a
                                             href="{{ route('admin.destinasi.edit', ['id_destinasi' => $item->id_destinasi]) }}"
-                                            class="text-xs font-semibold text-primary transition hover:text-primary-hover hover:underline"
-                                        >
-                                            Edit
-                                        </a>
+                                            title="Edit destinasi {{ $item->nama }}" aria-label="Edit destinasi {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-soft-blue text-ink transition hover:bg-primary hover:text-white"><x-icon name="edit" size="18" /></a>
 
                                         {{-- Buat Akun --}}
                                         @if (! $item->pengelola)
                                             <a
                                                 href="{{ route('admin.pengelola.index', ['terbitkan' => 1, 'id_destinasi' => $item->id_destinasi]) }}"
-                                                class="inline-flex h-[38px] items-center justify-center gap-1.5 rounded-lg bg-secondary px-2.5 text-[11px] font-semibold leading-tight text-secondary-ink transition hover:bg-secondary/90"
-                                            >
-                                                <x-icon name="person_add" size="16" class="shrink-0" />
-                                                <span class="text-left">Buat<br>Akun</span>
+                                                title="Buat akun pengelola untuk {{ $item->nama }}" aria-label="Buat akun pengelola untuk {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-secondary text-secondary-ink transition hover:bg-secondary/90"><x-icon name="person_add" size="18" />
                                             </a>
                                         @endif
 
@@ -464,7 +458,7 @@
                                             action="{{ route('admin.destinasi.status', ['id_destinasi' => $item->id_destinasi]) }}"
                                             data-form-status="1"
                                             data-nama="{{ $item->nama }}"
-                                            data-aksi="{{ $item->is_active ? 'menonaktifkan' : 'mengaktifkan' }}"
+                                            data-aksi="{{ $item->is_active ? 'dinonaktifkan' : 'diaktifkan' }}"
                                             class="inline-flex"
                                         >
                                             @csrf
@@ -473,16 +467,12 @@
                                             @if ($item->is_active)
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex h-[38px] min-w-[104px] items-center justify-center rounded-lg border border-line bg-white px-3 text-xs font-semibold text-primary transition hover:border-primary/40 hover:bg-soft"
-                                                >
-                                                    Nonaktifkan
+                                                    title="Nonaktifkan destinasi {{ $item->nama }}" aria-label="Nonaktifkan destinasi {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-danger-soft text-danger transition hover:bg-danger hover:text-white"><x-icon name="toggle_off" size="20" />
                                                 </button>
                                             @else
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex h-[38px] min-w-[104px] items-center justify-center rounded-lg bg-primary px-3 text-xs font-semibold text-white transition hover:bg-primary-hover"
-                                                >
-                                                    Aktifkan
+                                                    title="Aktifkan destinasi {{ $item->nama }}" aria-label="Aktifkan destinasi {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-primary/15 text-primary transition hover:bg-primary hover:text-white"><x-icon name="toggle_on" size="20" />
                                                 </button>
                                             @endif
                                         </form>

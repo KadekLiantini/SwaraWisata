@@ -342,10 +342,7 @@
                                                 data-maps="{{ $linkMapsAman }}"
                                                 data-pengaju="{{ $item->pengaju?->username ? '@'.$item->pengaju->username : '' }}"
                                                 data-tanggal="{{ $item->created_at?->locale('id')->translatedFormat('d F Y, H:i') ? $item->created_at->locale('id')->translatedFormat('d F Y, H:i').' WITA' : '' }}"
-                                                class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-primary h-[36px] px-3 text-xs font-semibold text-white transition hover:bg-primary-hover"
-                                            >
-                                                <x-icon name="check_circle" size="17" />
-                                                <span>Setujui</span>
+                                                title="Setujui pengajuan {{ $item->nama_lokasi }}" aria-label="Setujui pengajuan {{ $item->nama_lokasi }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-primary/15 text-primary transition hover:bg-primary hover:text-white"><x-icon name="check_circle" size="20" />
                                             </button>
 
                                             {{-- Tombol Tolak --}}
@@ -354,10 +351,7 @@
                                                 data-buka-tolak
                                                 data-action="{{ route('admin.pengajuan.tolak', ['pengajuan' => $item->id_pengajuan]) }}"
                                                 data-nama="{{ $item->nama_lokasi }}"
-                                                class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-danger bg-white h-[36px] px-3 text-xs font-semibold text-danger transition hover:bg-danger-soft"
-                                            >
-                                                <x-icon name="cancel" size="17" />
-                                                <span>Tolak</span>
+                                                title="Tolak pengajuan {{ $item->nama_lokasi }}" aria-label="Tolak pengajuan {{ $item->nama_lokasi }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-danger-soft text-danger transition hover:bg-danger hover:text-white"><x-icon name="cancel" size="20" />
                                             </button>
                                         @else
                                             {{-- Status Disetujui / Ditolak: buka modal detail usulan --}}
@@ -380,10 +374,9 @@
                                                 data-diverifikasi-pada="{{ $item->diverifikasi_pada?->locale('id')->translatedFormat('d F Y, H:i') ? $item->diverifikasi_pada->locale('id')->translatedFormat('d F Y, H:i').' WITA' : '-' }}"
                                                 data-destinasi-nama="{{ $item->destinasi?->nama ?? '' }}"
                                                 data-destinasi-id="{{ $item->destinasi?->id_destinasi ?? '' }}"
-                                                class="inline-flex h-[36px] items-center justify-center gap-1.5 rounded-lg border border-line bg-soft-blue/70 px-3 text-xs font-semibold text-ink transition hover:border-primary/40 hover:bg-soft-blue hover:text-primary"
+                                                class="inline-flex size-9 items-center justify-center rounded-lg bg-soft-blue text-ink transition hover:bg-primary hover:text-white"
                                             >
-                                                <x-icon name="visibility" size="17" />
-                                                <span>Detail</span>
+                                                <x-icon name="visibility" size="18" />
                                             </button>
                                         @endif
                                     </div>
@@ -558,7 +551,7 @@
             </div>
         </div>
 
-        <div class="flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-line bg-white px-5 py-3.5">
+        <div class="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-5 py-3.5">
             <x-button
                 type="button"
                 variant="outline"
@@ -836,7 +829,7 @@
             </div>
 
             {{-- Footer modal --}}
-            <div class="flex shrink-0 flex-wrap items-center justify-center gap-2 border-t border-line bg-white px-5 py-3.5">
+            <div class="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-line bg-white px-5 py-3.5">
                 <x-button
                     type="button"
                     variant="outline"
@@ -883,7 +876,7 @@
                 </div>
             </div>
 
-            <form id="form-tolak-pengajuan" method="POST" action="#" class="mt-5 flex items-center justify-center gap-2">
+            <form id="form-tolak-pengajuan" method="POST" action="#" class="mt-5 flex items-center justify-end gap-2">
                 @csrf
                 <x-button
                     type="button"

@@ -225,7 +225,7 @@
 
                                 {{-- Kolom 6: Aksi Edit & Hapus --}}
                                 <td class="whitespace-nowrap px-5 py-4">
-                                    <div class="flex items-center justify-center gap-5">
+                                    <div class="flex items-center justify-center gap-2">
                                         <button
                                             type="button"
                                             data-buka-edit
@@ -233,10 +233,7 @@
                                             data-action="{{ route('admin.pengelola.update', ['pengelola' => $item->id_akun]) }}"
                                             data-username="{{ $item->username }}"
                                             data-destinasi-id="{{ $item->id_destinasi }}"
-                                            class="inline-flex items-center px-1 py-1 text-sm font-semibold text-primary transition hover:text-primary-hover hover:underline"
-                                        >
-                                            Edit
-                                        </button>
+                                            title="Edit akun {{ '@' . $item->username }}" aria-label="Edit akun {{ '@' . $item->username }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-soft-blue text-ink transition hover:bg-primary hover:text-white"><x-icon name="edit" size="18" /></button>
 
                                         <button
                                             type="button"
@@ -244,10 +241,7 @@
                                             data-action="{{ route('admin.pengelola.destroy', ['pengelola' => $item->id_akun]) }}"
                                             data-username="{{ '@' . $item->username }}"
                                             data-destinasi="{{ $destinasi?->nama ?? 'destinasi terkait' }}"
-                                            class="inline-flex items-center justify-center rounded-lg border border-danger px-4 py-2 text-sm font-semibold text-danger transition hover:bg-danger-soft"
-                                        >
-                                            Hapus
-                                        </button>
+                                            title="Hapus akun {{ '@' . $item->username }}" aria-label="Hapus akun {{ '@' . $item->username }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-danger-soft text-danger transition hover:bg-danger hover:text-white"><x-icon name="delete" size="18" /></button>
                                     </div>
                                 </td>
                             </tr>
