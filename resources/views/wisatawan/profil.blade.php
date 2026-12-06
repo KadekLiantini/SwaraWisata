@@ -79,28 +79,24 @@
             {{-- 4 kartu statistik --}}
             <div class="grid gap-4 sm:grid-cols-2 lg:col-span-8">
                 @foreach ([
-                    ['label' => 'Total Laporan Kerusakan', 'angka' => $statistik['total'],    'warna' => 'text-primary',   'titik' => 'bg-primary',   'ikon' => 'assignment_late',  'ket' => 'Semua aduan terkirim',          'catatan' => '100% Tercatat'],
-                    ['label' => 'Sedang Diproses',         'angka' => $statistik['dilihat'] + $statistik['ditindaklanjuti'], 'warna' => 'text-secondary', 'titik' => 'bg-secondary', 'ikon' => 'pending_actions', 'ket' => $statistik['dilihat'].' Dilihat + '.$statistik['ditindaklanjuti'].' Ditindaklanjuti', 'catatan' => 'Dalam Antrean'],
-                    ['label' => 'Laporan Selesai',         'angka' => $statistik['selesai'],  'warna' => 'text-primary',   'titik' => 'bg-primary',   'ikon' => 'task_alt',         'ket' => 'Fasilitas telah tuntas diperbaiki', 'catatan' => 'Solutif & Teruji'],
-                    ['label' => 'Usulan Destinasi Baru',   'angka' => $statistik['pengajuan'], 'warna' => 'text-[#005e54]', 'titik' => 'bg-[#005e54]', 'ikon' => 'add_location_alt', 'ket' => 'Tempat wisata yang diusulkan', 'catatan' => $statistik['disetujui'].' Disetujui'],
-                ] as $kartu)
-                    <div class="flex flex-col gap-[3px] rounded-xl bg-white p-6 drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
-                        <div class="flex items-start justify-between">
-                            <div class="flex flex-col gap-1.5 pt-1.5">
-                                <p class="font-heading text-xs leading-4 font-semibold tracking-[0.6px] text-subtle uppercase">{{ $kartu['label'] }}</p>
-                                <p class="font-heading text-5xl leading-[56px] font-bold tracking-[-1.2px] {{ $kartu['warna'] }}">{{ $kartu['angka'] }}</p>
-                            </div>
-                            <span class="flex size-12 items-center justify-center rounded-xl bg-soft-strong {{ $kartu['warna'] }}">
-                                <x-icon :name="$kartu['ikon']" size="24" />
+                    ['label' => 'Total Laporan Kerusakan', 'angka' => $statistik['total'], 'ikon' => 'folder_open', 'kotak' => 'bg-soft text-primary', 'warna' => 'text-ink', 'ket' => 'Semua aduan terkirim', 'catatan' => '100% Tercatat'],
+                    ['label' => 'Sedang Diproses', 'angka' => $statistik['dilihat'] + $statistik['ditindaklanjuti'], 'ikon' => 'engineering', 'kotak' => 'bg-secondary/30 text-secondary-ink', 'warna' => 'text-secondary-ink', 'ket' => $statistik['dilihat'].' Dilihat + '.$statistik['ditindaklanjuti'].' Ditindaklanjuti', 'catatan' => 'Dalam Antrean'],
+                    ['label' => 'Laporan Selesai', 'angka' => $statistik['selesai'], 'ikon' => 'verified', 'kotak' => 'bg-mint text-primary', 'warna' => 'text-primary', 'ket' => 'Fasilitas telah tuntas diperbaiki', 'catatan' => 'Solutif & Teruji'],
+                    ['label' => 'Usulan Destinasi Baru', 'angka' => $statistik['pengajuan'], 'ikon' => 'add_location_alt', 'kotak' => 'bg-soft text-[#005e54]', 'warna' => 'text-[#005e54]', 'ket' => 'Tempat wisata yang diusulkan', 'catatan' => $statistik['disetujui'].' Disetujui'],
+                ] as $kartu)        
+                    <x-card padding="md">
+                        <div class="flex items-center justify-between">
+                            <p class="text-xs font-semibold uppercase text-subtle">{{ $kartu['label'] }}</p>
+                            <span class="rounded-lg p-2 {{ $kartu['kotak'] }}">
+                                <x-icon :name="$kartu['ikon']" />
                             </span>
                         </div>
-                        <div class="flex items-center justify-between gap-2 pt-4">
-                            <p class="flex items-center gap-1 text-[13px] leading-[18px] text-muted">
-                                <span class="size-2 shrink-0 rounded-full {{ $kartu['titik'] }}"></span> {{ $kartu['ket'] }}
-                            </p>
-                            <p class="font-heading text-[11px] leading-[14px] font-bold whitespace-nowrap {{ $kartu['warna'] }}">{{ $kartu['catatan'] }}</p>
+                        <div class="mt-3 flex items-end gap-2">
+                            <span class="font-heading text-4xl font-bold {{ $kartu['warna'] }}">{{ $kartu['angka'] }}</span>
+                            <span class="mb-1 text-xs text-muted">{{ $kartu['ket'] }}</span>
                         </div>
-                    </div>
+                        <p class="mt-3 text-xs font-semibold {{ $kartu['warna'] }}">{{ $kartu['catatan'] }}</p>
+                    </x-card>
                 @endforeach
             </div>
         </section>

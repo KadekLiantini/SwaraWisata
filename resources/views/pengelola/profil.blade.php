@@ -14,13 +14,6 @@
         $destinasi ? 'Bali' : null,
     ])->filter()->implode(', ');
 
-    $kartuStatistik = [
-        ['label' => 'Total Laporan',   'angka' => $statistik['total'],           'ket' => 'Di Destinasi '.($destinasi?->nama ?? '-'), 'warna' => 'text-muted',         'angkaWarna' => 'text-ink'],
-        ['label' => 'Belum Dilihat',   'angka' => $statistik['belum_dilihat'],   'ket' => 'Menunggu Ditinjau',                         'warna' => 'text-secondary-ink', 'angkaWarna' => 'text-secondary-ink'],
-        ['label' => 'Ditindaklanjuti', 'angka' => $statistik['ditindaklanjuti'], 'ket' => 'Pekerjaan Berjalan',                        'warna' => 'text-primary',       'angkaWarna' => 'text-primary'],
-        ['label' => 'Selesai Penuh',   'angka' => $statistik['selesai'],         'ket' => 'Tuntas & Terverifikasi',                    'warna' => 'text-muted',         'angkaWarna' => 'text-ink'],
-    ];
-
     $kelasKartu = 'rounded-xl border border-line/30 bg-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]';
     $kelasLabel = 'font-heading text-[11px] leading-[14px] font-bold tracking-[0.55px] text-muted uppercase';
     $kelasSelect = 'appearance-none rounded-lg bg-soft py-2.5 pr-9 pl-3 font-heading text-xs leading-4 font-semibold text-ink focus:ring-2 focus:ring-primary focus:outline-none';
@@ -125,14 +118,54 @@
         </section>
 
         {{-- ============ RINGKASAN ANGKA ============ --}}
-        <section class="grid grid-cols-2 gap-2 lg:grid-cols-4">
-            @foreach ($kartuStatistik as $kartu)
-                <div class="flex flex-col px-[9px] pt-2 pb-[9px] {{ $kelasKartu }}">
-                    <p class="font-heading text-[11px] leading-[16.5px] font-semibold tracking-[0.55px] uppercase {{ $kartu['warna'] }}">{{ $kartu['label'] }}</p>
-                    <p class="pt-1 font-heading text-2xl leading-8 font-bold {{ $kartu['angkaWarna'] }}">{{ $kartu['angka'] }}</p>
-                    <p class="truncate text-[11px] leading-[16.5px] {{ $kartu['warna'] }}">{{ $kartu['ket'] }}</p>
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-muted">Total Laporan Masuk</p>
+                        <p class="mt-2 text-3xl font-bold text-ink">{{ $statistik['total'] }}</p>
+                    </div>
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-soft-strong">
+                        <img src="{{ asset('images/Icon-file.svg') }}" alt="" class="h-6 w-6">
+                    </div>
                 </div>
-            @endforeach
+            </div>
+
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-danger">Belum Dilihat</p>
+                        <p class="mt-2 text-3xl font-bold text-danger">{{ $statistik['belum_dilihat'] }}</p>
+                    </div>
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-danger-soft">
+                        <img src="{{ asset('images/Icon-blm-diliat.svg') }}" alt="" class="h-6 w-6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-secondary-ink">Sedang Ditindaklanjuti</p>
+                        <p class="mt-2 text-3xl font-bold text-secondary-ink">{{ $statistik['ditindaklanjuti'] }}</p>
+                    </div>
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-peach">
+                        <img src="{{ asset('images/icon-ditindaklanjuti.svg') }}" alt="" class="h-6 w-6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-white p-5 shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-semibold text-primary">Selesai Ditangani</p>
+                        <p class="mt-2 text-3xl font-bold text-primary">{{ $statistik['selesai'] }}</p>
+                    </div>
+                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/50">
+                        <img src="{{ asset('images/icon-selesai-ditangani.svg') }}" alt="" class="h-6 w-6">
+                    </div>
+                </div>
+            </div>
         </section>
 
         {{-- ============ TAB ============ --}}
