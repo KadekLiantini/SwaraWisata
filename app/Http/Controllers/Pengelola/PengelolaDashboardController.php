@@ -12,7 +12,7 @@ class PengelolaDashboardController extends Controller
     public function index(Request $request)
     {
         // Ambil data pengelola yang sedang login.
-        $pengelola = auth()->user();
+        $pengelola = auth()->user()->load('destinasi');
         $idDestinasi = $pengelola->id_destinasi;
 
         // Ambil nilai filter dari URL.
@@ -89,7 +89,7 @@ class PengelolaDashboardController extends Controller
                 ])
                 ->count();
 
-            // Ambil lima kategori kerusakan yang paling banyak dilaporkan.
+            // Ambil kategori kerusakan dengan pagination.
             $kategoriTeratas = KategoriKerusakan::query()
                 ->whereHas('laporan', function ($query) use ($idDestinasi) {
                     $query->where('id_destinasi', $idDestinasi);
@@ -100,8 +100,8 @@ class PengelolaDashboardController extends Controller
                     }
                 ])
                 ->orderByDesc('laporan_count')
-                ->take(5)
-                ->get();
+                ->paginate(5)
+                ->withQueryString();
 
             $jumlahKategoriTerbesar = $kategoriTeratas->max('laporan_count') ?? 0;
 

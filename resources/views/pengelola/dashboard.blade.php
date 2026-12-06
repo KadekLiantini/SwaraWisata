@@ -218,59 +218,71 @@
                 {{-- Daftar kategori --}}
                 @php
                     $paletWarna = [
-                    [
-                        'bar' => 'bg-primary/70',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-primary/90',
-                    ],
-                    [
-                        'bar' => 'bg-danger/70',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-danger/90',
-                    ],
-                    [
-                        'bar' => 'bg-muted/75',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-muted',
-                    ],
-                    [
-                        'bar' => 'bg-secondary/75',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-secondary-ink',
-                    ],
-                    [
-                        'bar' => 'bg-primary-soft/75',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-primary-soft',
-                    ],
-                    [
-                        'bar' => 'bg-subtle/75',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-subtle',
-                    ],
-                    
-                    [
-                        'bar' => 'bg-primary-hover/80',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-primary-hover/70',
-                    ],
-                    [
-                        'bar' => 'bg-admin/75',
-                        'badge' => 'bg-soft',
-                        'text' => 'text-admin',
-                    ],  
-                ];
-                    $warnaKategoriById = [];
+                        // 1. Hijau
+                        [
+                            'bar' => 'bg-primary/80',
+                            'badge' => 'bg-mint',
+                            'text' => 'text-primary',
+                        ],
+
+                        // 2. Oranye
+                        [
+                            'bar' => 'bg-secondary/90',
+                            'badge' => 'bg-peach',
+                            'text' => 'text-secondary-ink',
+                        ],
+
+                        // 3. Merah
+                        [
+                            'bar' => 'bg-danger/80',
+                            'badge' => 'bg-danger-soft',
+                            'text' => 'text-danger',
+                        ],
+
+                        // 4. Biru gelap
+                        [
+                            'bar' => 'bg-admin/80',
+                            'badge' => 'bg-soft-blue',
+                            'text' => 'text-admin',
+                        ],
+
+                        // 5. Hijau tua
+                        [
+                            'bar' => 'bg-primary-soft/80',
+                            'badge' => 'bg-primary-soft/10',
+                            'text' => 'text-primary-soft',
+                        ],
+
+                        // 6. Abu-abu kehijauan
+                        [
+                            'bar' => 'bg-muted/80',
+                            'badge' => 'bg-line/30',
+                            'text' => 'text-muted',
+                        ],
+
+                        // 7. Abu-abu
+                        [
+                            'bar' => 'bg-subtle/80',
+                            'badge' => 'bg-subtle/10',
+                            'text' => 'text-subtle',
+                        ],
+
+                        // 8. Biru keabu-abuan
+                        [
+                            'bar' => 'bg-ink/80',
+                            'badge' => 'bg-soft-strong',
+                            'text' => 'text-ink',
+                        ],
+                    ];
                 @endphp
                 <div class="flex flex-col gap-2">
-                @forelse ($kategoriTeratas as $index => $kategori)
+                @forelse ($kategoriTeratas as $kategori)
                    @php
-                    $warna = $paletWarna[$index % count($paletWarna)];
+                    $warna = $paletWarna[($kategori->getKey() - 1) % count($paletWarna)];
 
                     $warnaKategori = $warna['bar'];
                     $warnaTeks = $warna['text'];
 
-                    $warnaKategoriById[$kategori->getKey()] = $warna;
                     @endphp
                     <div>
                         <div class="mb-1.5 flex items-center justify-between gap-3">
@@ -302,17 +314,68 @@
                         Belum ada data kategori kerusakan.
                     </p>
                 @endforelse
-            </div></x-card>
+            </div>
+            @if (method_exists($kategoriTeratas, 'links') && $kategoriTeratas->lastPage() > 1)
+                <div class="mt-3 flex items-center justify-end gap-0.5">
+
+                    {{-- Halaman sebelumnya --}}
+                    @if ($kategoriTeratas->onFirstPage())
+                        <span class="flex h-7 w-7 items-center justify-center text-xs text-subtle/50">
+                            ←
+                        </span>
+                    @else
+                        <a
+                            href="{{ $kategoriTeratas->previousPageUrl() }}"
+                            class="flex h-7 w-7 items-center justify-center text-xs text-subtle transition hover:text-primary"
+                            aria-label="Halaman sebelumnya"
+                        >
+                            ←
+                        </a>
+                    @endif
+
+                    {{-- Nomor halaman --}}
+                    @for ($halaman = 1; $halaman <= $kategoriTeratas->lastPage(); $halaman++)
+                        @if ($halaman === $kategoriTeratas->currentPage())
+                            <span
+                                class="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-[11px] font-semibold text-white"
+                                aria-current="page"
+                            >
+                                {{ $halaman }}
+                            </span>
+                        @else
+                            <a
+                                href="{{ $kategoriTeratas->url($halaman) }}"
+                                class="flex h-7 w-7 items-center justify-center rounded-lg text-[11px] font-semibold text-ink transition hover:bg-soft"
+                            >
+                                {{ $halaman }}
+                            </a>
+                        @endif
+                    @endfor
+
+                    {{-- Halaman berikutnya --}}
+                    @if ($kategoriTeratas->hasMorePages())
+                        <a
+                            href="{{ $kategoriTeratas->nextPageUrl() }}"
+                            class="flex h-7 w-7 items-center justify-center text-xs text-ink transition hover:text-primary"
+                            aria-label="Halaman berikutnya"
+                        >
+                            →
+                        </a>
+                    @else
+                        <span class="flex h-7 w-7 items-center justify-center text-xs text-subtle/50">
+                            →
+                        </span>
+                    @endif
+
+                </div>
+            @endif
+            </x-card>
         </div>
     </div>
 
         
 {{-- Daftar laporan terbaru yang perlu ditangani --}}
     <x-card padding="md">
-        @php
-            $jumlahPerluDitangani = $belumDilihat + $dilihat + $ditindaklanjuti;
-        @endphp
-
         {{-- Header panel --}}
         <div id="laporan-terbaru" class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
@@ -320,7 +383,7 @@
                     Laporan Terbaru yang Perlu Ditangani
                 </h3>
                 <p class="mt-1 text-xs text-muted">
-                    5 laporan terbaru yang belum dilihat atau sedang dalam tindak lanjut pengelola.
+                    Menampilkan 5 laporan terbaru yang masuk ke destinasi {{ $pengelola->destinasi?->nama ?? 'Anda' }}.
                 </p>
             </div>
 
@@ -432,13 +495,9 @@
                 <tbody class="divide-y divide-line">
                     @forelse ($laporanTerbaru as $item)
                         @php
-                            $warnaKategoriTabel = $item->kategoriKerusakan
-                            ? (
-                                $warnaKategoriById[$item->kategoriKerusakan->getKey()]
-                                ?? ['badge' => 'bg-soft', 'text' => 'text-muted']
-                            )
+                             $warnaKategoriTabel = $item->kategoriKerusakan
+                            ? $paletWarna[($item->kategoriKerusakan->getKey() - 1) % count($paletWarna)]
                             : ['badge' => 'bg-soft', 'text' => 'text-muted'];
-
                             $statusTampilan = match ($item->status) {
                                 'belum_dilihat' => [
                                     'label' => 'Belum Dilihat',
