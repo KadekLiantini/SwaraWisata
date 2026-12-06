@@ -28,6 +28,7 @@ class PengelolaDashboardController extends Controller
         // Batasi pilihan status yang diperbolehkan.
         $statusValid = [
             '',
+            Laporan::STATUS_BELUM_DILIHAT,
             Laporan::STATUS_DILIHAT,
             Laporan::STATUS_DITINDAKLANJUTI,
             Laporan::STATUS_SELESAI,
@@ -143,20 +144,22 @@ class PengelolaDashboardController extends Controller
                 ->get();
         }
 
-        // Gabungkan status dilihat dan ditindaklanjuti sebagai status proses.
-        $jumlahProses = $dilihat + $ditindaklanjuti;
 
         // Hitung persentase untuk visualisasi dashboard.
         $persentaseSelesai = $totalLaporan > 0
             ? round(($selesai / $totalLaporan) * 100, 1)
             : 0;
 
-        $persentaseProses = $totalLaporan > 0
-            ? round(($jumlahProses / $totalLaporan) * 100, 1)
+        $persentaseDitindaklanjuti = $totalLaporan > 0
+            ? round(($ditindaklanjuti  / $totalLaporan) * 100, 1)
             : 0;
 
         $persentaseBelumDilihat = $totalLaporan > 0
             ? round(($belumDilihat / $totalLaporan) * 100, 1)
+            : 0;
+
+        $persentaseDilihat = $totalLaporan > 0
+            ? round(($dilihat / $totalLaporan) * 100, 1)
             : 0;
 
         // Kirim data ke halaman dashboard.
@@ -168,9 +171,9 @@ class PengelolaDashboardController extends Controller
             'ditindaklanjuti',
             'selesai',
             'jumlahPerluDitangani',
-            'jumlahProses',
             'persentaseSelesai',
-            'persentaseProses',
+            'persentaseDilihat',
+            'persentaseDitindaklanjuti',
             'persentaseBelumDilihat',
             'kategoriTeratas',
             'laporanTerbaru',

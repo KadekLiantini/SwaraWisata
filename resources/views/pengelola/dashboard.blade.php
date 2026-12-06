@@ -4,98 +4,97 @@
     <x-page-header
     :title="'Selamat datang kembali, ' . $pengelola->username . '!'"
     :description="'Berikut ringkasan pemantauan dan status laporan kerusakan fasilitas di Kawasan Wisata ' . ($pengelola->destinasi?->nama ?? 'destinasi Anda') . '.'"
-    class="mb-4 rounded-xl bg-gradient-to-r from-[#dee8ff] via-[#e7eeff] to-white p-4 shadow-sm sm:mb-5 sm:p-5 lg:mb-6 lg:p-6"
+    class="mb-4 rounded-xl bg-gradient-to-r from-[#dee8ff] via-[#e7eeff] to-white p-3 shadow-sm sm:mb-4 sm:p-4 lg:mb-5 lg:p-5"
 />
 
-    <div class="space-y-6">
-
+    <div class="space-y-4">
 
         {{-- Empat kartu ringkasan laporan --}}
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
             {{-- Kartu Total Laporan Masuk --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            <div class="rounded-xl bg-white p-4 shadow-md">
                 <div class="flex items-start justify-between">
                     <div>
                         <p class="text-sm font-semibold text-muted">
                             Total Laporan Masuk
                         </p>
-                        <p class="mt-2 text-3xl font-bold text-ink">
+                        <p class="mt-2 text-2xl font-bold text-ink">
                             {{ $totalLaporan }}
                         </p>
                     </div>
 
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-soft-strong">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-soft-strong">
                         <img
                             src="{{ asset('images/Icon-file.svg') }}"
                             alt=""
-                            class="h-6 w-6"
+                            class="h-5 w-5"
                         >
                     </div>
                 </div>
             </div>
 
             {{-- Kartu Belum Dilihat --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            <div class="rounded-xl bg-white p-4 shadow-md border-2 border-danger-soft">
                 <div class="flex items-start justify-between">
                     <div>
                         <p class="text-sm font-semibold text-danger">
                             Belum Dilihat
                         </p>
-                        <p class="mt-2 text-3xl font-bold text-danger">
+                        <p class="mt-2 text-2xl font-bold text-danger">
                             {{ $belumDilihat }}
                         </p>
                     </div>
 
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-danger-soft">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-danger-soft">
                         <img
                             src="{{ asset('images/Icon-blm-diliat.svg') }}"
                             alt=""
-                            class="h-6 w-6 "
+                            class="h-5 w-5 "
                         >
                     </div>
                 </div>
             </div>
 
             {{-- Kartu Ditindaklanjuti --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            <div class="rounded-xl bg-white p-4 shadow-md">
                 <div class="flex items-start justify-between">
                     <div>
                         <p class="text-sm font-semibold text-secondary-ink">
                             Sedang Ditindaklanjuti
                         </p>
-                        <p class="mt-2 text-3xl font-bold text-secondary-ink">
+                        <p class="mt-2 text-2xl font-bold text-secondary-ink">
                             {{ $ditindaklanjuti }}
                         </p>
                     </div>
 
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-peach">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-peach">
                         <img
-                            src="{{ asset('images/icon-ditindaklanjuti.svg') }}"
+                            src="{{ asset('images/icon-tools.svg') }}"
                             alt=""
-                            class="h-6 w-6"
+                            class="h-5 w-5"
                         >
                     </div>
                 </div>
             </div>
 
             {{-- Kartu Selesai Ditangani --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            <div class="rounded-xl bg-white p-4 shadow-md border-2 border-mint/50">
                 <div class="flex items-start justify-between">
                     <div>
                         <p class="text-sm font-semibold text-primary">
                             Selesai Ditangani
                         </p>
-                        <p class="mt-2 text-3xl font-bold text-primary">
+                        <p class="mt-2 text-2xl font-bold text-primary">
                             {{ $selesai }}
                         </p>
                     </div>
 
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/50">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-mint/50">
                         <img
                             src="{{ asset('images/icon-selesai-ditangani.svg') }}"
                             alt=""
-                            class="h-6 w-6"
+                            class="h-5 w-5"
                         >
                     </div>
                 </div>
@@ -104,14 +103,14 @@
         </div>
 
         {{-- Visualisasi status dan distribusi kategori --}}
-        <div class="grid grid-cols-1 gap-4 xl:grid-cols-12 xl:gap-6">
+        <div class="grid grid-cols-1 gap-3 xl:grid-cols-12 xl:gap-4">
 
             {{-- Visualisasi respon dan status laporan --}}
             <div class="xl:col-span-7">
                 <x-card padding="md">
                     <div class="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                            <h3 class="font-heading text-lg font-bold text-ink">
+                            <h3 class="font-heading text-base font-bold text-ink">
                                 Visualisasi Respon & Status Laporan
                             </h3>
                         </div>
@@ -120,7 +119,7 @@
                         </span>
                     </div>
 
-                    <div class="mt-5 flex w-full items-center justify-between gap-3 sm:mt-6">
+                    <div class="mt-3 flex w-full items-center justify-between gap-3">
                     {{-- Teks sebelah kiri --}}
                     <p class="text-[11px] leading-[14px] font-bold text-muted">
                         Tingkat Penyelesaian Keseluruhan
@@ -128,55 +127,68 @@
 
                     {{-- Teks sebelah kanan --}}
                     <p class="text-right text-[11px] leading-[14px] font-bold text-primary">
-                        {{ number_format($persentaseSelesai, 1) }}% Selesai Ditangani
+                        {{ number_format($persentaseSelesai) }}% Selesai Ditangani
                     </p>
                     </div>
 
                     {{-- Bar komposisi status laporan --}}
-                    <div class="mt-2 flex h-4 w-full overflow-hidden rounded-full bg-soft">
+                    <div class="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-soft">
                         @if ($totalLaporan > 0)
-                            <div
-                                class="h-full bg-primary"
-                                style="width: {{ $persentaseSelesai }}%"
-                                title="Selesai"
-                            ></div>
-                            <div
-                                class="h-full bg-secondary"
-                                style="width: {{ $persentaseProses }}%"
-                                title="Dalam proses"
-                            ></div>
-                            <div
-                                class="h-full bg-danger"
+                             <div
+                                class="h-full bg-danger/90"
                                 style="width: {{ $persentaseBelumDilihat }}%"
                                 title="Belum dilihat"
+                            ></div>
+                            <div
+                                class="h-full bg-admin/50"
+                                style="width: {{ $persentaseDilihat }}%"
+                                title="Dilihat"
+                            ></div>
+                            <div
+                                class="h-full bg-secondary/90"
+                                style="width: {{ $persentaseDitindaklanjuti }}%"
+                                title="Ditindaklanjuti"
+                            ></div>
+                            <div
+                                class="h-full bg-primary/90"
+                                style="width: {{ $persentaseSelesai }}%"
+                                title="Selesai"
                             ></div>
                         @endif
                     </div>
 
                     {{-- Keterangan warna grafik --}}
-                    <div class="mt-3 flex w-full items-start justify-center gap-2 pt-1">
-
-                        {{-- Selesai --}}
-                        <div class="flex min-w-0 flex-1 items-center justify-center gap-2">
-                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-primary"></span>
-                            <p class="text-center text-[11px] leading-[14px] font-semibold text-ink whitespace-nowrap">
-                                {{ $selesai }} Selesai ({{ number_format($persentaseSelesai, 1) }}%)
-                            </p>
-                        </div>
-
-                        {{-- Dalam Proses --}}
-                        <div class="flex min-w-0 flex-1 items-center justify-center gap-2">
-                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-secondary"></span>
-                            <p class="text-center text-[11px] leading-[14px] font-semibold text-ink whitespace-nowrap">
-                                {{ $jumlahProses }} Proses ({{ number_format($persentaseProses, 1) }}%)
-                            </p>
-                        </div>
+                    <div class="mt-2 flex w-full items-start justify-center gap-1 pt-1">
 
                         {{-- Belum Dilihat --}}
                         <div class="flex min-w-0 flex-1 items-center justify-center gap-2">
-                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-danger"></span>
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-danger/90"></span>
                             <p class="text-center text-[11px] leading-[14px] font-semibold text-ink whitespace-nowrap">
-                                {{ $belumDilihat }} Belum Dilihat ({{ number_format($persentaseBelumDilihat, 1) }}%)
+                                {{ $belumDilihat }} Belum Dilihat 
+                            </p>
+                        </div>
+
+                        {{-- Dilihat --}}
+                        <div class="flex min-w-0 flex-1 items-center justify-center gap-2">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full 	bg-admin/50"></span>
+                            <p class="text-center text-[10px] leading-3 font-semibold text-ink whitespace-nowrap">
+                                {{ $dilihat }} Dilihat 
+                            </p>
+                        </div>
+
+                        {{-- Ditindaklanjuti --}}
+                        <div class="flex min-w-0 flex-1 items-center justify-center gap-2">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-secondary/90"></span>
+                            <p class="text-center text-[10px] leading-3 font-semibold text-ink whitespace-nowrap">
+                                {{ $ditindaklanjuti }} Ditindaklanjuti 
+                            </p>
+                        </div>
+
+                        {{-- Selesai --}}
+                        <div class="flex min-w-0 flex-1 items-center justify-center gap-2">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-primary/90"></span>
+                            <p class="text-center text-[10px] leading-3 font-semibold text-ink whitespace-nowrap">
+                                {{ $selesai }} Selesai 
                             </p>
                         </div>
 
@@ -194,7 +206,7 @@
                                 Distribusi Infrastruktur
                             </h3>
 
-                            <p class="font-heading text-base leading-6 font-bold text-ink">
+                            <p class="font-heading text-sm leading-5 font-bold text-ink">
                                 Kategori Kerusakan Teratas
                             </p>
                         </div>
@@ -203,58 +215,96 @@
                             class="h-3.5 w-3.5"/>
                     </div>
 
-        {{-- Daftar kategori --}}
-        <div class="flex flex-col gap-2.5 sm:gap-3">
-           @forelse ($kategoriTeratas as $index => $kategori)
-            
-            @php
-                if ($index === 0) {
-                    $warnaKategori = 'bg-primary';
-                    $warnaTeks = 'text-primary';
-                } elseif ($index <= 2) {
-                    $warnaKategori = 'bg-[#855300]';
-                    $warnaTeks = 'text-[#855300]';
-                } else {
-                    $warnaKategori = 'bg-gray-400';
-                    $warnaTeks = 'text-gray-500';
-                }
-            @endphp
-    
+                {{-- Daftar kategori --}}
+                @php
+                    $paletWarna = [
+                    [
+                        'bar' => 'bg-primary/70',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-primary/90',
+                    ],
+                    [
+                        'bar' => 'bg-danger/70',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-danger/90',
+                    ],
+                    [
+                        'bar' => 'bg-muted/75',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-muted',
+                    ],
+                    [
+                        'bar' => 'bg-secondary/75',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-secondary-ink',
+                    ],
+                    [
+                        'bar' => 'bg-primary-soft/75',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-primary-soft',
+                    ],
+                    [
+                        'bar' => 'bg-subtle/75',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-subtle',
+                    ],
+                    
+                    [
+                        'bar' => 'bg-primary-hover/80',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-primary-hover/70',
+                    ],
+                    [
+                        'bar' => 'bg-admin/75',
+                        'badge' => 'bg-soft',
+                        'text' => 'text-admin',
+                    ],  
+                ];
+                    $warnaKategoriById = [];
+                @endphp
+                <div class="flex flex-col gap-2">
+                @forelse ($kategoriTeratas as $index => $kategori)
+                   @php
+                    $warna = $paletWarna[$index % count($paletWarna)];
 
-            <div>
-                <div class="mb-1.5 flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
-                        <x-icon
-                            :name="$kategori->icon()"
-                            class="h-5 w-5 {{ $warnaTeks }}"
-                        />
+                    $warnaKategori = $warna['bar'];
+                    $warnaTeks = $warna['text'];
 
-                        <p class="text-sm font-medium text-ink">
-                            {{ $kategori->nama }}
-                        </p>
+                    $warnaKategoriById[$kategori->getKey()] = $warna;
+                    @endphp
+                    <div>
+                        <div class="mb-1.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <x-icon
+                                    :name="$kategori->icon()"
+                                    class="h-4 w-4 {{ $warnaTeks }}"
+                                />
+
+                                <p class="text-xs font-medium text-ink">
+                                    {{ $kategori->nama }}
+                                </p>
+                            </div>
+
+                            <span class="text-xs font-semibold {{ $warnaTeks }}">
+                                {{ $kategori->laporan_count }}
+                            </span>
+                        </div>
+
+                        <div class="h-2 overflow-hidden rounded-full bg-soft">
+                            <div
+                                class="h-full rounded-full {{ $warnaKategori }}"
+                                style="width: {{ $jumlahKategoriTerbesar > 0 ? ($kategori->laporan_count / $jumlahKategoriTerbesar) * 100 : 0 }}%"
+                            ></div>
+                        </div>
                     </div>
-
-                    <span class="text-sm font-semibold {{ $warnaTeks }}">
-                        {{ $kategori->laporan_count }}
-                    </span>
-                </div>
-
-                <div class="h-2.5 overflow-hidden rounded-full bg-soft">
-                    <div
-                        class="h-full rounded-full {{ $warnaKategori }}"
-                        style="width: {{ $jumlahKategoriTerbesar > 0 ? ($kategori->laporan_count / $jumlahKategoriTerbesar) * 100 : 0 }}%"
-                    ></div>
-                </div>
-            </div>
-        @empty
-            <p class="py-8 text-center text-sm text-muted">
-                Belum ada data kategori kerusakan.
-            </p>
-        @endforelse
+                @empty
+                    <p class="py-8 text-center text-sm text-muted">
+                        Belum ada data kategori kerusakan.
+                    </p>
+                @endforelse
+            </div></x-card>
         </div>
-    </x-card>
-</div>
-        </div>
+    </div>
 
         
 {{-- Daftar laporan terbaru yang perlu ditangani --}}
@@ -264,12 +314,12 @@
         @endphp
 
         {{-- Header panel --}}
-        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+        <div id="laporan-terbaru" class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
             <div>
-                <h3 class="font-heading text-lg font-bold text-ink">
+                <h3 class="font-heading text-base font-bold text-ink">
                     Laporan Terbaru yang Perlu Ditangani
                 </h3>
-                <p class="mt-1 text-sm text-muted">
+                <p class="mt-1 text-xs text-muted">
                     5 laporan terbaru yang belum dilihat atau sedang dalam tindak lanjut pengelola.
                 </p>
             </div>
@@ -277,7 +327,7 @@
             {{-- Tombol lihat semua --}}
             <a
             href="{{ route('pengelola.laporan.index', ['filter' => 'semua']) }}"
-            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover"
             >
             Lihat Semua
             <x-icon name="arrow_forward" />
@@ -285,100 +335,110 @@
         </div>
 
         
-{{-- Filter pencarian, status, dan pengurutan --}}
-<form
-    
-    action="{{ route('pengelola.dashboard') }}"
-    method="GET"
-    class="mt-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between"
->
-    {{-- Pencarian judul atau ID laporan --}}
-    <div class="relative w-full sm:max-w-[360px]">
-        <x-icon
-            name="search"
-            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-        />
+        {{-- Filter pencarian, status, dan pengurutan --}}
+        <form
+            id="filter-laporan"
+            action="{{ route('pengelola.dashboard') }}#laporan-terbaru"
+            method="GET"
+            class="mt-3 flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between"
+        >
+            {{-- Pencarian judul atau ID laporan --}}
+            <div class="relative w-full sm:max-w-[360px]">
+                <x-icon
+                    name="search"
+                    class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                />
 
-        <input
-            id="search-laporan"
-            type="text"
-            name="search"
-            value="{{ request('search') }}"
-            placeholder="Cari judul atau ID laporan (#16)..."
-            class="w-full rounded-xl border border-transparent bg-[#F0F3FF] py-1.5 pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
-        />
-    </div>
+                <input
+                    id="search-laporan"
+                    type="text"
+                    name="search"
+                    value="{{ request('search') }}"
+                    placeholder="Cari judul atau ID laporan (#16)..."
+                    class="w-full rounded-xl border border-transparent bg-[#F0F3FF] py-1.5 pl-9 pr-3 text-xs text-ink placeholder:text-muted focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+                />
+            </div>
 
-    {{-- Dropdown filter --}}
-    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {{-- Dropdown filter --}}
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
 
-        {{-- Filter status --}}
-        <div class="relative min-w-[155px]">
-            <select
-                name="status"
-                onchange="this.form.submit()"
-                class="w-full appearance-none rounded-xl border border-transparent bg-[#F0F3FF] px-2.5 py-1.5 pr-8 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
-            >
-                <option value="">Semua Status</option>
-                <option value="dilihat" @selected(request('status') === 'dilihat')>
-                    Dilihat
-                </option>
-                <option value="ditindaklanjuti" @selected(request('status') === 'ditindaklanjuti')>
-                    Ditindaklanjuti
-                </option>
-                <option value="selesai" @selected(request('status') === 'selesai')>
-                    Selesai
-                </option>
-            </select>
+                {{-- Filter status --}}
+                <div class="relative min-w-[155px]">
+                    <select
+                        name="status"
+                        onchange="this.form.submit()"
+                        class="w-full appearance-none rounded-xl border border-transparent bg-[#F0F3FF] px-2.5 py-1.5 pr-8 text-xs font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+                    >
+                        <option value="">Semua Status</option>
+                        <option value="belum_dilihat" @selected(request('status') === 'belum_dilihat')>
+                            Belum Dilihat
+                        </option>
+                        <option value="dilihat" @selected(request('status') === 'dilihat')>
+                            Dilihat
+                        </option>
+                        <option value="ditindaklanjuti" @selected(request('status') === 'ditindaklanjuti')>
+                            Ditindaklanjuti
+                        </option>
+                        <option value="selesai" @selected(request('status') === 'selesai')>
+                            Selesai
+                        </option>
+                    </select>
 
-            <x-icon
-                name="keyboard_arrow_down"
-                class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-            />
-        </div>
+                    <x-icon
+                        name="keyboard_arrow_down"
+                        class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                    />
+                </div>
 
-        {{-- Pengurutan laporan --}}
-        <div class="relative min-w-[115px]">
-            <select
-                name="sort"
-                onchange="this.form.submit()"
-                class="w-full appearance-none rounded-xl border border-transparent bg-[#F0F3FF] px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
-            >
-                <option value="terbaru" @selected(request('sort', 'terbaru') === 'terbaru')>
-                    Terbaru
-                </option>
-                <option value="terlama" @selected(request('sort') === 'terlama')>
-                    Terlama
-                </option>
-            </select>
+                {{-- Pengurutan laporan --}}
+                <div class="relative min-w-[115px]">
+                    <select
+                        name="sort"
+                        onchange="this.form.submit()"
+                        class="w-full appearance-none rounded-xl border border-transparent bg-[#F0F3FF] px-3 py-1.5 pr-9 text-xs font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+                    >
+                        <option value="terbaru" @selected(request('sort', 'terbaru') === 'terbaru')>
+                            Terbaru
+                        </option>
+                        <option value="terlama" @selected(request('sort') === 'terlama')>
+                            Terlama
+                        </option>
+                    </select>
 
-            <x-icon
-                name="sort"
-                class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-            />
-        </div>
+                    <x-icon
+                        name="sort"
+                        class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                    />
+                </div>
 
-    </div>
-</form>
+            </div>
+        </form>
 
         {{-- Tabel laporan --}}
         <div class="mt-3 w-full overflow-x-auto">
             <table class="w-full min-w-[1000px] text-left xl:min-w-[1100px]">
                 <thead>
-                    <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-muted">
-                        <th class="px-2 py-2 font-bold">Bukti / ID</th>
-                        <th class="px-2 py-2 font-bold">Judul Laporan & Lokasi Detail</th>
-                        <th class="px-2 py-2 font-bold">Kategori Kerusakan</th>
-                        <th class="px-2 py-2 font-bold">Waktu Masuk</th>
-                        <th class="px-2 py-2 font-bold">Status Lapor</th>
-                        <th class="px-2 py-2 font-bold">Pelapor</th>
-                        <th class="px-2 py-2 text-right font-bold">Aksi Tindak Lanjut</th>
+                    <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-ink">
+                        <th class="px-2 py-1.5  font-bold">Bukti / ID</th>
+                        <th class="px-2 py-1.5  font-bold">Judul Laporan & Lokasi</th>
+                        <th class="px-2 py-1.5  font-bold">Kategori Kerusakan</th>
+                        <th class="px-2 py-1.5  font-bold">Waktu Masuk</th>
+                        <th class="px-2 py-1.5  font-bold">Status Lapor</th>
+                        <th class="px-2 py-1.5  font-bold">Pelapor</th>
+                        <th class="px-2 py-1.5  text-right font-bold">Aksi Tindak Lanjut</th>
                     </tr>
                 </thead>
 
                 <tbody class="divide-y divide-line">
                     @forelse ($laporanTerbaru as $item)
                         @php
+                            $warnaKategoriTabel = $item->kategoriKerusakan
+                            ? (
+                                $warnaKategoriById[$item->kategoriKerusakan->getKey()]
+                                ?? ['badge' => 'bg-soft', 'text' => 'text-muted']
+                            )
+                            : ['badge' => 'bg-soft', 'text' => 'text-muted'];
+
                             $statusTampilan = match ($item->status) {
                                 'belum_dilihat' => [
                                     'label' => 'Belum Dilihat',
@@ -387,8 +447,9 @@
                                 ],
                                 'dilihat' => [
                                     'label' => 'Dilihat',
-                                    'class' => 'bg-primary/20 text-primary',
-                                    'dot' => 'bg-primary',
+                                    'class' => 'bg-admin/20 
+                                    text-muted',
+                                    'dot' => 'bg-muted',
                                 ],
                                 'ditindaklanjuti' => [
                                     'label' => 'Ditindaklanjuti',
@@ -412,39 +473,39 @@
                                 : null;
                         @endphp
 
-                        <tr class="text-sm transition-colors hover:bg-soft/30">
+                        <tr class="text-xs transition-colors hover:bg-soft/30">
                             
-                        {{-- ID laporan dan bukti foto --}}
-                        <td class="whitespace-nowrap px-2 py-3">
-                            @php
-                                $fotoUtama = $item->foto->first();
-                            @endphp
+                            {{-- ID laporan dan bukti foto --}}
+                            <td class="whitespace-nowrap px-2 py-2">
+                                @php
+                                    $fotoUtama = $item->foto->first();
+                                @endphp
 
-                            <div class="flex items-center gap-3">
-                                {{-- ID laporan di sebelah kiri --}}
-                                <span class="font-semibold text-subtle">
-                                    #{{ $item->id_laporan }}
-                                </span>
+                                <div class="flex items-center gap-3">
+                                    {{-- ID laporan di sebelah kiri --}}
+                                    <span class="font-semibold text-subtle">
+                                        #{{ $item->id_laporan }}
+                                    </span>
 
-                                {{-- Bukti foto di sebelah kanan --}}
-                                @if ($fotoUtama)
-                                    <img
-                                        src="{{ $fotoUtama->url }}"
-                                        alt="Bukti foto laporan {{ $item->id_laporan }}"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-line object-cover"
-                                        loading="lazy"
-                                    />
-                                @else
-                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-soft">
-                                        <x-icon name="image" class="h-5 w-5 text-muted" />
-                                    </div>
-                                @endif
-                            </div>
-                        </td>
+                                    {{-- Bukti foto di sebelah kanan --}}
+                                    @if ($fotoUtama)
+                                        <img
+                                            src="{{ $fotoUtama->url }}"
+                                            alt="Bukti foto laporan {{ $item->id_laporan }}"
+                                            class="h-10 w-10 shrink-0 rounded-lg border border-line object-cover"
+                                            loading="lazy"
+                                        />
+                                    @else
+                                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-soft">
+                                            <x-icon name="image" class="h-4 w-4 text-muted" />
+                                        </div>
+                                    @endif
+                                </div>
+                            </td>
 
 
                             {{-- Judul dan lokasi --}}
-                            <td class="min-w-[190px] px-2 py-3">
+                            <td class="min-w-[220px] px-2 py-2">
                                 <p class="font-semibold text-ink">
                                     {{ $item->judul }}
                                 </p>
@@ -454,8 +515,8 @@
                             </td>
 
                             {{-- Kategori kerusakan --}}
-                            <td class="whitespace-nowrap px-2 py-3">
-                                <span class="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-xs font-semibold text-muted">
+                            <td class="w-[180px] max-w-[155px] px-2 py-2">
+                                <span class="inline-flex max-w-full items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold {{ $warnaKategoriTabel['badge'] }} {{ $warnaKategoriTabel['text'] }}">
                                     <x-icon
                                         :name="$item->kategoriKerusakan?->icon() ?? 'construction'"
                                         class="h-4 w-4"
@@ -465,7 +526,7 @@
                             </td>
 
                             {{-- Waktu masuk --}}
-                            <td class="whitespace-nowrap px-2 py-3">
+                            <td class="whitespace-nowrap px-2 py-2">
                                 @if ($waktuMasuk)
                                     <p class="text-xs font-semibold text-ink">
                                         {{ $waktuMasuk->format('d M Y') }}
@@ -482,18 +543,18 @@
                             </td>
 
                             {{-- Status laporan --}}
-                            <td class="whitespace-nowrap px-2 py-3">
-                                <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold {{ $statusTampilan['class'] }}">
-                                <span class="h-2 w-2 rounded-full {{ $statusTampilan['dot'] }}"></span>
+                            <td class="whitespace-nowrap px-2 py-2">
+                                <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-xs font-semibold {{ $statusTampilan['class'] }}">
+                                <span class="h-1.5 w-1.5 rounded-full {{ $statusTampilan['dot'] }}"></span>
                                 {{ $statusTampilan['label'] }}
                             </span>
                             </td>
 
                             {{-- Pelapor --}}
-                            <td class="whitespace-nowrap px-2 py-3">
+                            <td class="whitespace-nowrap px-2 py-2">
                                 <div class="flex items-center gap-2">
                                     {{-- Foto profil sementara menggunakan inisial --}}
-                                    <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-soft-strong text-xs font-bold text-muted">
+                                    <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-strong text-[11px] font-bold text-muted">
                                         {{ strtoupper(substr($item->pelapor?->username ?? 'P', 0, 1)) }}
                                     </div>
 
@@ -506,19 +567,24 @@
                                     </span>
                                 </div>
                             </td>
+
                             {{-- Aksi tindak lanjut --}}
-                            <td class="whitespace-nowrap px-2 py-3">
+                            <td class="w-[155px] max-w-[155px] px-2 py-2">
                                 <div class="flex justify-end">
-                                    <a
+                                   <a
                                         href="{{ route('pengelola.laporan.show', $item->id_laporan) }}"
-                                        class="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-xs font-semibold text-muted transition hover:bg-muted/10"
-                                    >
-                                        Lihat Detail & Tangani
-                                        <x-icon name="arrow_forward" class="h-4 w-4" />
+                                        class="inline-flex items-center justify-start gap-1 rounded-lg bg-soft px-2 py-1.5 text-[11px] font-semibold leading-tight text-muted transition hover:bg-muted/10">
+                                        <span class="w-[88px] text-left">
+                                            Lihat Detail &amp;<br>
+                                            Tangani
+                                        </span>
+
+                                        <x-icon name="arrow_forward" class="h-4 w-4 shrink-0" />
                                     </a>
                                 </div>
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="7" class="px-3 py-10 text-center">
@@ -554,9 +620,15 @@
         search.addEventListener('input', function () {
             clearTimeout(timeout);
 
+            const keyword = search.value.trim();
+
+            // Jangan reload jika baru mengetik 1 karakter
+            if (keyword.length === 1) return;
+
+            // Reload setelah pengguna berhenti mengetik 1,5 detik
             timeout = setTimeout(function () {
                 form.requestSubmit();
-            }, 400);
+            }, 1500);
         });
     });
 </script>
