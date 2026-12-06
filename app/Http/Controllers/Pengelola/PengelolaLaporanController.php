@@ -389,8 +389,7 @@ class PengelolaLaporanController extends Controller
     }
 
     public function storeBalasanKomentar(Request $request, Laporan $laporan, RiwayatPenanganan $riwayat, Komentar $komentar
-    ) {
-    $this->pastikanMilikDestinasi($laporan);
+    ) {$this->pastikanMilikDestinasi($laporan);
 
     abort_unless(
     (int) $riwayat->id_laporan === (int) $laporan->id_laporan,
