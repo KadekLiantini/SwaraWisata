@@ -5,232 +5,292 @@
         {{-- Header halaman --}}
         <div class="flex flex-col justify-between gap-3 xl:flex-row xl:items-center">
             <div>
-                <h1 class="text-2xl font-bold text-ink">
+                <h1 class="text-xl font-bold text-ink">
                     Daftar Laporan Kerusakan Destinasi
                 </h1>
-                <p class="mt-2 text-sm text-muted">
-                    Kelola dan tindak lanjuti seluruh aduan fasilitas wisatawan yang masuk ke Kawasan Wisata Pantai Kuta
+                <p class="mt-1.5 text-sm text-muted">
+                    Kelola dan tindak lanjuti seluruh aduan fasilitas wisatawan yang masuk ke Kawasan Destinasi.
                 </p>
             </div>
 
-            {{-- Ganti href setelah route panduan tersedia --}}
             <a href="{{ route('pengelola.info') }}"
-            class="inline-flex items-center justify-center gap-2 rounded-lg border border-none bg-soft-strong px-4 py-2.5 text-sm font-semibold text-ink hover:bg-soft-blue">
-                <img src="{{ asset('images/icon-buku.svg') }}" alt="" aria-hidden="true" class="h-5 w-5">
+                class="inline-flex items-center justify-center gap-2 rounded-lg border border-none bg-soft-strong px-3.5 py-2 text-sm font-semibold text-ink hover:bg-soft-blue">
+                <img src="{{ asset('images/icon-buku.svg') }}" alt="" aria-hidden="true" class="h-4 w-4">
                 Panduan Penanganan
             </a>
         </div>
         
         {{-- Kartu ringkasan laporan --}}
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-4">
 
-            {{-- Perlu Ditinjau Segera --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            {{-- Belum Dilihat --}}
+            <div class="rounded-xl bg-white p-4 shadow-md border-2 border-danger-soft/70">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-sm text-muted font-semibold">Perlu Ditinjau Segera</p>
-                        <p class="mt-2 text-3xl font-bold text-danger">
+                        <p class="text-sm text-danger font-semibold">Belum Dilihat</p>
+                        <p class="mt-2 text-2xl font-bold text-danger">
                             {{ $perluDitinjau }}
                         </p>
                     </div>
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-danger-soft">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-danger-soft">
                         <img src="{{ asset('images/icon-lonceng.svg') }}"
                             alt=""
-                            class="h-6 w-6">
+                            class="h-5 w-5">
                     </div>
                 </div>
             </div>
 
-            {{-- Dalam Peninjauan --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            {{-- Dilihat --}}
+            <div class="rounded-xl bg-white p-4 shadow-md">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-sm text-muted font-semibold">Dalam Peninjauan</p>
-                        <p class="mt-2 text-3xl font-bold text-ink">
+                        <p class="text-sm text-muted font-semibold">Dilihat</p>
+                        <p class="mt-2 text-2xl font-bold text-ink">
                             {{ $dalamPeninjauan }}
                         </p>
                     </div>
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-soft-strong">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-soft-strong">
                         <img src="{{ asset('images/icon-mata.svg') }}"
                             alt=""
-                            class="h-6 w-6">
+                            class="h-5 w-5">
                     </div>
                 </div>
             </div>
 
-            {{-- Sedang Diperbaiki --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            {{-- Ditindaklanjuti --}}
+            <div class="rounded-xl bg-white p-4 shadow-md">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-sm text-muted font-semibold">Sedang Diperbaiki</p>
-                        <p class="mt-2 text-3xl font-bold text-secondary-ink">
+                        <p class="text-sm text-secondary-ink font-semibold">Ditindaklanjuti</p>
+                        <p class="mt-2 text-2xl font-bold text-secondary-ink">
                             {{ $sedangDiperbaiki }}
                         </p>
                     </div>
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-peach">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-peach">
                         <img src="{{ asset('images/icon-tools.svg') }}"
                             alt=""
-                            class="h-6 w-6">
+                            class="h-5 w-5">
                     </div>
                 </div>
             </div>
 
-            {{-- Selesai Diverifikasi --}}
-            <div class="rounded-xl bg-white p-5 shadow-md">
+            {{-- Selesai --}}
+            <div class="rounded-xl bg-white p-4 shadow-md border-2 border-mint/60">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-sm text-muted font-semibold">Selesai Diverifikasi</p>
-                        <p class="mt-2 text-3xl font-bold text-primary">
+                        <p class="text-sm text-primary font-semibold">Selesai</p>
+                        <p class="mt-2 text-2xl font-bold text-primary">
                             {{ $selesaiDiverifikasi }}
                         </p>
                     </div>
-                    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/50">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-mint/50">
                         <img src="{{ asset('images/icon-selesai-ditangani.svg') }}"
                             alt=""
-                            class="h-6 w-6">
+                            class="h-5 w-5">
                     </div>
                 </div>
             </div>
 
         </div>
 
-
+        
 {{-- Daftar laporan --}}
 <x-card padding="md">
 
     {{-- Header tabel --}}
     <div class="flex flex-col justify-between gap-2 lg:flex-row lg:items-start">
         <div>
-            <h2 class="font-heading text-lg font-bold text-ink">
+            <h2 class="font-heading text-base font-bold text-ink">
                 Seluruh Laporan
             </h2>
-            <p class="mt-1 text-sm text-muted">
+            <p class="mt-1 text-xs text-muted">
                 Cari dan kelola laporan kerusakan fasilitas destinasi.
             </p>
         </div>
     </div>
 
     {{-- Form pencarian dan filter --}}
-<form
-    id="filter-laporan"
-    action="{{ route('pengelola.laporan.index') }}"
-    method="GET"
-    class="mt-4 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between"
->
-    {{-- Pencarian judul, ID, atau pelapor --}}
-    <div class="relative w-full sm:max-w-[360px]">
-        <x-icon
-            name="search"
-            class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-        />
+    <form
+        id="filter-laporan"
+        action="{{ route('pengelola.laporan.index') }}"
+        method="GET"
+        class="mt-3 flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between">
 
-        <input
-            id="search-laporan"
-            type="text"
-            name="search"
-            value="{{ $search }}"
-            placeholder="Cari judul, ID, atau pelapor..."
-            class="w-full rounded-xl border border-transparent bg-soft py-2 pl-9 pr-3 text-sm text-ink placeholder:text-muted focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
-        />
-    </div>
-
-    {{-- Dropdown filter --}}
-    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-
-        {{-- Filter status --}}
-        <div class="relative min-w-[155px]">
-            <select
-                name="filter"
-                onchange="this.form.requestSubmit()"
-                class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
-            >
-                <option value="semua" @selected($filter === 'semua')>
-                    Semua Status
-                </option>
-                <option value="dilihat" @selected($filter === 'dilihat')>
-                    Dilihat
-                </option>
-                <option value="ditindaklanjuti" @selected($filter === 'ditindaklanjuti')>
-                    Ditindaklanjuti
-                </option>
-                <option value="selesai" @selected($filter === 'selesai')>
-                    Selesai
-                </option>
-            </select>
-
+        {{-- Pencarian judul, ID, atau pelapor --}}
+        <div class="relative w-full sm:max-w-[360px]">
             <x-icon
-                name="keyboard_arrow_down"
-                class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                name="search"
+                class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            />
+
+            <input
+                id="search-laporan"
+                type="text"
+                name="search"
+                value="{{ $search }}"
+                placeholder="Cari judul, ID, atau pelapor..."
+                class="w-full rounded-xl border border-transparent bg-soft py-1.5 pl-9 pr-3 text-xs text-ink placeholder:text-muted focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
             />
         </div>
 
-        {{-- Filter kategori --}}
-        <div class="relative min-w-[155px]">
-            <select
-                name="kategori"
-                onchange="this.form.requestSubmit()"
-                class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
-            >
-                <option value="">Semua Kategori</option>
+        {{-- Dropdown filter --}}
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
 
-                @foreach ($daftarKategori as $itemKategori)
-                    <option
-                        value="{{ $itemKategori->id_kategori_kerusakan }}"
-                        @selected((string) $kategori === (string) $itemKategori->id_kategori_kerusakan)
-                    >
-                        {{ $itemKategori->nama }}
+            {{-- Filter status --}}
+            <div class="relative min-w-[155px]">
+                <select
+                   name="status"
+                    onchange="this.form.requestSubmit()"
+                    class="w-full appearance-none rounded-xl border border-transparent bg-[#F0F3FF] px-2.5 py-1.5 pr-8 text-xs font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+                >
+                    <option value="">Semua Status</option>
+                    <option value="belum_dilihat" @selected($status === 'belum_dilihat')>
+                        Belum Dilihat
                     </option>
-                @endforeach
-            </select>
+                    <option value="dilihat" @selected($status === 'dilihat')>
+                        Dilihat
+                    </option>
+                    <option value="ditindaklanjuti" @selected($status === 'ditindaklanjuti')>
+                        Ditindaklanjuti
+                    </option>
+                    <option value="selesai" @selected($status === 'selesai')>
+                        Selesai
+                    </option>
+                </select>
 
-            <x-icon
-                name="keyboard_arrow_down"
-                class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-            />
+                <x-icon
+                    name="keyboard_arrow_down"
+                    class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                />
+            </div>
+
+            {{-- Filter kategori --}}
+            <div class="relative min-w-[155px]">
+                <select
+                    name="kategori"
+                    onchange="this.form.requestSubmit()"
+                    class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-1.5 pr-9 text-xs font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+                >
+                    <option value="">Semua Kategori</option>
+
+                    @foreach ($daftarKategori as $itemKategori)
+                        <option
+                            value="{{ $itemKategori->id_kategori_kerusakan }}"
+                            @selected((string) $kategori === (string) $itemKategori->id_kategori_kerusakan)
+                        >
+                            {{ $itemKategori->nama }}
+                        </option>
+                    @endforeach
+                </select>
+
+                <x-icon
+                    name="keyboard_arrow_down"
+                    class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                />
+            </div>
+
+            {{-- Pengurutan --}}
+            <div class="relative min-w-[115px]">
+                <select
+                    name="sort"
+                    onchange="this.form.requestSubmit()"
+                    class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-1.5 pr-9 text-xs font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
+                >
+                    <option value="terbaru" @selected($sort === 'terbaru')>
+                        Terbaru
+                    </option>
+                    <option value="terlama" @selected($sort === 'terlama')>
+                        Terlama
+                    </option>
+                </select>
+
+                <x-icon
+                    name="sort"
+                    class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+                />
+            </div>
+
         </div>
+    </form>
+    {{-- Palet warna kategori kerusakan --}}
+    @php
+        $paletWarna = [
+            // 1. Hijau
+            [
+                'bar' => 'bg-primary/80',
+                'badge' => 'bg-mint',
+                'text' => 'text-primary',
+            ],
 
-        {{-- Pengurutan --}}
-        <div class="relative min-w-[115px]">
-            <select
-                name="sort"
-                onchange="this.form.requestSubmit()"
-                class="w-full appearance-none rounded-xl border border-transparent bg-soft px-3 py-2 pr-9 text-sm font-medium text-ink focus:border-primary/90 focus:outline-none focus:ring-1 focus:ring-primary/90"
-            >
-                <option value="terbaru" @selected($sort === 'terbaru')>
-                    Terbaru
-                </option>
-                <option value="terlama" @selected($sort === 'terlama')>
-                    Terlama
-                </option>
-            </select>
+            // 2. Oranye
+            [
+                'bar' => 'bg-secondary/90',
+                'badge' => 'bg-peach',
+                'text' => 'text-secondary-ink',
+            ],
 
-            <x-icon
-                name="sort"
-                class="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
-            />
-        </div>
+            // 3. Merah
+            [
+                'bar' => 'bg-danger/80',
+                'badge' => 'bg-danger-soft',
+                'text' => 'text-danger',
+            ],
 
-    </div>
-</form>
+            // 4. Biru gelap
+            [
+                'bar' => 'bg-admin/80',
+                'badge' => 'bg-soft-blue',
+                'text' => 'text-admin',
+            ],
+
+            // 5. Hijau tua
+            [
+                'bar' => 'bg-primary-soft/80',
+                'badge' => 'bg-primary-soft/10',
+                'text' => 'text-primary-soft',
+            ],
+
+            // 6. Abu-abu kehijauan
+            [
+                'bar' => 'bg-muted/80',
+                'badge' => 'bg-line/30',
+                'text' => 'text-muted',
+            ],
+
+            // 7. Abu-abu
+            [
+                'bar' => 'bg-subtle/80',
+                'badge' => 'bg-subtle/10',
+                'text' => 'text-subtle',
+            ],
+
+            // 8. Biru keabu-abuan
+            [
+                'bar' => 'bg-ink/80',
+                'badge' => 'bg-soft-strong',
+                'text' => 'text-ink',
+            ],
+        ];
+    @endphp
 
     {{-- Tabel laporan --}}
     <div class="mt-3 w-full overflow-x-auto">
-        <table class="w-full min-w-[1100px] text-left text-sm">
+        <table class="w-full min-w-[1000px] text-left xl:min-w-[1100px]">
 
             {{-- Header kolom --}}
             <thead>
-                <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-muted">
-                    <th class="px-3 py-3 font-bold">Bukti / ID</th>
-                    <th class="px-3 py-3 font-bold">Judul Laporan</th>
-                    <th class="px-3 py-3 font-bold">Kategori</th>
-                    <th class="px-3 py-3 font-bold">Waktu Masuk</th>
-                    <th class="px-3 py-3 font-bold">Pelapor</th>
-                    <th class="px-3 py-3 font-bold">Status Penanganan</th>
-                    <th class="px-3 py-3 text-right font-bold">Tindakan</th>
+                <tr class="border-b border-line bg-soft/50 text-left text-[11px] uppercase tracking-wide text-ink">
+                    <th class="px-2 py-1.5 font-bold">Bukti / ID</th>
+                    <th class="px-2 py-1.5 font-bold">Judul Laporan</th>
+                    <th class="px-2 py-1.5 font-bold">Kategori</th>
+                    <th class="px-2 py-1.5 font-bold">Waktu Masuk</th>
+                    <th class="px-2 py-1.5 font-bold">Status Penanganan</th>
+                    <th class="px-2 py-1.5 font-bold">Pelapor</th>
+                    <th class="px-2 py-1.5 font-bold">Tindakan</th>
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-line">
+            <tbody class="divide-y divide-line text-left">
 
                 @forelse ($laporan as $item)
                     @php
@@ -260,7 +320,6 @@
                             default => 'bg-soft text-muted',
                         };
 
-                        $kategoriIcon = $item->kategoriKerusakan?->icon() ?? 'category';
 
                         $waktuMasuk = $item->created_at
                             ? $item->created_at->copy()->timezone('Asia/Makassar')
@@ -275,11 +334,11 @@
                         $lokasiDetail = data_get($item, 'lokasi_spesifik');
                     @endphp
 
-                    <tr class="text-sm transition-colors hover:bg-soft/30">
+                    <tr class="text-xs transition-colors hover:bg-soft/30">
 
                         {{-- Bukti dan ID --}}
-                        <td class="whitespace-nowrap px-3 py-4">
-                            <div class="flex items-center gap-3">
+                        <td class="whitespace-nowrap px-2 py-2">
+                            <div class="flex items-center justify-center gap-3">
                                 <span class="font-semibold text-subtle">
                                     #{{ $item->id_laporan }}
                                 </span>
@@ -288,40 +347,36 @@
                                     <img
                                         src="{{ $fotoUtama->url }}"
                                         alt="Bukti foto laporan {{ $item->id_laporan }}"
-                                        class="h-12 w-12 shrink-0 rounded-lg border border-line object-cover"
+                                        class="h-10 w-10 shrink-0 rounded-lg border border-line object-cover"
                                         loading="lazy"
                                     >
                                 @else
-                                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-soft">
-                                        <x-icon name="image" class="h-5 w-5 text-muted" />
+                                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-soft">
+                                        <x-icon name="image" class="h-4 w-4 text-muted" />
                                     </div>
                                 @endif
                             </div>
                         </td>
 
                         {{-- Judul laporan dan lokasi detail --}}
-                        <td class="max-w-xs px-3 py-4">
+                        <td class="max-w-[220px] px-2 py-2 text-left">
                             <p class="font-semibold text-ink">
                                 {{ $item->judul }}
                             </p>
-                            <p class="mt-1 truncate text-xs text-subtle">
+                            <p class="mt-1 truncate text-xs text-muted">
                                 {{ $lokasiDetail ?: 'Lokasi detail belum tersedia' }}
                             </p>
                         </td>
 
-                        {{-- Kategori --}}
-                        <td class="whitespace-nowrap px-3 py-4">
-                            <span class="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-xs font-semibold text-muted">
-                                <x-icon
-                                    :name="$kategoriIcon"
-                                    class="h-4 w-4"
-                                />
+                       {{-- Kategori --}}
+                        <td class="w-[190px] min-w-[190px] px-3 py-2">
+                            <span class="inline-flex max-w-full items-center justify-center gap-1 whitespace-normal break-words rounded-lg bg-soft px-2 py-1.5 text-left text-[11px] font-semibold leading-tight text-muted">
                                 {{ $item->kategoriKerusakan?->nama ?? 'Tidak diketahui' }}
                             </span>
                         </td>
 
                         {{-- Waktu masuk --}}
-                        <td class="whitespace-nowrap px-3 py-4">
+                        <td class="whitespace-nowrap px-2 py-2">
                             @if ($waktuMasuk)
                                 <p class="text-xs font-semibold text-ink">
                                     {{ $waktuMasuk->locale('id')->format('d M Y') }}
@@ -339,44 +394,47 @@
                             @endif
                         </td>
 
+                        {{-- Status penanganan --}}
+                        <td class="w-[125px] max-w-[125px] px-1.5 py-2">
+                            <span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-semibold {{ $statusBadge }}">
+                                <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ $statusDot }}"></span>
+                                {{ $statusLabel }}
+                            </span>
+                        </td>
+
                         {{-- Pelapor --}}
-                        <td class="whitespace-nowrap px-3 py-4">
-                            <div class="flex items-center gap-2.5">
+                        <td class="w-[140px] max-w-[140px] px-1.5 py-2">
+                            <div class="flex min-w-0 items-center justify-center gap-1.5">
                                 @if ($fotoProfil)
                                     <img
                                         src="{{ asset('storage/' . $fotoProfil) }}"
                                         alt="Foto profil {{ $username }}"
-                                        class="h-9 w-9 shrink-0 rounded-full object-cover"
+                                        class="h-7 w-7 shrink-0 rounded-full object-cover"
                                     >
                                 @else
-                                    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-soft-strong text-xs font-bold text-muted">
+                                    <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-strong text-[11px] font-bold text-muted">
                                         {{ $inisial }}
                                     </div>
                                 @endif
 
-                                <span class="text-xs font-semibold text-ink">
+                                <span class="truncate text-xs font-semibold text-ink">
                                     {{ '@' . $username }}
                                 </span>
                             </div>
                         </td>
 
-                        {{-- Status penanganan --}}
-                        <td class="whitespace-nowrap px-3 py-4">
-                            <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold {{ $statusBadge }}">
-                                <span class="h-2 w-2 shrink-0 rounded-full {{ $statusDot }}"></span>
-                                {{ $statusLabel }}
-                            </span>
-                        </td>
-
                         {{-- Tindakan --}}
-                        <td class="whitespace-nowrap px-3 py-4">
-                            <div class="flex justify-end">
+                        <td class="w-[155px] max-w-[155px] px-2 py-2">
+                            <div class="flex justify-center">
                                 <a
                                     href="{{ route('pengelola.laporan.show', $item->id_laporan) }}"
-                                    class="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-xs font-semibold text-ink transition hover:bg-soft-blue"
+                                    class="inline-flex items-center justify-center gap-1 rounded-lg bg-soft px-2 py-1.5 text-[11px] font-semibold leading-tight text-muted transition hover:bg-muted/10"
                                 >
-                                    Lihat Detail
-                                    <x-icon name="arrow_forward" class="h-4 w-4" />
+                                    <span class="text-left">
+                                        Lihat Detail
+                                    </span>
+
+                                    <x-icon name="arrow_forward" class="h-4 w-4 shrink-0" />
                                 </a>
                             </div>
                         </td>
@@ -385,15 +443,15 @@
 
                 @empty
                     <tr>
-                        <td colspan="7" class="px-3 py-10 text-center">
+                        <td colspan="7" class="px-2 py-8 text-center">
                             <div class="flex flex-col items-center gap-2">
-                                <x-icon name="inbox" class="h-8 w-8 text-subtle" />
+                                <x-icon name="inbox" class="h-7 w-7 text-subtle" />
 
-                                <p class="text-sm font-semibold text-ink">
+                                <p class="text-xs font-semibold text-ink">
                                     Belum ada laporan ditemukan
                                 </p>
 
-                                <p class="text-xs text-muted">
+                                <p class="text-[11px] text-muted">
                                     Coba ubah kata kunci atau filter pencarian.
                                 </p>
                             </div>
@@ -406,9 +464,8 @@
     </div>
 
     {{-- Footer jumlah laporan dan pagination --}}
-    <div class="flex flex-col justify-between gap-3 px-3 py-4 xl:flex-row xl:items-center xl:gap-4">
-
-        <p class="text-sm text-muted">
+    <div class="flex flex-col justify-between gap-2 px-2 py-3 xl:flex-row xl:items-center xl:gap-3">
+        <p class="text-xs text-muted">
             Menampilkan
             {{ $laporan->firstItem() ?? 0 }}
             -
@@ -428,23 +485,22 @@
                 $endPage = min($lastPage, $currentPage + 2);
             @endphp
 
-            <nav class="flex items-center gap-2" aria-label="Pagination" data-simpan-scroll>
+            <nav class="flex items-center gap-1.5" aria-label="Pagination" data-simpan-scroll>
 
                 {{-- Halaman sebelumnya --}}
                 <a
                     href="{{ $laporan->previousPageUrl() ?? '#' }}"
                     @if ($laporan->onFirstPage()) aria-disabled="true" @endif
-                    class="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition
-                    {{ $laporan->onFirstPage() ? 'pointer-events-none opacity-40' : 'hover:bg-soft' }}"
-                >
-                    <x-icon name="arrow_back" class="h-5 w-5" />
+                    class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition
+                    {{ $laporan->onFirstPage() ? 'pointer-events-none opacity-40' : 'hover:bg-soft' }}">
+                    <x-icon name="arrow_back" class="h-4 w-4" />
                 </a>
 
                 {{-- Halaman pertama --}}
                 @if ($startPage > 1)
                     <a
                         href="{{ $laporan->url(1) }}"
-                        class="flex h-10 min-w-10 items-center justify-center rounded-lg text-sm font-medium text-muted transition hover:bg-soft"
+                        class="flex h-9 min-w-9 items-center justify-center rounded-lg text-xs font-medium text-muted transition hover:bg-soft"
                     >
                         1
                     </a>
@@ -459,7 +515,7 @@
                     <a
                         href="{{ $laporan->url($page) }}"
                         @if ($page === $currentPage) aria-current="page" @endif
-                        class="flex h-10 min-w-10 items-center justify-center rounded-lg px-3 text-sm font-semibold transition
+                        class="flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-xs font-semibold transition
                         {{ $page === $currentPage
                             ? 'bg-primary text-white shadow-sm'
                             : 'text-ink hover:bg-soft' }}"
@@ -476,7 +532,7 @@
 
                     <a
                         href="{{ $laporan->url($lastPage) }}"
-                        class="flex h-10 min-w-10 items-center justify-center rounded-lg text-sm font-medium text-muted transition hover:bg-soft"
+                        class="flex h-9 min-w-9 items-center justify-center rounded-lg text-xs font-medium text-muted transition hover:bg-soft"
                     >
                         {{ $lastPage }}
                     </a>
@@ -486,10 +542,10 @@
                 <a
                     href="{{ $laporan->nextPageUrl() ?? '#' }}"
                     @if (!$laporan->hasMorePages()) aria-disabled="true" @endif
-                    class="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition
+                    class="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition
                     {{ !$laporan->hasMorePages() ? 'pointer-events-none opacity-40' : 'hover:bg-soft' }}"
                 >
-                    <x-icon name="arrow_forward" class="h-5 w-5" />
+                    <x-icon name="arrow_forward" class="h-4 w-4" />
                 </a>
 
             </nav>

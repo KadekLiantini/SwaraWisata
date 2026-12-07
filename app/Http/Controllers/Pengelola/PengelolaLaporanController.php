@@ -28,15 +28,16 @@ class PengelolaLaporanController extends Controller
         $idDestinasi = $pengelola->id_destinasi;
 
         // Filter status
-        $filter = $request->query('filter', 'semua');
+        $status = $request->query('status', '');
 
-        if (!in_array($filter, [
-            'semua',
+        if (!in_array($status, [
+            '',
+            'belum_dilihat',
             'dilihat',
             'ditindaklanjuti',
             'selesai',
         ], true)) {
-            $filter = 'semua';
+            $status = '';
         }
 
         // Pencarian
@@ -82,11 +83,13 @@ class PengelolaLaporanController extends Controller
         ])->where('id_destinasi', $idDestinasi ?: 0);
 
         // Filter status
-        if ($filter === 'dilihat') {
+        if ($status === 'belum_dilihat') {
+            $query->where('status', Laporan::STATUS_BELUM_DILIHAT);
+        } elseif ($status === 'dilihat') {
             $query->where('status', Laporan::STATUS_DILIHAT);
-        } elseif ($filter === 'ditindaklanjuti') {
+        } elseif ($status === 'ditindaklanjuti') {
             $query->where('status', Laporan::STATUS_DITINDAKLANJUTI);
-        } elseif ($filter === 'selesai') {
+        } elseif ($status === 'selesai') {
             $query->where('status', Laporan::STATUS_SELESAI);
         }
 
@@ -132,7 +135,7 @@ class PengelolaLaporanController extends Controller
 
         return view('pengelola.laporan.daftar', compact(
             'laporan',
-            'filter',
+            'status',
             'search',
             'kategori',
             'sort',
