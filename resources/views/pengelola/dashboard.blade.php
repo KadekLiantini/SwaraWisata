@@ -211,70 +211,45 @@
                             </p>
                         </div>
 
-                        <img src="{{ asset('images/Icon-sttistik.svg') }}" alt=""
-                            class="h-3.5 w-3.5"/>
                     </div>
 
                 {{-- Daftar kategori --}}
-                @php
-                    $paletWarna = [
-                        // 1. Hijau
-                        [
-                            'bar' => 'bg-primary/80',
-                            'badge' => 'bg-mint',
-                            'text' => 'text-primary',
-                        ],
-
-                        // 2. Oranye
-                        [
-                            'bar' => 'bg-secondary/90',
-                            'badge' => 'bg-peach',
-                            'text' => 'text-secondary-ink',
-                        ],
-
-                        // 3. Merah
-                        [
-                            'bar' => 'bg-danger/80',
-                            'badge' => 'bg-danger-soft',
-                            'text' => 'text-danger',
-                        ],
-
-                        // 4. Biru gelap
-                        [
-                            'bar' => 'bg-admin/80',
-                            'badge' => 'bg-soft-blue',
-                            'text' => 'text-admin',
-                        ],
-
-                        // 5. Hijau tua
-                        [
-                            'bar' => 'bg-primary-soft/80',
-                            'badge' => 'bg-primary-soft/10',
-                            'text' => 'text-primary-soft',
-                        ],
-
-                        // 6. Abu-abu kehijauan
-                        [
-                            'bar' => 'bg-muted/80',
-                            'badge' => 'bg-line/30',
-                            'text' => 'text-muted',
-                        ],
-
-                        // 7. Abu-abu
-                        [
-                            'bar' => 'bg-subtle/80',
-                            'badge' => 'bg-subtle/10',
-                            'text' => 'text-subtle',
-                        ],
-
-                        // 8. Biru keabu-abuan
-                        [
-                            'bar' => 'bg-ink/80',
-                            'badge' => 'bg-soft-strong',
-                            'text' => 'text-ink',
-                        ],
-                    ];
-                @endphp
+             @php
+                $paletWarna = [
+                    [
+                        'bar' => 'bg-danger-soft',
+                        'text' => 'text-ink',
+                    ],
+                    [
+                        'bar' => 'bg-mint',
+                        'text' => 'text-ink',
+                    ],
+                    [
+                        'bar' => 'bg-soft-blue',
+                        'text' => 'text-ink',
+                    ],
+                    [
+                        'bar' => 'bg-peach',
+                        'text' => 'text-ink',
+                    ],
+                    [
+                        'bar' => 'bg-secondary/25',
+                        'text' => 'text-ink',
+                    ],
+                    [
+                        'bar' => 'bg-primary-soft/20',
+                        'text' => 'text-ink',
+                    ],
+                    [
+                        'bar' => 'bg-line/50',
+                        'text' => 'text-ink',
+                    ],
+                    [
+                        'bar' => 'bg-admin/15',
+                        'text' => 'text-ink',
+                    ],
+                ];
+            @endphp
                 <div class="flex flex-col gap-2">
                 @forelse ($kategoriTeratas as $kategori)
                    @php
@@ -287,10 +262,6 @@
                     <div>
                         <div class="mb-1.5 flex items-center justify-between gap-3">
                             <div class="flex items-center gap-2">
-                                <x-icon
-                                    :name="$kategori->icon()"
-                                    class="h-4 w-4 {{ $warnaTeks }}"
-                                />
 
                                 <p class="text-xs font-medium text-ink">
                                     {{ $kategori->nama }}
@@ -481,23 +452,21 @@
         <div class="mt-3 w-full overflow-x-auto">
             <table class="w-full min-w-[1000px] text-left xl:min-w-[1100px]">
                 <thead>
-                    <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-ink">
+                    <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-muted">
                         <th class="px-2 py-1.5  font-bold">Bukti / ID</th>
                         <th class="px-2 py-1.5  font-bold">Judul Laporan & Lokasi</th>
                         <th class="px-2 py-1.5  font-bold">Kategori Kerusakan</th>
                         <th class="px-2 py-1.5  font-bold">Waktu Masuk</th>
                         <th class="px-2 py-1.5  font-bold">Status Lapor</th>
                         <th class="px-2 py-1.5  font-bold">Pelapor</th>
-                        <th class="px-2 py-1.5  text-right font-bold">Aksi Tindak Lanjut</th>
+                        <th class="px-2 py-1.5  font-bold">Tindakan</th>
                     </tr>
                 </thead>
 
                 <tbody class="divide-y divide-line">
                     @forelse ($laporanTerbaru as $item)
                         @php
-                             $warnaKategoriTabel = $item->kategoriKerusakan
-                            ? $paletWarna[($item->kategoriKerusakan->getKey() - 1) % count($paletWarna)]
-                            : ['badge' => 'bg-soft', 'text' => 'text-muted'];
+
                             $statusTampilan = match ($item->status) {
                                 'belum_dilihat' => [
                                     'label' => 'Belum Dilihat',
@@ -564,22 +533,18 @@
 
 
                             {{-- Judul dan lokasi --}}
-                            <td class="min-w-[220px] px-2 py-2">
-                                <p class="font-semibold text-ink">
+                            <td class="min-w-[220px] max-w-[220px] px-2 py-2">
+                                <p class="truncate font-semibold text-ink" title="{{ $item->judul }}">
                                     {{ $item->judul }}
                                 </p>
-                                <p class="mt-1 text-xs text-muted">
+                                <p class="mt-1 truncate text-xs text-subtle" title="{{ $item->lokasi_spesifik ?: 'Lokasi tidak dicantumkan' }}">
                                     {{ $item->lokasi_spesifik ?: 'Lokasi tidak dicantumkan' }}
                                 </p>
                             </td>
 
                             {{-- Kategori kerusakan --}}
-                            <td class="w-[180px] max-w-[155px] px-2 py-2">
-                                <span class="inline-flex max-w-full items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold {{ $warnaKategoriTabel['badge'] }} {{ $warnaKategoriTabel['text'] }}">
-                                    <x-icon
-                                        :name="$item->kategoriKerusakan?->icon() ?? 'construction'"
-                                        class="h-4 w-4"
-                                    />
+                            <td class="whitespace-nowrap px-3 py-4">
+                                <span class="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-[12px] font-semibold text-muted">
                                     {{ $item->kategoriKerusakan?->nama ?? 'Tidak diketahui' }}
                                 </span>
                             </td>
@@ -587,13 +552,13 @@
                             {{-- Waktu masuk --}}
                             <td class="whitespace-nowrap px-2 py-2">
                                 @if ($waktuMasuk)
-                                    <p class="text-xs font-semibold text-ink">
+                                    <p class="text-[11px] font-semibold text-ink">
                                         {{ $waktuMasuk->format('d M Y') }}
                                     </p>
-                                    <p class="mt-1 text-xs text-muted">
+                                    <p class="mt-1 text-[11px] text-muted">
                                         {{ $waktuMasuk->format('H:i') }} WITA
                                     </p>
-                                    <p class="mt-1 text-[11px] font-medium text-primary">
+                                    <p class="mt-1 text-[10px] font-medium text-primary">
                                         {{ $waktuMasuk->locale('id')->diffForHumans() }}
                                     </p>
                                 @else
@@ -603,7 +568,7 @@
 
                             {{-- Status laporan --}}
                             <td class="whitespace-nowrap px-2 py-2">
-                                <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-xs font-semibold {{ $statusTampilan['class'] }}">
+                                <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-semibold {{ $statusTampilan['class'] }}">
                                 <span class="h-1.5 w-1.5 rounded-full {{ $statusTampilan['dot'] }}"></span>
                                 {{ $statusTampilan['label'] }}
                             </span>
@@ -629,15 +594,11 @@
 
                             {{-- Aksi tindak lanjut --}}
                             <td class="w-[155px] max-w-[155px] px-2 py-2">
-                                <div class="flex justify-end">
+                                <div class="flex justify-end pr-2">
                                    <a
                                         href="{{ route('pengelola.laporan.show', $item->id_laporan) }}"
-                                        class="inline-flex items-center justify-start gap-1 rounded-lg bg-soft px-2 py-1.5 text-[11px] font-semibold leading-tight text-muted transition hover:bg-muted/10">
-                                        <span class="w-[88px] text-left">
-                                            Lihat Detail &amp;<br>
-                                            Tangani
-                                        </span>
-
+                                        class="inline-flex items-center justify-start gap-1 whitespace-nowrap rounded-lg bg-soft px-2 py-1.5 text-[11px] font-semibold leading-none text-muted transition hover:bg-muted/10">
+                                        Lihat Detail
                                         <x-icon name="arrow_forward" class="h-4 w-4 shrink-0" />
                                     </a>
                                 </div>
