@@ -268,15 +268,24 @@ class PengelolaLaporanController extends Controller
                     ]);
                 }
 
-                foreach ($request->file('foto', []) as $file) {
-                    $path = $file->store('foto-riwayat', 'public');
-                    $fotoTersimpan[] = $path;
+              foreach ($validated['foto'] as $file) {
+                $path = Storage::disk('public')->putFileAs(
+                    'foto-riwayat',
+                    $file->getPathname(),
+                    $file->hashName()
+                );
 
-                    FotoRiwayat::create([
-                        'id_riwayat' => $riwayat->id_riwayat,
-                        'path' => $path,
-                    ]);
+                if ($path === false) {
+                    throw new \RuntimeException('Gagal menyimpan foto bukti.');
                 }
+
+                $fotoTersimpan[] = $path;
+
+                FotoRiwayat::create([
+                    'id_riwayat' => $riwayat->id_riwayat,
+                    'path' => $path,
+                ]);
+            }
 
                 $laporan->hitungUlangStatus();
             });
@@ -345,7 +354,15 @@ class PengelolaLaporanController extends Controller
                     $riwayat->foto()->delete();
 
                     foreach ($request->file('foto', []) as $file) {
-                        $path = $file->store('foto-riwayat', 'public');
+                        $path = Storage::disk('public')->putFileAs(
+                            'foto-riwayat',
+                            $file->getPathname(),
+                            $file->hashName()
+                        );
+
+                        if ($path === false) {
+                            throw new \RuntimeException('Gagal menyimpan foto bukti.');
+                        }
                         $fotoTersimpan[] = $path;
 
                         FotoRiwayat::create([

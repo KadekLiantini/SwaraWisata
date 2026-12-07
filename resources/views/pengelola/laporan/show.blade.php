@@ -58,47 +58,48 @@
                         ];
                     @endphp
 
-                    <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold {{ $statusAktif['class'] }}">
+                    <span class="inline-flex shrink-0 items-center gap-2 rounded-full px-2.5 py-1 text-[11px] font-bold {{ $statusAktif['class'] }}">
                         <span class="h-2 w-2 rounded-full bg-current"></span>
                         {{ $statusAktif['label'] }}
                     </span>
                 </div>
             </div>
 
+            {{-- Tombol kembali --}}
             <x-button
                 :href="route('pengelola.laporan.index')"
                 variant="ghost"
                 size="sm"
                 icon-left="arrow_back"
-                class="!text-ink bg-soft hover:bg-soft-strong"
-            >
+                class="shrink-0 !text-xs !text-ink bg-soft hover:bg-soft-strong">
                 Kembali ke Daftar Laporan
             </x-button>
+
         </div>
 
         {{-- Konten utama --}}
         <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-5 xl:gap-6">
 
             {{-- Kolom kiri: informasi laporan --}}
-            <div class="space-y-5 xl:col-span-3">
+            <div class="space-y-4 xl:col-span-3">
                 <x-card>
-                    <div class="space-y-5">
+                    <div class="space-y-4">
 
                         {{-- Kategori dan judul --}}
                         <div>
                             <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary">
-                                <x-icon name="category" size="18" />
+                                <x-icon name="category" size="16" />
                                 <span>Kategori:</span>
                                 <span>
                                     {{ $laporan->kategoriKerusakan?->nama ?? 'Kategori tidak tersedia' }}
                                 </span>
                             </div>
 
-                            <h2 class="mt-2 font-heading text-xl font-bold text-ink">
+                            <h2 class="mt-2 font-heading text-lg font-bold text-ink">
                                 {{ $laporan->judul }}
                             </h2>
 
-                            <p class="mt-1 text-sm text-muted">
+                            <p class="mt-1 text-xs text-muted">
                                 ID Laporan: #{{ $laporan->id_laporan }}
                             </p>
                         </div>
@@ -106,20 +107,20 @@
                         <div class="border-t border-line pt-4">
 
                             {{-- Judul bukti kerusakan --}}
-                            <h3 class="mb-3 flex items-center gap-2 font-heading text-sm font-bold text-ink">
+                            <h3 class="mb-2 flex items-center gap-2 font-heading text-sm font-bold text-ink">
                                 <img
                                     src="{{ asset('images/icon-foto.svg') }}"
                                     alt=""
-                                    class="h-5 w-5 shrink-0"
+                                    class="h-4 w-4 shrink-0"
                                 >
                                 Bukti Kerusakan Terotentikasi
-                                <span class="font-normal text-muted">
+                                <span class="font-normal text-xs text-muted">
                                     ({{ $jumlahFoto }} Berkas Foto)
                                 </span>
                             </h3>
 
                             @if ($laporan->foto->isNotEmpty())
-                                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
                                     @foreach ($laporan->foto as $foto)
                                         <button
                                             type="button"
@@ -130,7 +131,7 @@
                                             <img
                                                 src="{{ $foto->url }}"
                                                 alt="Foto bukti kerusakan"
-                                                class="h-36 w-full rounded-xl object-cover transition group-hover:scale-105"
+                                                class="h-28 w-full rounded-xl object-cover transition group-hover:scale-105"
                                             >
                                         </button>
                                     @endforeach
@@ -142,48 +143,45 @@
                             @endif
                         </div>
 
-                        {{-- Informasi laporan --}}
-                        <div class="grid grid-cols-1 gap-x-5 gap-y-5 rounded-2xl bg-soft p-5 sm:grid-cols-2 xl:grid-cols-3">
+                       {{-- Informasi laporan --}}
+                        <div class="grid grid-cols-1 gap-x-3 gap-y-3 rounded-xl bg-soft p-3 sm:grid-cols-2 xl:grid-cols-[1fr_1.5fr_1fr]">
 
                             {{-- Destinasi --}}
                             <div>
-                                <p class="text-xs font-semibold text-muted">
+                                <p class="text-[11px] font-medium text-muted">
                                     Destinasi Terikat
                                 </p>
-                                <p class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
-                                    <x-icon name="landscape" size="18" class="text-primary" />
+                                <p class="mt-0.5 text-[11px] font-medium leading-4 text-ink">
                                     {{ $laporan->destinasi?->nama ?? '-' }}
                                 </p>
                             </div>
 
                             {{-- Lokasi --}}
-                            <div>
-                                <p class="text-xs font-semibold text-muted">
+                            <div class="w-full min-w-0">
+                                <p class="text-[11px] font-medium text-muted">
                                     Lokasi Spesifik
                                 </p>
-                                <p class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
-                                    <x-icon name="location_on" size="18" class="text-primary" />
+                                <p class="mt-0.5 text-[11px] font-medium leading-4 text-ink">
                                     {{ $laporan->lokasi_spesifik ?? '-' }}
                                 </p>
                             </div>
 
                             {{-- Identitas Pelapor --}}
                             <div>
-                                <p class="text-xs font-semibold text-muted">
+                                <p class="text-[11px] font-medium text-muted">
                                     Identitas Pelapor
                                 </p>
-                                <p class="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink">
-                                    <x-icon name="account_circle" size="20" class="text-primary" />
+                                <p class="mt-0.5 text-[11px] font-medium leading-4 text-ink">
                                     @ {{ $laporan->pelapor?->username ?? 'pengguna' }}
                                 </p>
                             </div>
 
                             {{-- Waktu Pengiriman --}}
                             <div>
-                                <p class="text-xs font-semibold text-muted">
+                                <p class="text-[11px] font-medium text-muted">
                                     Waktu Pengiriman
                                 </p>
-                                <p class="mt-1 text-sm font-semibold text-ink">
+                                <p class="mt-0.5 whitespace-nowrap text-[11px] font-medium leading-4 text-ink">
                                     {{ $laporan->created_at?->timezone('Asia/Makassar')->format('d M Y, H:i') ?? '-' }}
                                     WITA
                                 </p>
@@ -191,10 +189,10 @@
 
                             {{-- Pembaruan Terakhir --}}
                             <div>
-                                <p class="text-xs font-semibold text-muted">
+                                <p class="text-[11px] font-normal text-muted">
                                     Pembaruan Terakhir
                                 </p>
-                                <p class="mt-1 text-sm font-semibold text-primary">
+                                <p class="mt-0.5 text-[11px] font-semibold leading-5 text-primary">
                                     {{ $riwayatTerakhir?->updated_at?->timezone('Asia/Makassar')->format('d M Y, H:i') ?? '-' }}
                                     @if ($riwayatTerakhir)
                                         WITA
@@ -205,12 +203,12 @@
 
                         {{-- Deskripsi laporan --}}
                         <div>
-                            <h3 class="mb-3 flex items-center gap-2 font-heading text-sm font-bold text-ink">
-                                <x-icon name="description" size="20" class="text-primary" />
+                            <h3 class="mb-1.5 flex items-center gap-2 font-heading text-xs font-bold text-ink">
+                                <x-icon name="description" size="18" class="text-primary" />
                                 Deskripsi Kerusakan Aduan Wisatawan
                             </h3>
 
-                            <blockquote class="rounded-2xl border-l-4 border-primary bg-soft p-4 text-sm italic leading-7 text-ink">
+                            <blockquote class="rounded-xl border-l-4 border-primary bg-soft p-2.5 text-xs italic leading-5 text-ink">
                                 "{{ $laporan->deskripsi }}"
                             </blockquote>
                         </div>
@@ -229,40 +227,40 @@
                      Tombol untuk membuka formulir tindak lanjut
                      dan formulir penyelesaian laporan.
                 ====================================================== --}}
-                <x-card>
-                    <div class="space-y-4">
-                        <div>
-                            <h2 class="font-heading font-bold text-ink">
-                                Aksi Tanggap Pengelola
-                            </h2>
+               <x-card>
+                <div class="space-y-4">
+                    <div>
+                        <h2 class="font-heading text-base font-bold text-ink">
+                            Aksi Tanggap Pengelola
+                        </h2>
 
-                            <p class="mt-1 text-xs text-muted">
-                                {{ $laporan->destinasi?->nama ?? 'Destinasi Anda' }}
-                            </p>
-                        </div>
-
-                        {{-- Tombol pilihan jenis tindakan --}}
-                        <div class="grid grid-cols-2 gap-2">
-                            <button
-                                type="button"
-                                data-pilih-tab="tindak_lanjut"
-                                class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-3 text-center text-xs font-semibold text-white transition hover:bg-primary-hover cursor-pointer"
-                            >
-                                <x-icon name="edit_note" size="18" />
-                                <span>Isi Tindak Lanjut</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                data-pilih-tab="penyelesaian"
-                                class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-3 text-center text-xs font-semibold text-white transition hover:brightness-95 cursor-pointer"
-                            >
-                                <x-icon name="task_alt" size="18" />
-                                <span>Isi Penyelesaian</span>
-                            </button>
-                        </div>
+                        <p class="mt-1 text-xs text-muted">
+                            {{ $laporan->destinasi?->nama ?? 'Destinasi Anda' }}
+                        </p>
                     </div>
-                </x-card>
+
+                    {{-- Tombol pilihan jenis tindakan --}}
+                    <div class="grid grid-cols-2 gap-2">
+                        <button
+                            type="button"
+                            data-pilih-tab="tindak_lanjut"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-3 text-center text-xs font-semibold text-white transition hover:bg-primary-hover cursor-pointer"
+                        >
+                            <x-icon name="edit_note" size="18" />
+                            <span>Isi Tindak Lanjut</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-pilih-tab="penyelesaian"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-3 py-3 text-center text-xs font-semibold text-white transition hover:brightness-95 cursor-pointer"
+                        >
+                            <x-icon name="task_alt" size="18" />
+                            <span>Isi Penyelesaian</span>
+                        </button>
+                    </div>
+                </div>
+            </x-card>
 
 
                 {{-- =====================================================
@@ -370,482 +368,499 @@
                                 $riwayatTindakLanjut = $riwayatTerurut
                                     ->where('jenis_tindakan', 'tindak_lanjut');
                             @endphp
+             
+                {{-- =================================================
+                    4. RIWAYAT TINDAK LANJUT
+                    Menampilkan seluruh entri tindak lanjut
+                    yang telah dikirim oleh pengelola.
+                ================================================== --}}
+                @forelse ($riwayatTindakLanjut as $riwayat)
 
+                    <div class="relative min-w-0">
 
-                            {{-- =================================================
-                                 4. RIWAYAT TINDAK LANJUT
-                                 Menampilkan seluruh entri tindak lanjut
-                                 yang telah dikirim oleh pengelola.
-                            ================================================== --}}
-                            @forelse ($riwayatTindakLanjut as $riwayat)
+                        {{-- Titik timeline tindak lanjut --}}
+                        <div class="absolute -left-6 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-secondary-ink ring-4 ring-white">
+                            <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                        </div>
 
-                                <div class="relative min-w-0">
+                        {{-- Kartu informasi tindak lanjut --}}
+                        <div class="min-w-0 rounded-xl bg-soft p-3 sm:p-4">
 
-                                    {{-- Titik timeline tindak lanjut --}}
-                                    <div class="absolute -left-6 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-secondary-ink ring-4 ring-white">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
-                                    </div>
+                            {{-- Judul entri, identitas pengelola, tombol komentar, dan status --}}
+                            <div class="flex flex-no    wrap items-start justify-between gap-2">
 
-                                    {{-- Kartu informasi tindak lanjut --}}
-                                    <div class="min-w-0 rounded-xl bg-soft p-3 sm:p-4">
+                                {{-- Kolom judul dan identitas pengelola --}}
+                                <div class="min-w-0 flex-1 basis-[140px]">
 
-                                        {{-- Judul entri, identitas pengelola, tombol komentar, dan status --}}
-                                        <div class="flex flex-wrap items-start justify-between gap-2">
+                                    <p class="break-words font-heading text-[11px] font-bold uppercase leading-none tracking-[0.55px] text-secondary-ink">
+                                        ENTRI TINDAK LANJUT #{{ $laporan->id_laporan }}
+                                    </p>
 
-                                            {{-- Kolom judul dan identitas pengelola --}}
-                                            <div class="min-w-0 flex-1 basis-[140px]">
+                                    {{-- Identitas pengelola dan waktu pembaruan --}}
+                                    <p class="mt-1 break-words text-[10px] font-semibold leading-tight text-muted">
+                                        {{ $riwayat->pengelola?->username ?? 'Pengelola' }},
+                                        {{ $riwayat->created_at?->timezone('Asia/Makassar')->format('H:i') ?? '-' }} WITA
+                                    </p>
 
-                                                <p class="break-words font-heading text-[11px] font-bold uppercase leading-none tracking-[0.55px] text-secondary-ink">
-                                                    ENTRI TINDAK LANJUT #{{ $laporan->id_laporan }}
-                                                </p>
+                                </div>
 
-                                                {{-- Identitas pengelola dan waktu pembaruan --}}
-                                                <p class="mt-1 break-words text-[10px] font-semibold leading-tight text-muted">
-                                                    {{ $riwayat->pengelola?->username ?? 'Pengelola' }},
-                                                    {{ $riwayat->created_at?->timezone('Asia/Makassar')->format('H:i') ?? '-' }} WITA
-                                                </p>
+                                {{-- Tombol komentar dan status --}}
+                                <div class="flex shrink-0 flex-nowrap items-center gap-1.5">
 
-                                            </div>
-
-                                            {{-- Tombol komentar dan status --}}
-                                            <div class="flex shrink-0 flex-nowrap items-center gap-1.5">
-
-                                                {{-- Tombol komentar tindak lanjut --}}
-                                                @if ($riwayat)
-                                                    <button
-                                                        type="button"
-                                                        aria-label="Lihat komentar"
-                                                        title="Lihat komentar dan berikan tanggapan"
-                                                        data-buka-komentar-pengelola
-                                                        data-riwayat-id="{{ $riwayat->id_riwayat }}"
-                                                        data-tahap="Tahap: Ditindaklanjuti"
-                                                        class="inline-flex h-7 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-mint/50 px-2 text-primary shadow-sm transition hover:opacity-80 cursor-pointer"
-                                                    >
-                                                        <x-icon name="chat" size="15" />
-
-                                                        <span
-                                                            data-komentar-jumlah="{{ $riwayat->id_riwayat }}"
-                                                            class="{{ $riwayat->komentar->count() > 0 ? '' : 'hidden' }} text-[11px] font-bold"
-                                                        >
-                                                            {{ $riwayat->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
-                                                        </span>
-
-                                                        <span
-                                                            data-komentar-label="{{ $riwayat->id_riwayat }}"
-                                                            class="{{ $riwayat->komentar->count() > 0 ? 'hidden' : '' }} text-[11px] font-semibold"
-                                                        >
-                                                            Beri Komentar
-                                                        </span>
-                                                    </button>
-                                                @endif
-
-                                                {{-- Status tindak lanjut --}}
-                                                <span class="whitespace-nowrap rounded bg-peach px-1.5 py-1 text-[10px] font-bold text-secondary-ink">
-                                                    Aktif
-                                                </span>
-
-                                            </div>
-                                        </div>
-
-                                        {{-- Deskripsi tindak lanjut --}}
-                                        <p class="whitespace-pre-line leading-none wrap-break-word text-sm text-ink">
-                                            {{ $riwayat->deskripsi }}
-                                        </p>
-
-                                        {{-- Foto bukti tindak lanjut --}}
-                                        @if ($riwayat->foto->isNotEmpty())
-                                            <div class="mt-4 grid grid-cols-2 gap-2">
-                                                @foreach ($riwayat->foto as $foto)
-                                                    <button
-                                                        type="button"
-                                                        data-foto-preview="{{ asset('storage/' . $foto->path) }}"
-                                                        aria-label="Lihat foto bukti penanganan"
-                                                        class="min-w-0 overflow-hidden rounded-lg bg-soft-strong cursor-pointer"
-                                                    >
-                                                        <img
-                                                            src="{{ asset('storage/' . $foto->path) }}"
-                                                            alt="Foto bukti penanganan"
-                                                            class="h-28 w-full object-cover transition hover:scale-105 sm:h-32"
-                                                        />
-                                                    </button>
-                                                @endforeach
-                                            </div>
-                                        @endif
-
-                                        {{-- -----------------------------------------
-                                             4.1. TOMBOL EDIT DAN HAPUS TINDAK LANJUT
-                                        ------------------------------------------ --}}
-                                        <div class="mt-4 grid grid-cols-2 gap-2 border-t border-line/50 pt-3">
-
-                                            {{-- Tombol edit tindak lanjut --}}
-                                            <button
-                                                type="button"
-                                                data-toggle-edit="{{ $riwayat->id_riwayat }}"
-                                                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-center text-[11px] font-bold text-white transition hover:bg-primary-hover cursor-pointer"
-                                            >
-                                                <x-icon name="edit" size="15" class="shrink-0 text-white" />
-                                                <span>Edit</span>
-                                            </button>
-
-                                            {{-- Form hapus tindak lanjut --}}
-                                            <form
-                                                action="{{ route('pengelola.laporan.riwayat.destroy', [$laporan->id_laporan, $riwayat->id_riwayat]) }}"
-                                                method="POST"
-                                                class="w-full"
-                                                onsubmit="return confirm('Yakin ingin menghapus pembaruan ini?')"
-                                            >
-                                                @csrf
-                                                @method('DELETE')
-
-                                                <button
-                                                    type="submit"
-                                                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-danger-soft px-3 py-2 text-center text-[11px] font-bold text-danger transition hover:brightness-95 cursor-pointer"
-                                                >
-                                                    <x-icon name="delete" size="15" class="shrink-0" />
-                                                    <span>Hapus</span>
-                                                </button>
-                                            </form>
-
-                                        </div>
-
-                                        {{-- -----------------------------------------
-                                             4.2. FORM EDIT TINDAK LANJUT
-                                             Form untuk memperbarui deskripsi dan
-                                             mengganti foto bukti tindak lanjut.
-                                        ------------------------------------------ --}}
-                                        <div
-                                            id="edit-riwayat-{{ $riwayat->id_riwayat }}"
-                                            class="mt-4 hidden min-w-0 border-t border-line pt-4"
+                                    {{-- Tombol komentar tindak lanjut --}}
+                                    @if ($riwayat)
+                                        <button
+                                            type="button"
+                                            aria-label="Lihat komentar"
+                                            title="Lihat komentar dan berikan tanggapan"
+                                            data-buka-komentar-pengelola
+                                            data-riwayat-id="{{ $riwayat->id_riwayat }}"
+                                            data-tahap="Tahap: Ditindaklanjuti"
+                                            class="inline-flex h-6 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-mint/50 px-1.5 text-primary shadow-sm transition hover:opacity-80 cursor-pointer"
                                         >
-                                            <form
-                                                action="{{ route('pengelola.laporan.riwayat.update', [$laporan->id_laporan, $riwayat->id_riwayat]) }}"
-                                                method="POST"
-                                                enctype="multipart/form-data"
-                                                class="min-w-0 space-y-3"
+                                            <x-icon name="chat" size="13" />
+
+                                            <span
+                                                data-komentar-jumlah="{{ $riwayat->id_riwayat }}"
+                                                class="{{ $riwayat->komentar->count() > 0 ? '' : 'hidden' }} text-[10px] font-bold"
                                             >
-                                                @csrf
-                                                @method('PUT')
+                                                {{ $riwayat->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
+                                            </span>
 
-                                                {{-- Input edit deskripsi --}}
-                                                <x-form.textarea
-                                                    name="deskripsi"
-                                                    label="Edit Deskripsi"
-                                                    rows="4"
-                                                    required
-                                                    maxlength="500"
-                                                    :value="$riwayat->deskripsi"
-                                                    placeholder="Jelaskan pembaruan penanganan..."
-                                                />
-
-                                                {{-- Input penggantian foto bukti --}}
-                                                <x-form.input
-                                                    name="foto[]"
-                                                    type="file"
-                                                    label="Ganti Foto Bukti (Opsional)"
-                                                    multiple
-                                                    accept="image/jpeg,image/png"
-                                                    hint="JPG atau PNG, maksimal 2 MB per foto. Foto lama akan diganti."
-                                                />
-
-                                                {{-- Tombol simpan dan batal edit --}}
-                                                <div class="flex flex-wrap gap-2">
-                                                    <x-button type="submit" size="sm" icon-left="save" class="cursor-pointer">
-                                                        Simpan Perubahan
-                                                    </x-button>
-
-                                                    <button
-                                                        type="button"
-                                                        data-toggle-edit="{{ $riwayat->id_riwayat }}"
-                                                        class="rounded-lg px-4 py-2 text-sm font-semibold text-muted hover:bg-soft cursor-pointer"
-                                                    >
-                                                        Batal
-                                                    </button>
-                                                </div>
-                                            </form>
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                            {{-- Tampilan apabila belum ada tindak lanjut --}}
-                            @empty
-
-                                <div class="relative min-w-0 opacity-60">
-
-                                    {{-- Titik timeline kosong --}}
-                                    <div class="absolute -left-6 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full bg-line ring-4 ring-white">
-                                        <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
-                                    </div>
-
-                                    {{-- Kartu informasi belum ada tindak lanjut --}}
-                                    <div class="min-w-0 rounded-xl border border-line bg-soft p-3 sm:p-4">
-
-                                        <div class="flex flex-wrap items-start justify-between gap-2">
-                                            <p class="min-w-0 flex-1 basis-[140px] break-words font-heading text-[11px] font-bold uppercase leading-4 tracking-[0.55px] text-subtle">
-                                                ENTRI TINDAK LANJUT #{{ $laporan->id_laporan }}
-                                            </p>
-
-                                            <div class="flex shrink-0 flex-nowrap items-center gap-1.5">
-
-                                                {{-- Tombol komentar nonaktif --}}
-                                                <button
-                                                    type="button"
-                                                    disabled
-                                                    aria-label="Komentar"
-                                                    title="Fitur komentar akan tersedia pada pengembangan berikutnya"
-                                                    data-komentar-placeholder
-                                                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-soft-strong text-subtle shadow-sm disabled:cursor-not-allowed"
-                                                >
-                                                    <x-icon name="chat" size="15" />
-                                                </button>
-
-                                                <span class="max-w-[60px] text-right text-[10px] font-bold leading-tight text-subtle">
-                                                    Tahap Berikutnya
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        {{-- Keterangan belum ada tindak lanjut --}}
-                                        <p class="mt-2 break-words text-[13px] leading-[18px] text-subtle">
-                                            Belum ada entri tindak lanjut dari pengelola.
-                                            Pembaruan penanganan akan muncul di bagian ini.
-                                        </p>
-                                    </div>
-                                </div>
-
-                            @endforelse
-
-
-                            {{-- =================================================
-                                 5. VERIFIKASI AKHIR DAN PENYELESAIAN
-                                 Menampilkan status penyelesaian laporan beserta
-                                 deskripsi dan foto bukti hasil perbaikan.
-                            ================================================== --}}
-                            <div class="relative min-w-0 {{ $sudahSelesai ? '' : 'opacity-70' }}">
-
-                                {{-- Titik timeline penyelesaian --}}
-                                <div class="absolute -left-6 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full {{ $sudahSelesai ? 'bg-primary' : 'bg-line' }} ring-4 ring-white">
-                                    @if ($sudahSelesai)
-                                        <x-icon name="check" size="12" class="text-white" />
-                                    @else
-                                        <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
-                                    @endif
-                                </div>
-
-                                {{-- Kartu informasi penyelesaian --}}
-                                <div class="min-w-0 rounded-xl {{ $sudahSelesai ? 'bg-soft p-3 sm:p-4' : 'border border-line bg-soft p-3 sm:p-4' }}">
-
-                                    {{-- Judul entri, identitas pengelola, tombol komentar, dan status --}}
-                                    <div class="flex flex-nowrap items-start justify-between gap-2">
-
-                                        {{-- Kolom judul dan identitas pengelola --}}
-                                        <div class="min-w-0 flex-1 basis-[140px]">
-
-                                            <p class="break-words font-heading text-[11px] font-bold uppercase leading-4 tracking-[0.55px] {{ $sudahSelesai ? 'text-ink' : 'text-subtle' }}">
-                                                VERIFIKASI AKHIR & PENYELESAIAN #{{ $laporan->id_laporan }}
-                                            </p>
-
-                                            {{-- Identitas pengelola dan waktu penyelesaian --}}
-                                            @if ($riwayatPenyelesaian)
-                                                <p class="mt-1 whitespace-nowrap text-[10px] font-semibold leading-tight text-muted">
-                                                    {{ $riwayatPenyelesaian->pengelola?->username ?? 'Pengelola' }},
-                                                    {{ $riwayatPenyelesaian->created_at?->timezone('Asia/Makassar')->format('H:i') ?? '-' }} WITA
-                                                </p>
-                                            @endif
-
-                                        </div>
-
-                                        {{-- Tombol komentar dan status --}}
-                                        <div class="flex shrink-0 flex-nowrap items-center gap-1.5">
-
-                                            {{-- Tombol komentar penyelesaian --}}
-                                            @if ($riwayatPenyelesaian)
-                                                <button
-                                                    type="button"
-                                                    aria-label="Lihat komentar"
-                                                    title="Lihat komentar dan berikan tanggapan"
-                                                    data-buka-komentar-pengelola
-                                                    data-riwayat-id="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                                    data-tahap="Tahap: Penyelesaian"
-                                                    class="inline-flex h-7 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-mint/50 px-2 text-primary shadow-sm transition hover:opacity-80 cursor-pointer"
-                                                >
-                                                    <x-icon name="chat" size="15" />
-
-                                                    <span
-                                                        data-komentar-jumlah="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                                        class="{{ $riwayatPenyelesaian->komentar->count() > 0 ? '' : 'hidden' }} text-[11px] font-bold"
-                                                    >
-                                                        {{ $riwayatPenyelesaian->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
-                                                    </span>
-
-                                                    <span
-                                                        data-komentar-label="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                                        class="{{ $riwayatPenyelesaian->komentar->count() > 0 ? 'hidden' : '' }} text-[11px] font-semibold"
-                                                    >
-                                                        Beri Komentar
-                                                    </span>
-                                                </button>
-                                            @else
-
-                                                {{-- Tombol komentar nonaktif --}}
-                                                <button
-                                                    type="button"
-                                                    disabled
-                                                    aria-label="Komentar"
-                                                    title="Belum ada penyelesaian untuk dikomentari"
-                                                    data-komentar-placeholder
-                                                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-soft-strong text-subtle shadow-sm disabled:cursor-not-allowed"
-                                                >
-                                                    <x-icon name="chat" size="15" />
-                                                </button>
-                                            @endif
-
-                                            {{-- Status penyelesaian --}}
-                                            @if ($sudahSelesai)
-                                                <span class="whitespace-nowrap rounded bg-mint px-1.5 py-1 text-[10px] font-bold text-primary">
-                                                    Selesai
-                                                </span>
-                                            @else
-                                                <span class="max-w-[60px] text-right text-[10px] font-bold leading-tight text-subtle">
-                                                    Tahap Berikutnya
-                                                </span>
-                                            @endif
-
-                                        </div>
-                                    </div>
-
-                                    {{-- Keterangan apabila belum selesai --}}
-                                    @if (! $sudahSelesai)
-                                        <p class="mt-2 break-words text-[13px] leading-[18px] text-subtle">
-                                            Menunggu pelaporan pengerjaan rampung dengan bukti foto hasil perbaikan.
-                                        </p>
+                                            <span
+                                                data-komentar-label="{{ $riwayat->id_riwayat }}"
+                                                class="{{ $riwayat->komentar->count() > 0 ? 'hidden' : '' }} text-[10px] font-semibold"
+                                            >
+                                                Beri Komentar
+                                            </span>
+                                        </button>
                                     @endif
 
-                                    {{-- Menampilkan detail jika data penyelesaian tersedia --}}
+                                    {{-- Status tindak lanjut --}}
+                                    <span class="whitespace-nowrap rounded bg-peach px-1.5 py-0.5 text-[9px] font-bold text-secondary-ink">
+                                        {{ $sudahSelesai ? 'Selesai' : 'Aktif' }}
+                                    </span>
+
+                                </div>
+                            </div>
+
+                            {{-- Deskripsi tindak lanjut --}}
+                            <p class="whitespace-pre-line leading-none wrap-break-word text-sm text-ink">
+                                {{ $riwayat->deskripsi }}
+                            </p>
+
+                            {{-- Foto bukti tindak lanjut --}}
+                            @if ($riwayat->foto->isNotEmpty())
+                                <div class="mt-4 grid grid-cols-2 gap-2">
+                                    @foreach ($riwayat->foto as $foto)
+                                        <button
+                                            type="button"
+                                            data-foto-preview="{{ asset('storage/' . $foto->path) }}"
+                                            aria-label="Lihat foto bukti penanganan"
+                                            class="min-w-0 overflow-hidden rounded-lg bg-soft-strong cursor-pointer"
+                                        >
+                                            <img
+                                                src="{{ asset('storage/' . $foto->path) }}"
+                                                alt="Foto bukti penanganan"
+                                                class="h-28 w-full object-cover transition hover:scale-105 sm:h-32"
+                                            />
+                                        </button>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            {{-- -----------------------------------------
+                                4.1. TOMBOL EDIT DAN HAPUS TINDAK LANJUT
+                            ------------------------------------------ --}}
+                            <div class="mt-4 grid grid-cols-2 gap-2 border-t border-line/50 pt-3">
+
+                                {{-- Tombol edit tindak lanjut --}}
+                                <button
+                                    type="button"
+                                    data-toggle-edit="{{ $riwayat->id_riwayat }}"
+                                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-center text-[11px] font-bold text-white transition hover:bg-primary-hover cursor-pointer"
+                                >
+                                    <x-icon name="edit" size="13" class="shrink-0 text-white" />
+                                    <span>Edit</span>
+                                </button>
+
+                                {{-- Form hapus tindak lanjut --}}
+                                <form
+                                    action="{{ route('pengelola.laporan.riwayat.destroy', [$laporan->id_laporan, $riwayat->id_riwayat]) }}"
+                                    method="POST"
+                                    class="w-full"
+                                    onsubmit="return confirm('Yakin ingin menghapus pembaruan ini?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-danger-soft px-3 py-2 text-center text-[11px] font-bold text-danger transition hover:brightness-95 cursor-pointer"
+                                    >
+                                        <x-icon name="delete" size="13" class="shrink-0" />
+                                        <span>Hapus</span>
+                                    </button>
+                                </form>
+
+                            </div>
+
+                            {{-- -----------------------------------------
+                                4.2. FORM EDIT TINDAK LANJUT
+                                Form untuk memperbarui deskripsi dan
+                                mengganti foto bukti tindak lanjut.
+                            ------------------------------------------ --}}
+                            <div
+                                id="edit-riwayat-{{ $riwayat->id_riwayat }}"
+                                class="mt-4 hidden min-w-0 border-t border-line pt-4"
+                            >
+                                <form
+                                    action="{{ route('pengelola.laporan.riwayat.update', [$laporan->id_laporan, $riwayat->id_riwayat]) }}"
+                                    method="POST"
+                                    enctype="multipart/form-data"
+                                    class="min-w-0 space-y-3"
+                                >
+                                    @csrf
+                                    @method('PUT')
+
+                                    {{-- Input edit deskripsi --}}
+                                    <x-form.textarea
+                                        name="deskripsi"
+                                        label="Edit Deskripsi"
+                                        rows="4"
+                                        required
+                                        maxlength="500"
+                                        :value="$riwayat->deskripsi"
+                                        placeholder="Jelaskan pembaruan penanganan..."
+                                    />
+
+                                    {{-- Input penggantian foto bukti --}}
+                                    <x-form.input
+                                        name="foto[]"
+                                        type="file"
+                                        label="Ganti Foto Bukti (Opsional)"
+                                        multiple
+                                        accept="image/jpeg,image/png"
+                                        hint="JPG atau PNG, maksimal 2 MB per foto. Foto lama akan diganti."
+                                    />
+
+                                    {{-- Tombol simpan dan batal edit --}}
+                                    <div class="flex flex-wrap gap-2">
+                                        <x-button type="submit" size="xs" icon-left="save" class="cursor-pointer">
+                                            Simpan Perubahan
+                                        </x-button>
+
+                                        <button
+                                            type="button"
+                                            data-toggle-edit="{{ $riwayat->id_riwayat }}"
+                                            class="rounded-lg px-4 py-2 text-xs font-semibold text-muted hover:bg-soft cursor-pointer"
+                                        >
+                                            Batal
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+
+                {{-- Tampilan apabila belum ada tindak lanjut --}}
+                @empty
+
+                    <div class="relative min-w-0 {{ $riwayatPenyelesaian ? '' : 'opacity-60' }}">
+
+                        {{-- Titik timeline --}}
+                        <div class="absolute -left-6 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full {{ $riwayatPenyelesaian ? 'bg-primary' : 'bg-line' }} ring-4 ring-white">
+                            @if ($riwayatPenyelesaian)
+                                <x-icon name="check" size="12" class="text-white" />
+                            @else
+                                <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                            @endif
+                        </div>
+
+                        {{-- Kartu informasi tindak lanjut --}}
+                        <div class="min-w-0 rounded-xl {{ $riwayatPenyelesaian ? 'bg-soft p-3 sm:p-4' : 'border border-line bg-soft p-3 sm:p-4' }}">
+
+                            <div class="flex flex-wrap items-start justify-between gap-2">
+
+                                <p class="min-w-0 flex-1 basis-[140px] break-words font-heading text-[11px] font-bold uppercase leading-4 tracking-[0.55px] {{ $riwayatPenyelesaian ? 'text-secondary-ink' : 'text-muted' }}">
+                                    ENTRI TINDAK LANJUT #{{ $laporan->id_laporan }}
+                                </p>
+
+                                <div class="flex shrink-0 flex-nowrap items-center gap-1.5">
+
+                                    {{-- Tombol komentar nonaktif --}}
+                                    <button
+                                        type="button"
+                                        disabled
+                                        aria-label="Komentar"
+                                        title="Belum ada riwayat tindak lanjut untuk dikomentari"
+                                        data-komentar-placeholder
+                                        class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-soft-strong text-subtle shadow-sm disabled:cursor-not-allowed"
+                                    >
+                                        <x-icon name="chat" size="13" />
+                                    </button>
+
+                                    {{-- Status tindak lanjut --}}
                                     @if ($riwayatPenyelesaian)
-
-                                        {{-- Deskripsi hasil penyelesaian --}}
-                                        <p class="whitespace-pre-line leading-none wrap-break-word text-sm text-ink">
-                                            {{ $riwayatPenyelesaian->deskripsi }}
-                                        </p>
-
-                                        {{-- Foto bukti penyelesaian --}}
-                                        @if ($riwayatPenyelesaian->foto->isNotEmpty())
-                                            <div class="mt-4 grid grid-cols-2 gap-2">
-                                                @foreach ($riwayatPenyelesaian->foto as $foto)
-                                                    <button
-                                                        type="button"
-                                                        data-foto-preview="{{ asset('storage/' . $foto->path) }}"
-                                                        aria-label="Lihat foto bukti penyelesaian"
-                                                        class="min-w-0 overflow-hidden rounded-lg bg-soft-strong cursor-pointer"
-                                                    >
-                                                        <img
-                                                            src="{{ asset('storage/' . $foto->path) }}"
-                                                            alt="Foto bukti penyelesaian"
-                                                            class="h-28 w-full object-cover transition hover:scale-105 sm:h-32"
-                                                        />
-                                                    </button>
-                                                @endforeach
-                                            </div>
-                                        @endif
-
-                                        {{-- -----------------------------------------
-                                             5.1. TOMBOL EDIT DAN HAPUS PENYELESAIAN
-                                        ------------------------------------------ --}}
-                                        <div class="mt-4 grid grid-cols-2 gap-2 border-t border-line/50 pt-3">
-
-                                            {{-- Tombol edit penyelesaian --}}
-                                            <button
-                                                type="button"
-                                                data-toggle-edit="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-center text-[11px] font-bold text-white transition hover:bg-primary-hover cursor-pointer"
-                                            >
-                                                <x-icon name="edit" size="15" class="shrink-0 text-white" />
-                                                <span>Edit</span>
-                                            </button>
-
-                                            {{-- Form hapus penyelesaian --}}
-                                            <form
-                                                action="{{ route('pengelola.laporan.riwayat.destroy', [$laporan->id_laporan, $riwayatPenyelesaian->id_riwayat]) }}"
-                                                method="POST"
-                                                class="w-full"
-                                                onsubmit="return confirm('Yakin ingin menghapus bukti penyelesaian ini?')"
-                                            >
-                                                @csrf
-                                                @method('DELETE')
-
-                                                <button
-                                                    type="submit"
-                                                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-danger-soft px-3 py-2 text-center text-[11px] font-bold text-danger transition hover:brightness-95 cursor-pointer"
-                                                >
-                                                    <x-icon name="delete" size="15" class="shrink-0" />
-                                                    <span>Hapus</span>
-                                                </button>
-                                            </form>
-
-                                        </div>
-
-                                        {{-- -----------------------------------------
-                                             5.2. FORM EDIT PENYELESAIAN
-                                             Form untuk memperbarui deskripsi dan
-                                             mengganti foto bukti hasil perbaikan.
-                                        ------------------------------------------ --}}
-                                        <div
-                                            id="edit-riwayat-{{ $riwayatPenyelesaian->id_riwayat }}"
-                                            class="mt-4 hidden min-w-0 border-t border-line pt-4"
-                                        >
-                                            <form
-                                                action="{{ route('pengelola.laporan.riwayat.update', [$laporan->id_laporan, $riwayatPenyelesaian->id_riwayat]) }}"
-                                                method="POST"
-                                                enctype="multipart/form-data"
-                                                class="min-w-0 space-y-3"
-                                            >
-                                                @csrf
-                                                @method('PUT')
-
-                                                {{-- Input edit deskripsi penyelesaian --}}
-                                                <x-form.textarea
-                                                    name="deskripsi"
-                                                    label="Edit Deskripsi Penyelesaian"
-                                                    rows="4"
-                                                    required
-                                                    maxlength="500"
-                                                    :value="$riwayatPenyelesaian->deskripsi"
-                                                    placeholder="Jelaskan hasil penyelesaian..."
-                                                />
-
-                                                {{-- Input penggantian foto bukti penyelesaian --}}
-                                                <x-form.input
-                                                    name="foto[]"
-                                                    type="file"
-                                                    label="Ganti Foto Bukti (Opsional)"
-                                                    multiple
-                                                    accept="image/jpeg,image/png"
-                                                    hint="JPG atau PNG, maksimal 2 MB per foto. Foto lama akan diganti."
-                                                />
-
-                                                {{-- Tombol simpan dan batal edit --}}
-                                                <div class="flex flex-wrap gap-2">
-                                                    <x-button type="submit" size="sm" icon-left="save" class="cursor-pointer">
-                                                        Simpan Perubahan
-                                                    </x-button>
-
-                                                    <button
-                                                        type="button"
-                                                        data-toggle-edit="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                                        class="rounded-lg px-4 py-2 text-sm font-semibold text-muted hover:bg-soft cursor-pointer"
-                                                    >
-                                                        Batal
-                                                    </button>
-                                                </div>
-                                            </form>
-                                        </div>
-
+                                        <span class="whitespace-nowrap rounded bg-mint px-1.5 py-0.5 text-[9px] font-bold text-primary">
+                                            Selesai
+                                        </span>
+                                    @else
+                                        <span class="max-w-[60px] text-right text-[9px] font-bold leading-tight text-subtle">
+                                            Tahap Berikutnya
+                                        </span>
                                     @endif
 
                                 </div>
                             </div>
 
+                            {{-- Keterangan sesuai kondisi laporan --}}
+                            <p class="mt-2 break-words text-[13px] leading-[18px] {{ $riwayatPenyelesaian ? 'text-muted' : 'text-subtle' }}">
+                                @if ($riwayatPenyelesaian)
+                                    Laporan telah selesai ditangani oleh pengelola.
+                                @else
+                                    Belum ada entri tindak lanjut dari pengelola.
+                                    Pembaruan penanganan akan muncul di bagian ini.
+                                @endif
+                            </p>
+
+                        </div>
+                    </div>
+
+                @endforelse
+
+
+
+                {{-- =================================================
+                    5. VERIFIKASI AKHIR DAN PENYELESAIAN
+                    Menampilkan status penyelesaian laporan beserta
+                    deskripsi dan foto bukti hasil perbaikan.
+                ================================================== --}}
+                <div class="relative min-w-0 {{ $sudahSelesai ? '' : 'opacity-70' }}">
+
+                    {{-- Titik timeline penyelesaian --}}
+                    <div class="absolute -left-6 top-2 z-10 flex h-4 w-4 items-center justify-center rounded-full {{ $sudahSelesai ? 'bg-primary' : 'bg-line' }} ring-4 ring-white">
+                        @if ($sudahSelesai)
+                            <x-icon name="check" size="12" class="text-white" />
+                        @else
+                            <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+                        @endif
+                    </div>
+
+                    {{-- Kartu informasi penyelesaian --}}
+                    <div class="min-w-0 rounded-xl {{ $sudahSelesai ? 'bg-soft p-3 sm:p-4' : 'border border-line bg-soft p-3 sm:p-4' }}">
+
+                        {{-- Judul entri, identitas pengelola, tombol komentar, dan status --}}
+                        <div class="flex flex-nowrap items-start justify-between gap-2">
+
+                            {{-- Kolom judul dan identitas pengelola --}}
+                            <div class="min-w-0 flex-1 basis-[140px]">
+
+                                <p class="min-w-0 flex-1 basis-[140px] break-words font-heading text-[11px] font-bold uppercase leading-4 tracking-[0.55px] {{ $sudahSelesai ? 'text-ink' : 'text-subtle' }}">
+                                    VERIFIKASI AKHIR & PENYELESAIAN #{{ $laporan->id_laporan }}
+                                </p>
+
+                                {{-- Identitas pengelola dan waktu penyelesaian --}}
+                                @if ($riwayatPenyelesaian)
+                                    <p class="mt-1 whitespace-nowrap text-[10px] font-semibold leading-tight text-muted">
+                                        {{ $riwayatPenyelesaian->pengelola?->username ?? 'Pengelola' }},
+                                        {{ $riwayatPenyelesaian->created_at?->timezone('Asia/Makassar')->format('H:i') ?? '-' }} WITA
+                                    </p>
+                                @endif
+
+                            </div>
+
+                            {{-- Tombol komentar dan status --}}
+                            <div class="flex shrink-0 flex-nowrap items-center gap-1.5">
+
+                                {{-- Tombol komentar penyelesaian --}}
+                                @if ($riwayatPenyelesaian)
+                                    <button
+                                        type="button"
+                                        aria-label="Lihat komentar"
+                                        title="Lihat komentar dan berikan tanggapan"
+                                        data-buka-komentar-pengelola
+                                        data-riwayat-id="{{ $riwayatPenyelesaian->id_riwayat }}"
+                                        data-tahap="Tahap: Penyelesaian"
+                                        class="inline-flex h-6 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-mint/50 px-1.5 text-primary shadow-sm transition hover:opacity-80 cursor-pointer"
+                                    >
+                                        <x-icon name="chat" size="13" />
+
+                                        <span
+                                            data-komentar-jumlah="{{ $riwayatPenyelesaian->id_riwayat }}"
+                                            class="{{ $riwayatPenyelesaian->komentar->count() > 0 ? '' : 'hidden' }} text-[10px] font-bold"
+                                        >
+                                            {{ $riwayatPenyelesaian->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
+                                        </span>
+
+                                        <span
+                                            data-komentar-label="{{ $riwayatPenyelesaian->id_riwayat }}"
+                                            class="{{ $riwayatPenyelesaian->komentar->count() > 0 ? 'hidden' : '' }} text-[10px] font-semibold"
+                                        >
+                                            Beri Komentar
+                                        </span>
+                                    </button>
+                                @else
+
+                                    {{-- Tombol komentar nonaktif --}}
+                                    <button
+                                        type="button"
+                                        disabled
+                                        aria-label="Komentar"
+                                        title="Belum ada penyelesaian untuk dikomentari"
+                                        data-komentar-placeholder
+                                        class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-soft-strong text-subtle shadow-sm disabled:cursor-not-allowed"
+                                    >
+                                        <x-icon name="chat" size="13" />
+                                    </button>
+                                @endif
+
+                                {{-- Status penyelesaian --}}
+                                @if ($sudahSelesai)
+                                    <span class="whitespace-nowrap rounded bg-mint px-1.5 py-0.5 text-[9px] font-bold text-primary">
+                                        Selesai
+                                    </span>
+                                @else
+                                    <span class="max-w-[60px] text-right text-[9px] font-bold leading-tight text-subtle">
+                                        Tahap Berikutnya
+                                    </span>
+                                @endif
+
+                            </div>
+                        </div>
+
+                        {{-- Keterangan apabila belum selesai --}}
+                        @if (! $sudahSelesai)
+                            <p class="mt-2 break-words text-[13px] leading-[18px] text-subtle">
+                                Menunggu pelaporan pengerjaan rampung dengan bukti foto hasil perbaikan.
+                            </p>
+                        @endif
+
+                        {{-- Menampilkan detail jika data penyelesaian tersedia --}}
+                        @if ($riwayatPenyelesaian)
+
+                            {{-- Deskripsi hasil penyelesaian --}}
+                            <p class="whitespace-pre-line leading-none wrap-break-word text-sm text-ink">
+                                {{ $riwayatPenyelesaian->deskripsi }}
+                            </p>
+
+                            {{-- Foto bukti penyelesaian --}}
+                            @if ($riwayatPenyelesaian->foto->isNotEmpty())
+                                <div class="mt-4 grid grid-cols-2 gap-2">
+                                    @foreach ($riwayatPenyelesaian->foto as $foto)
+                                        <button
+                                            type="button"
+                                            data-foto-preview="{{ asset('storage/' . $foto->path) }}"
+                                            aria-label="Lihat foto bukti penyelesaian"
+                                            class="min-w-0 overflow-hidden rounded-lg bg-soft-strong cursor-pointer"
+                                        >
+                                            <img
+                                                src="{{ asset('storage/' . $foto->path) }}"
+                                                alt="Foto bukti penyelesaian"
+                                                class="h-28 w-full object-cover transition hover:scale-105 sm:h-32"
+                                            />
+                                        </button>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            {{-- -----------------------------------------
+                                5.1. TOMBOL EDIT DAN HAPUS PENYELESAIAN
+                            ------------------------------------------ --}}
+                            <div class="mt-4 grid grid-cols-2 gap-2 border-t border-line/50 pt-3">
+
+                                {{-- Tombol edit penyelesaian --}}
+                                <button
+                                    type="button"
+                                    data-toggle-edit="{{ $riwayatPenyelesaian->id_riwayat }}"
+                                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-center text-[11px] font-bold text-white transition hover:bg-primary-hover cursor-pointer"
+                                >
+                                    <x-icon name="edit" size="15" class="shrink-0 text-white" />
+                                    <span>Edit</span>
+                                </button>
+
+                                {{-- Form hapus penyelesaian --}}
+                                <form
+                                    action="{{ route('pengelola.laporan.riwayat.destroy', [$laporan->id_laporan, $riwayatPenyelesaian->id_riwayat]) }}"
+                                    method="POST"
+                                    class="w-full"
+                                    onsubmit="return confirm('Yakin ingin menghapus bukti penyelesaian ini?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-danger-soft px-3 py-2 text-center text-[11px] font-bold text-danger transition hover:brightness-95 cursor-pointer"
+                                    >
+                                        <x-icon name="delete" size="15" class="shrink-0" />
+                                        <span>Hapus</span>
+                                    </button>
+                                </form>
+
+                            </div>
+
+                            {{-- -----------------------------------------
+                                5.2. FORM EDIT PENYELESAIAN
+                                Form untuk memperbarui deskripsi dan
+                                mengganti foto bukti hasil perbaikan.
+                            ------------------------------------------ --}}
+                            <div
+                                id="edit-riwayat-{{ $riwayatPenyelesaian->id_riwayat }}"
+                                class="mt-4 hidden min-w-0 border-t border-line pt-4"
+                            >
+                                <form
+                                    action="{{ route('pengelola.laporan.riwayat.update', [$laporan->id_laporan, $riwayatPenyelesaian->id_riwayat]) }}"
+                                    method="POST"
+                                    enctype="multipart/form-data"
+                                    class="min-w-0 space-y-3"
+                                >
+                                    @csrf
+                                    @method('PUT')
+
+                                    {{-- Input edit deskripsi penyelesaian --}}
+                                    <x-form.textarea
+                                        name="deskripsi"
+                                        label="Edit Deskripsi Penyelesaian"
+                                        rows="4"
+                                        required
+                                        maxlength="500"
+                                        :value="$riwayatPenyelesaian->deskripsi"
+                                        placeholder="Jelaskan hasil penyelesaian..."
+                                    />
+
+                                    {{-- Input penggantian foto bukti penyelesaian --}}
+                                    <x-form.input
+                                        name="foto[]"
+                                        type="file"
+                                        label="Ganti Foto Bukti (Opsional)"
+                                        multiple
+                                        accept="image/jpeg,image/png"
+                                        hint="JPG atau PNG, maksimal 2 MB per foto. Foto lama akan diganti."
+                                    />
+
+                                    {{-- Tombol simpan dan batal edit --}}
+                                    <div class="flex flex-wrap gap-2">
+                                        <x-button type="submit" size="sm" icon-left="save" class="cursor-pointer">
+                                            Simpan Perubahan
+                                        </x-button>
+
+                                        <button
+                                            type="button"
+                                            data-toggle-edit="{{ $riwayatPenyelesaian->id_riwayat }}"
+                                            class="rounded-lg px-4 py-2 text-sm font-semibold text-muted hover:bg-soft cursor-pointer"
+                                        >
+                                            Batal
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        @endif
+
+                    </div>
+                </div>
                         </div>
                     </div>
                 </x-card>
@@ -854,423 +869,435 @@
         </div>
 
 
-        {{-- FORM RESPON PENGELOLA --}}
-        <div id="form-respons" class="scroll-mt-6">
-            <x-card>
-                <div class="space-y-5">
+        
+{{-- FORM RESPON PENGELOLA --}}
+<div id="form-respons" class="scroll-mt-6">
+    <x-card>
+        <div class="space-y-4">
 
-                    {{-- Header formulir dan navigasi pilihan formulir --}}
-                    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+            {{-- Header formulir dan navigasi pilihan formulir --}}
+            <div class="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
 
-                        {{-- Judul dan deskripsi formulir --}}
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <x-icon name="edit_note" size="24" class="text-primary" />
+                {{-- Judul dan deskripsi formulir --}}
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <x-icon name="edit_note" size="20" class="text-primary" />
 
-                                <h2 class="font-heading text-lg font-bold text-ink">
-                                    Formulir Respons Pengelola
-                                </h2>
-                            </div>
-
-                            <p class="mt-1 text-sm text-muted">
-                                Sampaikan perkembangan penanganan laporan sesuai kondisi destinasi.
-                            </p>
-                        </div>
-
-                        {{-- Tombol navigasi antara formulir tindak lanjut dan penyelesaian --}}
-                        <div class="flex w-full min-w-0 rounded-xl bg-soft p-1 lg:w-auto lg:shrink-0">
-                            <button
-                                type="button"
-                                data-tab-button="tindak_lanjut"
-                                class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-white transition lg:flex-none cursor-pointer"
-                            >
-                                <x-icon name="engineering" size="20" />
-                                <span>Formulir 1: Tindak Lanjut</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                data-tab-button="penyelesaian"
-                                class="flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold text-muted transition lg:flex-none cursor-pointer"
-                            >
-                                <x-icon name="verified" size="20" />
-                                <span>Formulir 2: Penyelesaian</span>
-                            </button>
-                        </div>
+                        <h2 class="font-heading text-base font-bold text-ink">
+                            Formulir Respons Pengelola
+                        </h2>
                     </div>
 
-                    {{-- Garis pemisah antara header dan isi formulir --}}
-                    <div class="border-t border-line"></div>
+                    <p class="mt-1 text-xs text-muted">
+                        Sampaikan perkembangan penanganan laporan sesuai kondisi destinasi.
+                    </p>
+                </div>
 
-                    {{-- Ringkasan informasi laporan yang sedang ditangani --}}
-                    <div class="grid grid-cols-1 gap-4 rounded-xl bg-soft p-4 sm:grid-cols-3">
-
-                        {{-- Identitas laporan --}}
-                        <div>
-                            <p class="text-xs font-medium text-muted">
-                                Laporan Terkait
-                            </p>
-
-                            <p class="mt-1 text-sm font-bold text-ink">
-                                #{{ $laporan->id_laporan }} - {{ $laporan->judul }}
-                            </p>
-                        </div>
-
-                        {{-- Kategori kerusakan --}}
-                        <div>
-                            <p class="text-xs font-medium text-muted">
-                                Kategori Kerusakan
-                            </p>
-
-                            <p class="mt-1 text-sm font-bold text-ink">
-                                {{ $laporan->kategoriKerusakan?->nama ?? '-' }}
-                            </p>
-                        </div>
-
-                        {{-- Lokasi pekerjaan --}}
-                        <div>
-                            <p class="text-xs font-medium text-muted">
-                                Lokasi Target Pekerjaan
-                            </p>
-
-                            <p class="mt-1 text-sm font-bold text-ink">
-                                {{ $laporan->lokasi_spesifik ?? $laporan->destinasi?->nama ?? '-' }}
-                            </p>
-                        </div>
-                    </div>
-
-                    {{-- Header informasi jenis formulir yang sedang ditampilkan --}}
-                    <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-soft-strong px-4 py-3">
-                        <div class="flex items-center gap-2">
-                            <x-icon
-                                name="construction"
-                                size="20"
-                                class="text-primary"
-                            />
-
-                            <h3
-                                data-tab-heading
-                                class="text-sm font-bold text-ink"
-                            >
-                                Formulir Tindak Lanjut
-                            </h3>
-                        </div>
-
-                        <p class="text-xs font-medium text-muted">
-                            Isi tindakan yang sudah atau sedang dikerjakan
-                        </p>
-                    </div>
-
-                    {{-- FORMULIR 1: TINDAK LANJUT --}}
-                    <form
-                        id="tab-tindak_lanjut"
-                        action="{{ route('pengelola.laporan.riwayat.store', $laporan->id_laporan) }}"
-                        method="POST"
-                        enctype="multipart/form-data"
-                        class="space-y-5"
-                        data-tab-content="tindak_lanjut"
+                {{-- Tombol navigasi antara formulir tindak lanjut dan penyelesaian --}}
+                <div class="flex w-full min-w-0 rounded-xl bg-soft p-1 lg:w-auto lg:shrink-0">
+                    <button
+                        type="button"
+                        data-tab-button="tindak_lanjut"
+                        class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-xs font-semibold text-white transition lg:flex-none cursor-pointer"
                     >
-                        @csrf
+                        <x-icon name="engineering" size="18" />
+                        <span>Formulir 1: Tindak Lanjut</span>
+                    </button>
 
-                        {{-- Penanda jenis tindakan yang dikirim ke server --}}
-                        <input type="hidden" name="jenis_tindakan" value="tindak_lanjut">
+                    <button
+                        type="button"
+                        data-tab-button="penyelesaian"
+                        class="flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-xs font-semibold text-muted transition lg:flex-none cursor-pointer"
+                    >
+                        <x-icon name="verified" size="18" />
+                        <span>Formulir 2: Penyelesaian</span>
+                    </button>
+                </div>
+            </div>
 
-                        {{-- Pembagian formulir menjadi dua kolom --}}
-                        <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {{-- Garis pemisah antara header dan isi formulir --}}
+            <div class="border-t border-line"></div>
 
-                            {{-- Kolom kiri: Jenis tindakan dan deskripsi --}}
-                            <div class="space-y-4">
+            {{-- Ringkasan informasi laporan yang sedang ditangani --}}
+            <div class="grid grid-cols-1 gap-3 rounded-xl bg-soft p-3 sm:grid-cols-3">
 
-                                {{-- Informasi jenis tindakan yang terkunci otomatis --}}
-                                <div>
-                                    <div class="mb-2 flex items-center justify-between gap-2">
-                                        <label class="text-sm font-semibold text-ink">
-                                            Jenis Tindakan Respons
-                                        </label>
+                {{-- Identitas laporan --}}
+                <div>
+                    <p class="text-xs font-medium text-muted">
+                        Laporan Terkait
+                    </p>
 
-                                        <span class="text-xs font-semibold text-primary">
-                                            Terkunci Otomatis
-                                        </span>
-                                    </div>
+                    <p class="mt-0.5 text-xs font-bold text-ink">
+                        #{{ $laporan->id_laporan }} - {{ $laporan->judul }}
+                    </p>
+                </div>
 
-                                    <div class="flex items-center justify-between rounded-xl bg-soft-strong px-4 py-3">
-                                        <span class="text-sm font-medium text-ink">
-                                            Tindak Lanjut Lapangan
-                                        </span>
+                {{-- Kategori kerusakan --}}
+                <div>
+                    <p class="text-xs font-medium text-muted">
+                        Kategori Kerusakan
+                    </p>
 
-                                        <x-icon name="lock" size="20" class="text-primary" />
-                                    </div>
-                                </div>
+                    <p class="mt-0.5 text-xs font-bold text-ink">
+                        {{ $laporan->kategoriKerusakan?->nama ?? '-' }}
+                    </p>
+                </div>
 
-                                {{-- Kolom input deskripsi tindakan pengerjaan --}}
-                                <x-form.textarea
-                                    name="deskripsi"
-                                    label="Deskripsi Tindakan Pengerjaan"
-                                    rows="6"
-                                    required
-                                    counter
-                                    maxlength="500"
-                                    placeholder="Jelaskan tindakan yang dilakukan, misalnya pemasangan barikade tali kuning, pengukuran dimensi balok, dan penarikan material..."
-                                />
+                {{-- Lokasi pekerjaan --}}
+                <div>
+                    <p class="text-xs font-medium text-muted">
+                        Lokasi Target Pekerjaan
+                    </p>
 
-                            </div>
-                            {{-- Akhir kolom kiri --}}
+                    <p class="mt-0.5 text-xs font-bold text-ink">
+                        {{ $laporan->lokasi_spesifik ?? $laporan->destinasi?->nama ?? '-' }}
+                    </p>
+                </div>
+            </div>
 
-                            {{-- Kolom kanan: Upload foto bukti tindak lanjut --}}
-                            <div class="space-y-3">
+            {{-- Header informasi jenis formulir yang sedang ditampilkan --}}
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-soft-strong px-3 py-2.5">
+                <div class="flex items-center gap-2">
+                    <x-icon
+                        name="construction"
+                        size="18"
+                        class="text-primary"
+                    />
 
-                                {{-- Label dan ketentuan unggah foto --}}
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <label for="foto-tindak-lanjut" class="text-sm font-semibold text-ink">
-                                        Unggah Foto Bukti Proses Penanganan
-                                        <span class="text-danger">*</span>
-                                    </label>
+                    <h3
+                        data-tab-heading
+                        class="text-xs font-bold text-ink"
+                    >
+                        Formulir Tindak Lanjut
+                    </h3>
+                </div>
 
-                                    <span class="text-xs font-semibold text-muted">
-                                        Min. 1 Foto (JPG/PNG maks. 2MB)
-                                    </span>
-                                </div>
+                <p class="text-xs font-medium text-muted">
+                    Isi tindakan yang sudah atau sedang dikerjakan
+                </p>
+            </div>
 
-                                {{-- Input file untuk memilih foto bukti --}}
-                                <input
-                                    type="file"
-                                    name="foto[]"
-                                    id="foto-tindak-lanjut"
-                                    accept="image/jpeg,image/png"
-                                    multiple
-                                    required
-                                    class="sr-only"
-                                >
+            {{-- FORMULIR 1: TINDAK LANJUT --}}
+            <form
+                id="tab-tindak_lanjut"
+                action="{{ route('pengelola.laporan.riwayat.store', $laporan->id_laporan) }}"
+                method="POST"
+                enctype="multipart/form-data"
+                class="space-y-4"
+                data-tab-content="tindak_lanjut">
+                @csrf
 
-                                {{-- Area untuk memilih atau menarik foto --}}
-                                <label
-                                    for="foto-tindak-lanjut"
-                                    id="dropzone-tindak-lanjut"
-                                    class="flex min-h-[200px] w-full cursor-pointer flex-col items-center justify-center rounded-2xl bg-soft px-5 py-4 text-center transition hover:bg-soft-strong"
-                                >
-                                    <span class="mb-3 flex h-[70px] w-[70px] items-center justify-center rounded-full bg-soft-strong">
-                                        <x-icon name="add_a_photo" size="36" class="text-primary" />
-                                    </span>
+                {{-- Penanda jenis tindakan yang dikirim ke server --}}
+                <input type="hidden" name="jenis_tindakan" value="tindak_lanjut">
 
-                                    <span class="font-heading text-base font-bold text-ink">
-                                        Pilih Berkas Foto atau Tarik ke Sini
-                                    </span>
+                {{-- Pembagian formulir menjadi dua kolom --}}
+                <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 
-                                    <span class="mt-1 text-sm font-medium text-muted">
-                                        Format didukung: JPG, PNG dengan metadata lokasi
-                                    </span>
+                    {{-- Kolom kiri: Jenis tindakan dan deskripsi --}}
+                    <div class="space-y-3">
+
+                        {{-- Informasi jenis tindakan yang terkunci otomatis --}}
+                        <div>
+                            <div class="mb-1.5 flex items-center justify-between gap-2">
+                                <label class="text-xs font-semibold text-ink">
+                                    Jenis Tindakan Respons
                                 </label>
 
-                                {{-- Tempat menampilkan daftar foto yang dipilih --}}
-                                <div id="daftar-foto-tindak-lanjut" class="space-y-2"></div>
-
-                                {{-- Pesan validasi unggahan foto --}}
-                                @error('foto')
-                                    <p class="text-sm text-danger">{{ $message }}</p>
-                                @enderror
-
-                                @error('foto.*')
-                                    <p class="text-sm text-danger">{{ $message }}</p>
-                                @enderror
-
+                                <span class="text-xs font-semibold text-primary">
+                                    Terkunci Otomatis
+                                </span>
                             </div>
-                            {{-- Akhir kolom kanan --}}
 
-                        </div>
-                        {{-- Akhir grid dua kolom formulir tindak lanjut --}}
+                            <div class="flex items-center justify-between rounded-xl bg-soft-strong px-3 py-2.5">
+                                <span class="text-xs font-medium text-ink">
+                                    Tindak Lanjut Lapangan
+                                </span>
 
-                        {{-- Footer formulir tindak lanjut --}}
-                        <div class="flex w-full flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                            <p class="flex items-center gap-2 text-xs font-medium text-muted">
-                                <x-icon name="sync" size="17" class="text-primary" />
-                                Status laporan otomatis berubah menjadi "Ditindaklanjuti" saat formulir dikirim.
-                            </p>
-
-                            {{-- Tombol aksi formulir --}}
-                            <div class="flex gap-2">
-                                <button
-                                    type="reset"
-                                    class="rounded-lg bg-soft px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-soft-strong cursor-pointer"
-                                >
-                                    Batal
-                                </button>
-
-                                <x-button type="submit" icon-left="send" class="cursor-pointer">
-                                    Isi Tindak Lanjut
-                                </x-button>
+                                <x-icon name="lock" size="18" class="text-primary" />
                             </div>
                         </div>
-                    </form>
-                    {{-- Akhir formulir tindak lanjut --}}
 
-                    {{-- FORMULIR 2: PENYELESAIAN --}}
-                    <form
-                        id="tab-penyelesaian"
-                        action="{{ route('pengelola.laporan.riwayat.store', $laporan->id_laporan) }}"
-                        method="POST"
-                        enctype="multipart/form-data"
-                        class="hidden space-y-5"
-                        data-tab-content="penyelesaian"
-                    >
-                        @csrf
+                        {{-- Kolom input deskripsi tindakan pengerjaan --}}
+                        <x-form.textarea
+                            name="deskripsi"
+                            label="Deskripsi Tindakan Pengerjaan"
+                            rows="6"
+                            required
+                            counter
+                            maxlength="500"
+                            placeholder="Jelaskan tindakan yang dilakukan, misalnya pemasangan barikade tali kuning, pengukuran dimensi balok, dan penarikan material..."
+                        />
 
-                        {{-- Penanda jenis tindakan yang dikirim ke server --}}
-                        <input type="hidden" name="jenis_tindakan" value="penyelesaian">
+                    </div>
+                    {{-- Akhir kolom kiri --}}
 
-                        {{-- Pembagian formulir menjadi dua kolom --}}
-                        <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                    {{-- Kolom kanan: Upload foto bukti tindak lanjut --}}
+                    <div class="space-y-3">
 
-                            {{-- Kolom kiri: Jenis tindakan dan deskripsi --}}
-                            <div class="space-y-4">
+                        {{-- Label dan ketentuan unggah foto --}}
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="foto-tindak-lanjut" class="text-xs font-semibold text-ink">
+                                Unggah Foto Bukti Proses Penanganan
+                                <span class="text-danger">*</span>
+                            </label>
 
-                                {{-- Informasi jenis tindakan yang terkunci otomatis --}}
-                                <div>
-                                    <div class="mb-2 flex items-center justify-between gap-2">
-                                        <label class="text-sm font-semibold text-ink">
-                                            Jenis Tindakan Respons
-                                        </label>
-
-                                        <span class="text-xs font-semibold text-primary">
-                                            Terkunci Otomatis
-                                        </span>
-                                    </div>
-
-                                    <div class="flex items-center justify-between rounded-xl bg-soft-strong px-4 py-3">
-                                        <span class="text-sm font-medium text-ink">
-                                            Penyelesaian Kerusakan
-                                        </span>
-
-                                        <x-icon name="lock" size="20" class="text-primary" />
-                                    </div>
-                                </div>
-
-                                {{-- Kolom input deskripsi hasil penyelesaian --}}
-                                <x-form.textarea
-                                    name="deskripsi"
-                                    label="Deskripsi Hasil Penyelesaian"
-                                    rows="6"
-                                    required
-                                    counter
-                                    maxlength="500"
-                                    placeholder="Jelaskan hasil penyelesaian kerusakan dan kondisi fasilitas setelah diperbaiki..."
-                                />
-
-                            </div>
-                            {{-- Akhir kolom kiri --}}
-
-                            {{-- Kolom kanan: Upload foto bukti penyelesaian --}}
-                            <div class="space-y-3">
-
-                                {{-- Label dan ketentuan unggah foto --}}
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <label for="foto-penyelesaian" class="text-sm font-semibold text-ink">
-                                        Unggah Foto Bukti Hasil Penyelesaian
-                                        <span class="text-danger">*</span>
-                                    </label>
-
-                                    <span class="text-xs font-semibold text-muted">
-                                        Min. 1 Foto (JPG/PNG maks. 2MB)
-                                    </span>
-                                </div>
-
-                                {{-- Input file untuk memilih foto bukti --}}
-                                <input
-                                    type="file"
-                                    name="foto[]"
-                                    id="foto-penyelesaian"
-                                    accept="image/jpeg,image/png"
-                                    multiple
-                                    required
-                                    class="sr-only"
-                                />
-
-                                {{-- Area untuk memilih atau menarik foto --}}
-                                <label
-                                    for="foto-penyelesaian"
-                                    id="dropzone-penyelesaian"
-                                    class="relative flex min-h-[200px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl bg-soft px-5 py-4 text-center transition hover:bg-soft-strong"
-                                >
-                                    {{-- Tampilan awal sebelum foto dipilih --}}
-                                    <div id="placeholder-foto-penyelesaian" class="flex flex-col items-center">
-                                        <span class="mb-3 flex h-[70px] w-[70px] items-center justify-center rounded-full bg-soft-strong">
-                                            <x-icon name="add_a_photo" size="36" class="text-primary" />
-                                        </span>
-
-                                        <span class="font-heading text-base font-bold text-ink">
-                                            Pilih Berkas Foto atau Tarik ke Sini
-                                        </span>
-
-                                        <span class="mt-1 text-sm font-medium text-muted">
-                                            Format didukung: JPG, PNG dengan metadata lokasi
-                                        </span>
-                                    </div>
-
-                                    {{-- Preview foto yang telah dipilih --}}
-                                    <div id="preview-foto-penyelesaian" class="hidden w-full">
-                                        <div
-                                            id="grid-preview-penyelesaian"
-                                            class="grid grid-cols-2 gap-3"
-                                        ></div>
-
-                                        <p class="mt-3 text-xs font-semibold text-primary">
-                                            Klik untuk menambahkan atau mengganti foto
-                                        </p>
-                                    </div>
-                                </label>
-
-                                {{-- Tempat menampilkan daftar foto yang dipilih --}}
-                                <div id="daftar-foto-penyelesaian" class="space-y-2"></div>
-
-                                {{-- Pesan validasi unggahan foto --}}
-                                @error('foto')
-                                    <p class="text-sm text-danger">{{ $message }}</p>
-                                @enderror
-
-                                @error('foto.*')
-                                    <p class="text-sm text-danger">{{ $message }}</p>
-                                @enderror
-
-                            </div>
-                            {{-- Akhir kolom kanan --}}
-
+                            <span class="text-[11px] font-semibold text-muted">
+                                Min. 1 Foto (JPG/PNG maks. 2MB)
+                            </span>
                         </div>
-                        {{-- Akhir grid dua kolom formulir penyelesaian --}}
 
-                        {{-- Footer formulir penyelesaian --}}
-                        <div class="flex w-full flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                            <p class="flex items-center gap-2 text-xs font-medium text-muted">
-                                <x-icon name="sync" size="17" class="text-primary" />
-                                Status laporan otomatis berubah menjadi "Selesai" saat formulir dikirim.
-                            </p>
+                        {{-- Input file untuk memilih foto bukti --}}
+                        <input
+                            type="file"
+                            name="foto[]"
+                            id="foto-tindak-lanjut"
+                            accept="image/jpeg,image/png"
+                            multiple
+                            required
+                            class="sr-only"
+                        >
 
-                            {{-- Tombol aksi formulir --}}
-                            <div class="flex gap-2">
-                                <button
-                                    type="reset"
-                                    class="rounded-lg bg-soft px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-soft-strong cursor-pointer"
-                                >
-                                    Batal
-                                </button>
+                        {{-- Area untuk memilih atau menarik foto --}}
+                        <label
+                            for="foto-tindak-lanjut"
+                            id="dropzone-tindak-lanjut"
+                            class="flex min-h-[165px] w-full cursor-pointer flex-col items-center justify-center rounded-xl bg-soft px-4 py-3 text-center transition hover:bg-soft-strong"
+                        >
+                            <span class="mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-soft-strong">
+                                <x-icon name="add_a_photo" size="28" class="text-primary" />
+                            </span>
 
-                                <x-button type="submit" icon-left="send" class="cursor-pointer">
-                                    Isi Penyelesaian
-                                </x-button>
-                            </div>
-                        </div>
-                    </form>
-                    {{-- Akhir formulir penyelesaian --}}
+                            <span class="font-heading text-sm font-bold text-ink">
+                                Pilih Berkas Foto atau Tarik ke Sini
+                            </span>
+
+                            <span class="mt-1 text-xs font-medium text-muted">
+                                Format didukung: JPG, PNG dengan metadata lokasi
+                            </span>
+                        </label>
+
+                        {{-- Tempat menampilkan daftar foto yang dipilih --}}
+                        <div id="daftar-foto-tindak-lanjut" class="space-y-2"></div>
+
+                        {{-- Pesan validasi unggahan foto --}}
+                        @error('foto')
+                            <p class="text-sm text-danger">{{ $message }}</p>
+                        @enderror
+
+                        @error('foto.*')
+                            <p class="text-sm text-danger">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+                    {{-- Akhir kolom kanan --}}
 
                 </div>
-            </x-card>
+                {{-- Akhir grid dua kolom formulir tindak lanjut --}}
+
+                {{-- Footer formulir tindak lanjut --}}
+                <div class="flex w-full flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+                    <p class="flex items-center gap-2 text-xs font-medium text-muted">
+                        <x-icon name="sync" size="17" class="text-primary" />
+                        Status laporan otomatis berubah menjadi "Ditindaklanjuti" saat formulir dikirim.
+                    </p>
+
+                    
+                {{-- Tombol aksi formulir --}}
+                <div class="flex gap-2">
+                    <button
+                        type="reset"
+                        class="rounded-lg bg-soft px-2.5 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-soft-strong cursor-pointer"
+                    >
+                        Batal
+                    </button>
+
+                    <x-button
+                        type="submit"
+                        size="sm"
+                        icon-left="send"
+                        class="cursor-pointer"
+                    >
+                        Kirim Tindak Lanjut
+                    </x-button>
+                </div>
+
+                </div>
+            </form>
+            {{-- Akhir formulir tindak lanjut --}}
+
+            {{-- FORMULIR 2: PENYELESAIAN --}}
+            <form
+                id="tab-penyelesaian"
+                action="{{ route('pengelola.laporan.riwayat.store', $laporan->id_laporan) }}"
+                method="POST"
+                enctype="multipart/form-data"
+                class="hidden space-y-4"
+                data-tab-content="penyelesaian">
+                @csrf
+
+                {{-- Penanda jenis tindakan yang dikirim ke server --}}
+                <input type="hidden" name="jenis_tindakan" value="penyelesaian">
+
+                {{-- Pembagian formulir menjadi dua kolom --}}
+                <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+
+                    {{-- Kolom kiri: Jenis tindakan dan deskripsi --}}
+                    <div class="space-y-3">
+
+                        {{-- Informasi jenis tindakan yang terkunci otomatis --}}
+                        <div>
+                            <div class="mb-1.5 flex items-center justify-between gap-2">
+                                <label class="text-xs font-semibold text-ink">
+                                    Jenis Tindakan Respons
+                                </label>
+
+                                <span class="text-xs font-semibold text-primary">
+                                    Terkunci Otomatis
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between rounded-xl bg-soft-strong px-3 py-2.5">
+                                <span class="text-xs font-medium text-ink">
+                                    Penyelesaian Kerusakan
+                                </span>
+
+                                <x-icon name="lock" size="18" class="text-primary" />
+                            </div>
+                        </div>
+
+                        {{-- Kolom input deskripsi hasil penyelesaian --}}
+                        <x-form.textarea
+                            name="deskripsi"
+                            label="Deskripsi Hasil Penyelesaian"
+                            rows="6"
+                            required
+                            counter
+                            maxlength="500"
+                            placeholder="Jelaskan hasil penyelesaian kerusakan dan kondisi fasilitas setelah diperbaiki..."
+                        />
+
+                    </div>
+                    {{-- Akhir kolom kiri --}}
+
+                    {{-- Kolom kanan: Upload foto bukti penyelesaian --}}
+                    <div class="space-y-3">
+
+                        {{-- Label dan ketentuan unggah foto --}}
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="foto-penyelesaian" class="text-xs font-semibold text-ink">
+                                Unggah Foto Bukti Hasil Penyelesaian
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <span class="text-xs font-semibold text-muted">
+                                Min. 1 Foto (JPG/PNG maks. 2MB)
+                            </span>
+                        </div>
+
+                        {{-- Input file untuk memilih foto bukti --}}
+                        <input
+                            type="file"
+                            name="foto[]"
+                            id="foto-penyelesaian"
+                            accept="image/jpeg,image/png"
+                            multiple
+                            required
+                            class="sr-only"
+                        />
+
+                        {{-- Area untuk memilih atau menarik foto --}}
+                        <label
+                            for="foto-penyelesaian"
+                            id="dropzone-penyelesaian"
+                            class="relative flex min-h-[165px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-xl bg-soft px-4 py-3 text-center transition hover:bg-soft-strong"
+                        >
+                            {{-- Tampilan awal sebelum foto dipilih --}}
+                            <div id="placeholder-foto-penyelesaian" class="flex flex-col items-center">
+                                <span class="mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-soft-strong">
+                                    <x-icon name="add_a_photo" size="28" class="text-primary" />
+                                </span>
+
+                                <span class="font-heading text-sm font-bold text-ink">
+                                    Pilih Berkas Foto atau Tarik ke Sini
+                                </span>
+
+                                <span class="mt-1 text-xs font-medium text-muted">
+                                    Format didukung: JPG, PNG dengan metadata lokasi
+                                </span>
+                            </div>
+
+                            {{-- Preview foto yang telah dipilih --}}
+                            <div id="preview-foto-penyelesaian" class="hidden w-full">
+                                <div
+                                    id="grid-preview-penyelesaian"
+                                    class="grid grid-cols-2 gap-3"
+                                ></div>
+
+                                <p class="mt-3 text-xs font-semibold text-primary">
+                                    Klik untuk menambahkan atau mengganti foto
+                                </p>
+                            </div>
+                        </label>
+
+                        {{-- Tempat menampilkan daftar foto yang dipilih --}}
+                        <div id="daftar-foto-penyelesaian" class="space-y-2"></div>
+
+                        {{-- Pesan validasi unggahan foto --}}
+                        @error('foto')
+                            <p class="text-sm text-danger">{{ $message }}</p>
+                        @enderror
+
+                        @error('foto.*')
+                            <p class="text-sm text-danger">{{ $message }}</p>
+                        @enderror
+
+                    </div>
+                    {{-- Akhir kolom kanan --}}
+
+                </div>
+                {{-- Akhir grid dua kolom formulir penyelesaian --}}
+
+                {{-- Footer formulir penyelesaian --}}
+                <div class="flex w-full flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
+                    <p class="flex items-center gap-2 text-xs font-medium text-muted">
+                        <x-icon name="sync" size="17" class="text-primary" />
+                        Status laporan otomatis berubah menjadi "Selesai" saat formulir dikirim.
+                    </p>
+
+                    
+                {{-- Tombol aksi formulir --}}
+                <div class="flex gap-2">
+                    <button
+                        type="reset"
+                        class="rounded-lg bg-soft px-2.5 py-1.5 text-[11px] font-semibold text-ink transition hover:bg-soft-strong cursor-pointer"
+                    >
+                        Batal
+                    </button>
+
+                    <x-button
+                        type="submit"
+                        size="sm"
+                        icon-left="send"
+                        class="cursor-pointer"
+                    >
+                        Kirim Penyelesaian
+                    </x-button>
+                </div>
+
+                </div>
+            </form>
+            {{-- Akhir formulir penyelesaian --}}
+
         </div>
+    </x-card>
+</div>
     </div>
 
 
     {{-- Modal untuk menampilkan preview foto bukti laporan --}}
     <dialog
         id="modal-foto-laporan"
-        class="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl bg-white p-4 shadow-xl backdrop:bg-ink/70"
-    >
+        class="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-2xl bg-white p-4 shadow-xl backdrop:bg-ink/70">
         {{-- Header modal dan tombol tutup --}}
         <div class="flex items-center justify-between gap-3">
             <h2 class="font-heading font-bold text-ink">
