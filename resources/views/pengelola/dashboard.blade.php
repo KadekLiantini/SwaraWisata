@@ -455,11 +455,11 @@
                     <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-muted">
                         <th class="px-2 py-1.5  font-bold">Bukti / ID</th>
                         <th class="px-2 py-1.5  font-bold">Judul Laporan & Lokasi</th>
-                        <th class="px-2 py-1.5  font-bold">Kategori Kerusakan</th>
+                        <th class="px-3.5 py-1.5  font-bold">Kategori Kerusakan</th>
                         <th class="px-2 py-1.5  font-bold">Waktu Masuk</th>
                         <th class="px-2 py-1.5  font-bold">Status Lapor</th>
-                        <th class="px-2 py-1.5  font-bold">Pelapor</th>
-                        <th class="px-2 py-1.5  font-bold">Tindakan</th>
+                        <th class="px-5 py-1.5  font-bold">Pelapor</th>
+                        <th class="px-5 py-1.5  font-bold">Tindakan</th>
                     </tr>
                 </thead>
 
@@ -543,8 +543,8 @@
                             </td>
 
                             {{-- Kategori kerusakan --}}
-                            <td class="whitespace-nowrap px-3 py-4">
-                                <span class="inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-[12px] font-semibold text-muted">
+                            <td class="whitespace-normal px-3 py-2">
+                                <span class="w-[150px] max-w-[150px] inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-[12px] font-semibold text-muted">
                                     {{ $item->kategoriKerusakan?->nama ?? 'Tidak diketahui' }}
                                 </span>
                             </td>
@@ -593,13 +593,13 @@
                             </td>
 
                             {{-- Aksi tindak lanjut --}}
-                            <td class="w-[155px] max-w-[155px] px-2 py-2">
+                            <td class="w-[120px] max-w-[120px] px-2 py-2">
                                 <div class="flex justify-end pr-2">
                                    <a
                                         href="{{ route('pengelola.laporan.show', $item->id_laporan) }}"
                                         class="inline-flex items-center justify-start gap-1 whitespace-nowrap rounded-lg bg-soft px-2 py-1.5 text-[11px] font-semibold leading-none text-muted transition hover:bg-muted/10">
                                         Lihat Detail
-                                        <x-icon name="arrow_forward" class="h-4 w-4 shrink-0" />
+                                        <x-icon name="arrow_forward" size="14" class="shrink-0" />
                                     </a>
                                 </div>
                             </td>

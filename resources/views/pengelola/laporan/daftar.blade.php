@@ -279,18 +279,18 @@
 
             {{-- Header kolom --}}
             <thead>
-                <tr class="border-b border-line bg-soft/50 text-left text-[11px] uppercase tracking-wide text-ink">
+                <tr class="border-b border-line bg-soft/50 text-[11px] uppercase tracking-wide text-muted">
                     <th class="px-2 py-1.5 font-bold">Bukti / ID</th>
                     <th class="px-2 py-1.5 font-bold">Judul Laporan</th>
-                    <th class="px-2 py-1.5 font-bold">Kategori</th>
+                    <th class="px-3.5 py-1.5 font-bold">Kategori Kerusakan</th>
                     <th class="px-2 py-1.5 font-bold">Waktu Masuk</th>
                     <th class="px-2 py-1.5 font-bold">Status Penanganan</th>
-                    <th class="px-2 py-1.5 font-bold">Pelapor</th>
-                    <th class="px-2 py-1.5 font-bold">Tindakan</th>
+                    <th class="px-5 py-1.5 font-bold">Pelapor</th>
+                    <th class="px-5 py-1.5 font-bold">Tindakan</th>
                 </tr>
             </thead>
 
-            <tbody class="divide-y divide-line text-left">
+            <tbody class="divide-y divide-line">
 
                 @forelse ($laporan as $item)
                     @php
@@ -306,7 +306,7 @@
 
                         $statusDot = match ($item->status) {
                             'belum_dilihat' => 'bg-danger',
-                            'dilihat' => 'bg-primary',
+                            'dilihat' => 'bg-muted',
                             'ditindaklanjuti' => 'bg-secondary-ink',
                             'selesai' => 'bg-primary',
                             default => 'bg-subtle',
@@ -314,7 +314,7 @@
 
                         $statusBadge = match ($item->status) {
                             'belum_dilihat' => 'bg-danger-soft text-danger',
-                            'dilihat' => 'bg-primary/20 text-primary',
+                            'dilihat' => 'bg-admin/20 text-muted',
                             'ditindaklanjuti' => 'bg-secondary/20 text-secondary-ink',
                             'selesai' => 'bg-mint text-primary',
                             default => 'bg-soft text-muted',
@@ -338,7 +338,7 @@
 
                         {{-- Bukti dan ID --}}
                         <td class="whitespace-nowrap px-2 py-2">
-                            <div class="flex items-center justify-center gap-3">
+                            <div class="flex items-center gap-3">
                                 <span class="font-semibold text-subtle">
                                     #{{ $item->id_laporan }}
                                 </span>
@@ -359,18 +359,18 @@
                         </td>
 
                         {{-- Judul laporan dan lokasi detail --}}
-                        <td class="max-w-[220px] px-2 py-2 text-left">
-                            <p class="font-semibold text-ink">
+                        <td class="min-w-[220px] max-w-[220px] px-2 py-2">
+                            <p class="truncate font-semibold text-ink" title="{{ $item->judul }}">
                                 {{ $item->judul }}
                             </p>
-                            <p class="mt-1 truncate text-xs text-muted">
-                                {{ $lokasiDetail ?: 'Lokasi detail belum tersedia' }}
+                            <p class="mt-1 truncate text-xs text-subtle" title="{{ $lokasiDetail ?: 'Lokasi tidak dicantumkan' }}">
+                                {{ $lokasiDetail ?: 'Lokasi tidak dicantumkan' }}
                             </p>
                         </td>
 
                        {{-- Kategori --}}
-                        <td class="w-[190px] min-w-[190px] px-3 py-2">
-                            <span class="inline-flex max-w-full items-center justify-center gap-1 whitespace-normal break-words rounded-lg bg-soft px-2 py-1.5 text-left text-[11px] font-semibold leading-tight text-muted">
+                        <td class="whitespace-normal px-3 py-2">
+                            <span class="w-[150px] max-w-[150px] inline-flex items-center gap-2 rounded-lg bg-soft px-3 py-2 text-[12px] font-semibold text-muted">
                                 {{ $item->kategoriKerusakan?->nama ?? 'Tidak diketahui' }}
                             </span>
                         </td>
@@ -378,15 +378,15 @@
                         {{-- Waktu masuk --}}
                         <td class="whitespace-nowrap px-2 py-2">
                             @if ($waktuMasuk)
-                                <p class="text-xs font-semibold text-ink">
+                                <p class="text-[11px] font-semibold text-ink">
                                     {{ $waktuMasuk->locale('id')->format('d M Y') }}
                                 </p>
 
-                                <p class="mt-1 text-xs text-muted">
+                                <p class="mt-1 text-[11px] text-muted">
                                     {{ $waktuMasuk->format('H:i') }} WITA
                                 </p>
 
-                                <p class="mt-1 text-[11px] font-medium text-primary">
+                                <p class="mt-1 text-[10px] font-medium text-primary">
                                     {{ $waktuMasuk->locale('id')->diffForHumans() }}
                                 </p>
                             @else
@@ -395,21 +395,21 @@
                         </td>
 
                         {{-- Status penanganan --}}
-                        <td class="w-[125px] max-w-[125px] px-1.5 py-2">
-                            <span class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-semibold {{ $statusBadge }}">
-                                <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ $statusDot }}"></span>
+                        <td class="whitespace-nowrap px-2 py-2">
+                                <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-semibold {{ $statusBadge }}">
+                                <span class="h-1.5 w-1.5 rounded-full {{ $statusDot }}"></span>
                                 {{ $statusLabel }}
                             </span>
                         </td>
 
                         {{-- Pelapor --}}
-                        <td class="w-[140px] max-w-[140px] px-1.5 py-2">
-                            <div class="flex min-w-0 items-center justify-center gap-1.5">
+                        <td class="whitespace-nowrap px-2 py-2">
+                            <div class="flex items-center gap-2">
                                 @if ($fotoProfil)
                                     <img
                                         src="{{ asset('storage/' . $fotoProfil) }}"
                                         alt="Foto profil {{ $username }}"
-                                        class="h-7 w-7 shrink-0 rounded-full object-cover"
+                                        class="h-6 w-6 shrink-0 rounded-full object-cover"
                                     >
                                 @else
                                     <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-soft-strong text-[11px] font-bold text-muted">
@@ -434,7 +434,7 @@
                                         Lihat Detail
                                     </span>
 
-                                    <x-icon name="arrow_forward" class="h-4 w-4 shrink-0" />
+                                    <x-icon name="arrow_forward" size="14" class="shrink-0" />
                                 </a>
                             </div>
                         </td>
