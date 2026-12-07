@@ -546,19 +546,19 @@
                                         #{{ $item->id_laporan }}
                                     </span>
 
-                                    {{-- Bukti foto di sebelah kanan --}}
-                                    @if ($fotoUtama)
-                                        <img
-                                            src="{{ $fotoUtama->url }}"
-                                            alt="Bukti foto laporan {{ $item->id_laporan }}"
-                                            class="h-10 w-10 shrink-0 rounded-lg border border-line object-cover"
-                                            loading="lazy"
-                                        />
-                                    @else
-                                        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-soft">
-                                            <x-icon name="image" class="h-4 w-4 text-muted" />
-                                        </div>
-                                    @endif
+                                        {{-- Bukti foto di sebelah kanan --}}
+                                        @if ($fotoUtama)
+                                            <img
+                                                src="{{ $fotoUtama->url }}"
+                                                alt="Bukti foto laporan {{ $item->id_laporan }}"
+                                                class="h-10 w-10 shrink-0 rounded-lg border border-line object-cover"
+                                                loading="lazy"
+                                            />
+                                        @else
+                                            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-soft">
+                                                <x-icon name="image" class="h-4 w-4 text-muted" />
+                                            </div>
+                                        @endif
                                 </div>
                             </td>
 
