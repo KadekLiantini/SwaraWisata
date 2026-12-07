@@ -418,10 +418,10 @@
                                 <td class="px-2 py-3 text-center">
                                     @if ((int) $item->laporan_count > 0)
                                         <span
-                                            class="inline-flex items-center justify-center gap-1 rounded-full bg-peach px-2 py-1 text-[10px] font-semibold text-secondary-ink"
+                                            class="inline-flex items-center justify-center gap-1 rounded-full bg-soft-blue px-2 py-1 text-[10px] font-semibold text-primary"
                                             title="{{ (int) $item->laporan_count }} laporan aktif"
                                         >
-                                            <x-icon name="warning" size="13" />
+                                            <x-icon name="assignment" size="13" />
                                             {{ (int) $item->laporan_count }}
                                         </span>
                                     @else
@@ -429,7 +429,7 @@
                                             class="inline-flex items-center justify-center gap-1 rounded-full bg-soft-blue px-2 py-1 text-[10px] font-semibold text-primary"
                                             title="Tidak ada laporan aktif"
                                         >
-                                            <x-icon name="check_circle" size="13" />
+                                            <x-icon name="assignment" size="13" />
                                             0
                                         </span>
                                     @endif
@@ -467,12 +467,12 @@
                                             @if ($item->is_active)
                                                 <button
                                                     type="submit"
-                                                    title="Nonaktifkan destinasi {{ $item->nama }}" aria-label="Nonaktifkan destinasi {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-danger-soft text-danger transition hover:bg-danger hover:text-white"><x-icon name="toggle_off" size="20" />
+                                                    title="Nonaktifkan destinasi {{ $item->nama }}" aria-label="Nonaktifkan destinasi {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-mint text-primary transition hover:bg-primary hover:text-white"><x-icon name="toggle_on" size="20" />
                                                 </button>
                                             @else
                                                 <button
                                                     type="submit"
-                                                    title="Aktifkan destinasi {{ $item->nama }}" aria-label="Aktifkan destinasi {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-primary/15 text-primary transition hover:bg-primary hover:text-white"><x-icon name="toggle_on" size="20" />
+                                                    title="Aktifkan destinasi {{ $item->nama }}" aria-label="Aktifkan destinasi {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg bg-danger-soft text-danger transition hover:bg-danger hover:text-white"><x-icon name="toggle_off" size="20" />
                                                 </button>
                                             @endif
                                         </form>
