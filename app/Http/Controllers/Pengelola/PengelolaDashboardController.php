@@ -89,8 +89,8 @@ class PengelolaDashboardController extends Controller
                 ])
                 ->count();
 
-            // Ambil kategori kerusakan dengan pagination.
-            $kategoriTeratas = KategoriKerusakan::query()
+            // Siapkan query kategori kerusakan pada destinasi pengelola.
+            $queryKategori = KategoriKerusakan::query()
                 ->whereHas('laporan', function ($query) use ($idDestinasi) {
                     $query->where('id_destinasi', $idDestinasi);
                 })
@@ -99,11 +99,17 @@ class PengelolaDashboardController extends Controller
                         $query->where('id_destinasi', $idDestinasi);
                     }
                 ])
-                ->orderByDesc('laporan_count')
+                ->orderByDesc('laporan_count');
+
+            // Hitung jumlah laporan terbesar dari seluruh kategori.
+            $jumlahKategoriTerbesar = (clone $queryKategori)
+                ->get()
+                ->max('laporan_count') ?? 0;
+
+            // Ambil kategori dengan pagination.
+            $kategoriTeratas = $queryKategori
                 ->paginate(5)
                 ->withQueryString();
-
-            $jumlahKategoriTerbesar = $kategoriTeratas->max('laporan_count') ?? 0;
 
             // Siapkan query laporan terbaru.
             $queryLaporanTerbaru = (clone $laporan)
@@ -112,7 +118,6 @@ class PengelolaDashboardController extends Controller
                     'pelapor',
                     'foto',
                 ]);
-
             // Filter pencarian berdasarkan judul atau ID laporan.
             if ($search !== '') {
                 $queryLaporanTerbaru->where(function ($query) use ($search) {
