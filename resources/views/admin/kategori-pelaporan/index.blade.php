@@ -134,7 +134,7 @@
                             <th class="px-3 py-3.5 text-center">No</th>
                             <th class="px-3 py-3.5">Nama Kategori Kerusakan</th>
                             <th class="px-3 py-3.5">Deskripsi Cakupan Fasilitas</th>
-                            <th class="px-2 py-3.5 text-center">Laporan Terkait</th>
+                            <th class="px-2 py-3.5 text-center">Laporan</th>
                             <th class="px-2 py-3.5 text-center">Status</th>
                             <th class="px-2 py-3.5 text-center">Aksi</th>
                         </tr>
@@ -168,10 +168,23 @@
 
                                 {{-- JUMLAH LAPORAN --}}
                                 <td class="px-2 py-4 text-center">
-                                    <span class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-mint px-3 py-2 text-[11px] font-semibold text-primary">
-                                        <x-icon name="confirmation_number" size="14" />
-                                        <span>{{ $item->laporan_count }} Laporan</span>
-                                    </span>
+                                    @if ((int) $item->laporan_count > 0)
+                                        <span
+                                            class="inline-flex items-center justify-center gap-1 rounded-full bg-soft-blue px-2 py-1 text-[10px] font-semibold text-primary"
+                                            title="{{ (int) $item->laporan_count }} laporan terkait"
+                                        >
+                                            <x-icon name="assignment" size="13" />
+                                            {{ (int) $item->laporan_count }}
+                                        </span>
+                                    @else
+                                        <span
+                                            class="inline-flex items-center justify-center gap-1 rounded-full bg-soft-blue px-2 py-1 text-[10px] font-semibold text-primary"
+                                            title="Tidak ada laporan terkait"
+                                        >
+                                            <x-icon name="assignment" size="13" />
+                                            0
+                                        </span>
+                                    @endif
                                 </td>
 
                                 {{-- STATUS --}}
@@ -204,7 +217,7 @@
                                             @csrf
                                             @method('PATCH')
 
-                                            <button type="submit" title="{{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }} kategori {{ $item->nama }}" aria-label="{{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }} kategori {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg transition {{ $item->is_active ? 'bg-danger-soft text-danger hover:bg-danger hover:text-white' : 'bg-primary/15 text-primary hover:bg-primary hover:text-white' }}"><x-icon :name="$item->is_active ? 'toggle_off' : 'toggle_on'" size="20" /></button>
+                                            <button type="submit" title="{{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }} kategori {{ $item->nama }}" aria-label="{{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }} kategori {{ $item->nama }}" class="inline-flex size-9 items-center justify-center rounded-lg transition {{ $item->is_active ? 'bg-mint text-primary hover:bg-primary hover:text-white' : 'bg-danger-soft text-danger hover:bg-danger hover:text-white' }}"><x-icon :name="$item->is_active ? 'toggle_on' : 'toggle_off'" size="20" /></button>
                                         </form>
                                     </div>
                                 </td>
