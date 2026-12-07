@@ -7,7 +7,7 @@
         <div class="mt-6 grid grid-cols-12 gap-6">
             <x-card class="col-span-12 flex flex-col gap-6 lg:col-span-7 lg:col-start-4">
                 <x-alert variant="notice" title="Akses khusus wisatawan">
-                    Halaman ini khusus wisatawan. Akun pengelola dibuat oleh admin.
+                    Halaman ini khusus wisatawan.
                 </x-alert>
 
                 <x-page-header

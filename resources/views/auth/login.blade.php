@@ -3,10 +3,6 @@
     <div class="bg-soft py-2 drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
         <div class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 sm:px-8">
             <x-back-link />
-            <span class="inline-flex items-center gap-1 rounded-full bg-soft-strong px-2 py-1 font-heading text-[11px] leading-[14px] font-bold text-muted">
-                <x-icon name="encrypted" size="14" filled class="text-primary" />
-                Akses Terenkripsi &amp; Otentikasi Terpadu
-            </span>
         </div>
     </div>
 
@@ -36,10 +32,6 @@
             <x-card class="col-span-12 w-full lg:col-span-8 lg:col-start-3 lg:max-w-[729px]">
                 {{-- Judul --}}
                 <div class="flex flex-col gap-[3.2px] pb-6">
-                    <span class="inline-flex w-fit items-center gap-1 rounded-full bg-mint/40 px-2 py-1 font-heading text-[11px] leading-[14px] font-bold text-primary">
-                        <x-icon name="hub" size="14" />
-                        Satu portal akses untuk Wisatawan, Pengelola Destinasi, dan Administrator
-                    </span>
                     <x-page-header
                         class="pt-[4.8px]"
                         title="Masuk ke SwaraWisata"
