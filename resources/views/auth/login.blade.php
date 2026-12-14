@@ -87,8 +87,7 @@
                             <p class="font-heading text-base leading-6 font-semibold text-ink">Catatan Khusus Pengelola Destinasi</p>
                             <p class="text-[15px] leading-[22px] font-semibold text-ink">Pengelola Destinasi Wisata: gunakan username dan password dari admin.</p>
                             <p class="pt-px text-[13px] leading-[21.13px] text-muted">
-                                Tidak tersedia pemulihan mandiri via email. Jika pengelola lupa password atau memerlukan
-                                pembaruan kredensial, hubungi tim dinas atau administrator via WhatsApp resmi Layanan:
+                                Tidak tersedia pemulihan password. Jika pengelola destinasi wisata lupa password, hubungi admin via WhatsApp resmi Layanan:
                                 <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="font-bold hover:text-primary">+62 812-3456-7890</a>.
                             </p>
                         </div>
