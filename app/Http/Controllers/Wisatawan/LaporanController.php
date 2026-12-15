@@ -77,14 +77,8 @@ class LaporanController extends Controller
             $laporanQuery->where('status', $status);
         }
 
-        // Pengurutan laporan
-        $urutan = $request->query('urutan', 'terbaru');
-
-        if ($urutan === 'terlama') {
-            $laporanQuery->orderBy('created_at');
-        } else {
-            $laporanQuery->orderByDesc('created_at');
-        }
+        // Urutkan laporan dari yang terbaru
+        $laporanQuery->orderByDesc('created_at');
 
         $laporan = $laporanQuery->paginate(3)->withQueryString();
 
@@ -136,7 +130,6 @@ class LaporanController extends Controller
             'tuntasDiperbaiki',
             'laporan',
             'status',
-            'urutan',
         ));
     }
 

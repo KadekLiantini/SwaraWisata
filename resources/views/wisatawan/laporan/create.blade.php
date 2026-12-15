@@ -21,7 +21,7 @@
         </nav>
 
         {{-- Hero Destinasi --}}
-        <section class="relative flex min-h-[420px] items-end overflow-hidden rounded-2xl bg-[#334b4b] text-white shadow-xl">
+        <section class="relative flex min-h-[460px] items-end overflow-hidden rounded-2xl bg-[#334b4b] text-white shadow-xl sm:min-h-[420px]">
 
             {{-- Foto dan overlay --}}
             @if ($destinasi->foto)
@@ -42,7 +42,7 @@
                     href="{{ $destinasi->link_maps }}"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 font-heading text-xs font-semibold text-ink shadow-sm transition hover:bg-white"
+                    class="absolute right-4 top-14 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-2 text-[11px] font-heading font-semibold text-ink shadow-sm transition hover:bg-white sm:top-4 sm:px-4 sm:text-xs"
                 >
                     <x-icon name="explore" size="16" />
                     Lihat di Google Maps
@@ -51,7 +51,7 @@
             @endif
 
             {{-- Informasi Destinasi --}}
-            <div class="relative flex w-full flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-end sm:p-10">
+            <div class="relative flex w-full flex-col items-start justify-between gap-5 p-5 sm:gap-6 sm:p-10">
                 <div class="max-w-3xl">
                     <p class="mb-1 flex items-center gap-1.5 text-xs font-medium text-white/90">
                         <x-icon name="location_on" size="16" />
@@ -80,79 +80,79 @@
 
 
         {{-- Statistik Laporan --}}
-        <section class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <section class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
 
             {{-- Total Laporan --}}
-            <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
+            <x-card padding="md">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted">Total Laporan</span>
-                    <span class="flex size-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                        <x-icon name="description" size="19" />
+                    <p class="text-xs font-semibold uppercase text-subtle">TOTAL LAPORAN</p>
+                    <span class="rounded-lg bg-soft p-2 text-primary">
+                        <x-icon name="folder_open" />
                     </span>
                 </div>
-                <p class="mt-3 font-heading text-3xl font-extrabold text-ink">
-                    {{ $totalAduan }}
-                </p>
-                <p class="mt-1 text-xs text-muted">Laporan wisatawan</p>
-            </div>
+                <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
+                    <span class="font-heading text-4xl font-bold text-ink">{{ $totalAduan }}</span>
+                    <span class="mb-1 text-xs text-muted">Laporan</span>
+                </div>
+            </x-card>
 
             {{-- Laporan Dilihat --}}
-            <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
+            <x-card padding="md">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-muted">Dilihat</span>
-                    <span class="flex size-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-                        <x-icon name="schedule" size="19" />
+                    <p class="text-xs font-semibold uppercase text-subtle">DILIHAT</p>
+                    <span class="rounded-lg bg-soft-strong p-2 text-ink">
+                        <x-icon name="visibility" />
                     </span>
                 </div>
-                <p class="mt-3 font-heading text-3xl font-extrabold text-ink">
-                    {{ $menungguTindakan }}
-                </p>
-                <p class="mt-1 text-xs text-muted">Laporan telah dilihat pengelola</p>
-            </div>
+                <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
+                    <span class="font-heading text-4xl font-bold text-ink">{{ $menungguTindakan }}</span>
+                    <span class="mb-1 text-xs text-muted">Laporan telah dilihat pengelola</span>
+                </div>
+            </x-card>
 
             {{-- Laporan Ditindaklanjuti --}}
-            <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
+            <x-card padding="md">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-[#855300]">Ditindaklanjuti</span>
-                    <span class="flex size-9 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
-                        <x-icon name="engineering" size="19" />
+                    <p class="text-xs font-semibold uppercase text-secondary-ink">DITINDAKLANJUTI</p>
+                    <span class="rounded-lg bg-secondary/30 p-2 text-secondary-ink">
+                        <x-icon name="engineering" />
                     </span>
                 </div>
-                <p class="mt-3 font-heading text-3xl font-extrabold text-[#855300]">
-                    {{ $sedangDiproses }}
-                </p>
-                <p class="mt-1 text-xs text-muted">Tim Teknis dalam perbaikan</p>
-            </div>
+                <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
+                    <span class="font-heading text-4xl font-bold text-secondary-ink">{{ $sedangDiproses }}</span>
+                    <span class="mb-1 text-xs text-muted">Sedang ditindaklanjuti</span>
+                </div>
+            </x-card>
 
             {{-- Selesai --}}
-            <div class="rounded-xl border border-black/5 bg-white p-5 shadow-sm">
+            <x-card padding="md">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-[#005F49]">Selesai</span>
-                    <span class="flex size-9 items-center justify-center rounded-lg bg-green-50 text-green-600">
-                        <x-icon name="check_circle" size="19" />
+                    <p class="text-xs font-semibold uppercase text-primary">SELESAI DITANGANI</p>
+                    <span class="rounded-lg bg-mint p-2 text-primary">
+                        <x-icon name="verified" />
                     </span>
                 </div>
-                <p class="mt-3 font-heading text-3xl font-extrabold text-[#005F49]">
-                    {{ $tuntasDiperbaiki }}
-                </p>
-                <p class="mt-1 text-xs text-muted">Kondisi fasilitas pulih</p>
-            </div>
+                <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
+                    <span class="font-heading text-4xl font-bold text-primary">{{ $tuntasDiperbaiki }}</span>
+                    <span class="mb-1 text-xs text-muted">Selesai ditindaklanjuti</span>
+                </div>
+            </x-card>
         </section>
     
         {{-- Konten Utama --}}
         <div class="grid grid-cols-1 items-start gap-8 mt-8 pb-14 lg:grid-cols-12">
 
             {{-- Form Laporan --}}
-            <section id="form-laporan" class="rounded-2xl bg-white p-6 shadow-sm lg:sticky lg:top-24 lg:col-span-5 sm:p-8">
+            <section id="form-laporan" class="rounded-2xl bg-white p-4 shadow-sm sm:p-6 lg:sticky lg:top-24 lg:col-span-5 lg:p-8">
 
                 {{-- Header Form --}}
-                <div class="mb-6 flex items-center gap-3">
+                <div class="mb-6 flex items-start gap-3 sm:items-center">
                     <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
                         <x-icon name="camera_alt" size="24" />
                     </span>
 
                     <div>
-                        <h2 class="font-heading text-xl font-bold text-ink">
+                        <h2 class="font-heading text-lg font-bold text-ink sm:text-xl">
                             Buat Laporan Baru
                         </h2>
                         <p class="text-sm text-muted">
@@ -236,7 +236,7 @@
 
                         <label id="area-upload-foto" 
                             for="foto"
-                            class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-[#b6c6e3] bg-soft p-6 text-center transition hover:bg-soft-strong"
+                            class="flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-dashed border-[#b6c6e3] bg-soft p-4 text-center transition hover:bg-soft-strong sm:p-6"
                         >
                             <x-icon name="cloud_upload" size="24" />
                             <span class="text-sm text-ink">
@@ -288,34 +288,6 @@
                                 Transparansi pemantauan bersama untuk perlindungan ekowisata.
                             </p>
                         </div>
-
-                        {{-- Pengurutan --}}
-                        <form
-                            method="GET"
-                            action="{{ route('laporan.create', $destinasi->id_destinasi) }}"
-                            class="flex shrink-0 items-center gap-2"
-                        >
-                            @if ($status)
-                                <input type="hidden" name="status" value="{{ $status }}">
-                            @endif
-
-                            <label for="urutan" class="text-xs font-medium text-muted">
-                                Urutkan:
-                            </label>
-
-                            <select
-                                id="urutan"
-                                name="urutan"
-                                class="rounded-lg bg-soft px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-primary/20"
-                            >
-                                <option value="terbaru" @selected($urutan === 'terbaru')>
-                                    Terbaru Diajukan
-                                </option>
-                                <option value="terlama" @selected($urutan === 'terlama')>
-                                    Terlama Diajukan
-                                </option>
-                            </select>
-                        </form>
                     </div>
 
                     {{-- Filter Status --}}
@@ -335,7 +307,6 @@
                                 href="{{ route('laporan.create', array_filter([
                                     'destinasi' => $destinasi->id_destinasi,
                                     'status' => $filter['status'],
-                                    'urutan' => $urutan !== 'terbaru' ? $urutan : null,
                                 ], fn ($value) => $value !== null)) }}"
                                 @class([
                                     'inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition',
@@ -352,7 +323,7 @@
                 {{-- Daftar Laporan --}}
                 <div class="mt-5 space-y-4">
                     @forelse ($laporan as $item)
-                        <article class="overflow-hidden rounded-2xl border border-black/5 bg-white p-6 shadow-sm {{ $item->laporan_saya ? 'border-t-4 border-t-[#855300]' : '' }}">
+                        <article class="overflow-hidden rounded-2xl border border-black/5 bg-white p-4 shadow-sm sm:p-6 {{ $item->laporan_saya ? 'border-t-4 border-t-[#855300]' : '' }}">
 
                             {{-- Header: Kategori dan Status --}}
                             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -379,7 +350,7 @@
                             <div class="grid grid-cols-1 gap-5 sm:grid-cols-[232px_minmax(0,1fr)]">
 
                                 {{-- Foto --}}
-                                <div class="relative h-[190px] overflow-hidden rounded-xl bg-soft">
+                                <div class="relative h-[180px] overflow-hidden rounded-xl bg-soft sm:h-[190px]">
                                     @if ($item->foto->isNotEmpty())
                                         <img
                                             src="{{ $item->foto->first()->url }}"
@@ -405,7 +376,7 @@
 
                                 {{-- Informasi --}}
                                 <div class="min-w-0">
-                                    <h3 class="mb-1 font-heading text-xl font-bold leading-7 text-ink">
+                                    <h3 class="mb-1 font-heading text-lg font-bold leading-7 text-ink sm:text-xl">
                                         {{ $item->judul }}
                                     </h3>
 
@@ -429,13 +400,13 @@
                             </div>
                             
                             {{-- Footer: Progres Penanganan --}}
-                            <div class="mt-4 flex items-center justify-between gap-4 text-[13px] font-semibold leading-[18px]
+                            <div class="mt-4 flex flex-col items-start gap-3 text-[13px] font-semibold leading-[18px] sm:flex-row sm:items-center sm:justify-between sm:gap-4
                                 {{ $item->status === 'ditindaklanjuti'
                                     ? 'rounded-lg bg-[#f0f3ff] px-3.5 py-2.5'
                                     : '' }}">
 
                                 {{-- Pesan Progres --}}
-                                <span class="flex min-w-0 items-center gap-1.5
+                                <span class="flex w-full min-w-0 items-start gap-1.5 break-words sm:flex-1
                                     {{ $item->status === 'ditindaklanjuti'
                                         ? 'text-[#653e00]'
                                         : ($item->status === 'dilihat'
@@ -443,13 +414,13 @@
                                             : 'text-[#005f49]') }}">
 
                                     @if ($item->status === 'ditindaklanjuti')
-                                        <x-icon name="build" size="16" />
+                                        <x-icon name="build" size="16" class="shrink-0" />
                                     @elseif ($item->status === 'selesai')
-                                        <x-icon name="check_circle" size="16" />
+                                        <x-icon name="check_circle" size="16" class="shrink-0" />
                                     @elseif ($item->status === 'dilihat')
-                                        <x-icon name="schedule" size="16" />
+                                        <x-icon name="schedule" size="16" class="shrink-0" />
                                     @else
-                                        <x-icon name="schedule" size="16" />
+                                        <x-icon name="schedule" size="16" class="shrink-0" />
                                     @endif
 
                                     {{ $item->pesan_penanganan }}
@@ -457,7 +428,7 @@
 
                                 {{-- Link Detail --}}
                                 <a href="{{ route('laporan.show', $item->id_laporan) }}"
-                                    class="inline-flex shrink-0 items-center gap-1.5 text-[#005f49] transition-transform duration-200 hover:-translate-y-0.5">
+                                    class="inline-flex max-w-full flex-wrap items-center justify-end self-end gap-1.5 text-right text-[#005f49] transition-transform duration-200 hover:-translate-y-0.5 sm:shrink-0">
                                     Lihat Detail & Riwayat Penanganan
                                     <x-icon name="arrow_forward" size="16" />
                                 </a>
