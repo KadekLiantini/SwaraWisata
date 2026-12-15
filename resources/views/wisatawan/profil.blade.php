@@ -80,7 +80,7 @@
             <div class="grid gap-4 sm:grid-cols-2 lg:col-span-8">
                 @foreach ([
                     ['label' => 'Total Laporan Kerusakan', 'angka' => $statistik['total'], 'ikon' => 'folder_open', 'kotak' => 'bg-soft text-primary', 'warna' => 'text-ink', 'ket' => 'Semua aduan terkirim', 'catatan' => '100% Tercatat'],
-                    ['label' => 'Sedang Diproses', 'angka' => $statistik['dilihat'] + $statistik['ditindaklanjuti'], 'ikon' => 'engineering', 'kotak' => 'bg-secondary/30 text-secondary-ink', 'warna' => 'text-secondary-ink', 'ket' => $statistik['dilihat'].' Dilihat + '.$statistik['ditindaklanjuti'].' Ditindaklanjuti', 'catatan' => 'Dalam Antrean'],
+                    ['label' => 'Ditindaklanjuti', 'angka' => $statistik['dilihat'] + $statistik['ditindaklanjuti'], 'ikon' => 'engineering', 'kotak' => 'bg-secondary/30 text-secondary-ink', 'warna' => 'text-secondary-ink', 'ket' => $statistik['dilihat'].' Dilihat + '.$statistik['ditindaklanjuti'].' Ditindaklanjuti', 'catatan' => 'Dalam Antrean'],
                     ['label' => 'Laporan Selesai', 'angka' => $statistik['selesai'], 'ikon' => 'verified', 'kotak' => 'bg-mint text-primary', 'warna' => 'text-primary', 'ket' => 'Fasilitas telah tuntas diperbaiki', 'catatan' => 'Solutif & Teruji'],
                     ['label' => 'Usulan Destinasi Baru', 'angka' => $statistik['pengajuan'], 'ikon' => 'add_location_alt', 'kotak' => 'bg-soft text-[#005e54]', 'warna' => 'text-[#005e54]', 'ket' => 'Tempat wisata yang diusulkan', 'catatan' => $statistik['disetujui'].' Disetujui'],
                 ] as $kartu)        

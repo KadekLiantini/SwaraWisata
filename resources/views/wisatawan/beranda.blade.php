@@ -1,9 +1,9 @@
 <x-layouts.public title="Beranda Wisatawan">
-    <div class="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-10 sm:px-8">
+    <div class="mx-auto w-full max-w-[1440px] space-y-5 px-4 py-6 sm:px-8 sm:py-10">
 
         {{-- Sapaan dan ringkasan laporan --}}
-        <section class="rounded-2xl bg-gradient-to-r from-soft via-soft to-[#d9f3f5] p-6 sm:p-8">
-            <h1 class="font-heading text-3xl font-bold text-ink">
+        <section class="rounded-2xl bg-gradient-to-r from-soft via-soft to-[#d9f3f5] p-4 sm:p-8">
+            <h1 class="font-heading text-2xl font-bold text-ink sm:text-3xl">
                 Halo, {{ $akun->username }}!
             </h1>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
@@ -19,7 +19,7 @@
                             <x-icon name="folder_open" />
                         </span>
                     </div>
-                    <div class="mt-3 flex items-end gap-2">
+                    <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
                         <span class="font-heading text-4xl font-bold text-ink">{{ $totalLaporan }}</span>
                         <span class="mb-1 text-xs text-muted">Laporan</span>
                     </div>
@@ -38,7 +38,7 @@
                             <x-icon name="visibility" />
                         </span>
                     </div>
-                    <div class="mt-3 flex items-end gap-2">
+                    <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
                         <span class="font-heading text-4xl font-bold text-ink">{{ $menungguLaporan }}</span>
                         <span class="mb-1 text-xs text-muted">Dalam antrean</span>
                     </div>
@@ -51,7 +51,7 @@
                             <x-icon name="engineering" />
                         </span>
                     </div>
-                    <div class="mt-3 flex items-end gap-2">
+                    <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
                         <span class="font-heading text-4xl font-bold text-secondary-ink">{{ $ditindaklanjuti }}</span>
                         <span class="mb-1 text-xs text-muted">Sedang ditindaklanjuti</span>
                     </div>
@@ -64,7 +64,7 @@
                             <x-icon name="verified" />
                         </span>
                     </div>
-                    <div class="mt-3 flex items-end gap-2">
+                    <div class="mt-3 flex flex-wrap items-end gap-x-2 gap-y-1">
                         <span class="font-heading text-4xl font-bold text-primary">{{ $selesai }}</span>
                         <span class="mb-1 text-xs text-muted">Selesai Ditindaklanjuti</span>
                     </div>
@@ -73,7 +73,7 @@
         </section>
 
         {{-- Pencarian destinasi: satu baris penuh --}}
-        <section class="rounded-xl bg-white p-5 shadow-sm">
+        <section class="rounded-xl bg-white p-3 shadow-sm sm:p-5">
             <form
                 action="{{ route('wisatawan.beranda') }}"
                 method="GET"
@@ -81,13 +81,13 @@
                 data-live-target="#hasil-destinasi"
             >
                 <div id="pencarian-destinasi" class="scroll-mt-[120px] flex items-center gap-3 rounded-lg border border-soft-strong bg-[#DEE8FF] px-3">
-                    <x-icon name="search" class="text-primary" />
+                    <x-icon name="search" class="shrink-0 text-primary" />
                     <input
                         type="search"
                         name="cari"
                         value="{{ request('cari') }}"
                         placeholder="Cari nama destinasi wisata, cagar budaya, atau pantai..."
-                        class="w-full border-0 bg-transparent py-3 text-sm text-ink outline-none focus:ring-0"
+                        class="min-w-0 w-full border-0 bg-transparent py-3 text-sm text-ink outline-none focus:ring-0"
                     />
                 </div>
 
