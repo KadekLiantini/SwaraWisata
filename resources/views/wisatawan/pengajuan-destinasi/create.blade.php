@@ -374,7 +374,7 @@
                                             <a href="{{ route('laporan.create', $pengajuan->destinasi->id_destinasi) }}"
                                                class="mt-1 inline-flex items-center gap-1 font-semibold text-[#00634d] hover:underline">
                                                 Lihat Detail Destinasi & Lapor Kerusakan
-                                                <x-icon name="arrow-right" class="h-3 w-3" />
+                                                <x-icon name="arrow_right_alt" />
                                             </a>
                                         @elseif ($pengajuan->status === \App\Models\PengajuanDestinasi::DITOLAK)
                                             <p class="rounded bg-red-50 p-2 text-[11px] text-red-700">

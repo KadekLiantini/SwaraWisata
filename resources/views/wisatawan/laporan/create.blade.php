@@ -405,7 +405,7 @@
                                     ? 'rounded-lg bg-[#f0f3ff] px-3.5 py-2.5'
                                     : '' }}">
 
-                                {{-- Pesan Progres --}}
+                                {{-- Pesan Penanganan --}}
                                 <span class="flex w-full min-w-0 items-start gap-1.5 break-words sm:flex-1
                                     {{ $item->status === 'ditindaklanjuti'
                                         ? 'text-[#653e00]'
