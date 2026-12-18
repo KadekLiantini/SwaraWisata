@@ -274,66 +274,59 @@
                     </div>
 
                     {{-- Tindakan terhadap Laporan --}}
-                    <div class="rounded-2xl border border-[#edf0f5] bg-white p-5 shadow-sm">
-                        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                            <h2 class="flex items-center gap-2 font-heading text-lg font-bold text-[#111c2d]">
-                                <x-icon name="gavel" size="20" class="text-[#008568]" />
-                                Tindakan terhadap Laporan
-                            </h2>
+                    @if ($laporanSaya)
+                        <div class="rounded-2xl border border-[#edf0f5] bg-white p-5 shadow-sm">
+                            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                                <h2 class="flex items-center gap-2 font-heading text-lg font-bold text-[#111c2d]">
+                                    <x-icon name="gavel" size="20" class="text-[#008568]" />
+                                    Tindakan terhadap Laporan
+                                </h2>
 
-                            <span class="rounded-md bg-[#dee8ff] px-2.5 py-1 text-xs font-semibold text-[#6e7a74]">
-                                Mode:
-                                {{ ($laporanSaya && $bolehDiubah) ? 'Dapat Diubah' : 'Terkunci' }}
-                            </span>
-                        </div>
+                                <span class="rounded-md bg-[#dee8ff] px-2.5 py-1 text-xs font-semibold text-[#6e7a74]">
+                                    Mode:
+                                    {{ $bolehDiubah ? 'Dapat Diubah' : 'Status ' . $statusLabel . ' (Terkunci)' }}
+                                </span>
+                            </div>
 
-                        <div class="flex flex-wrap gap-2">
-                            <button
-                                id="btn-edit-laporan"
-                                type="button"
-                                @disabled(!($laporanSaya && $bolehDiubah))
-                                class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-90 disabled:cursor-not-allowed disabled:text-[#8d99ac]"
-                            >
-                                @if ($laporanSaya && $bolehDiubah)
-                                    <x-icon name="edit" size="17" />
-                                @else
-                                    <x-icon name="lock" size="17" />
-                                @endif
-                                Edit Laporan
-                            </button>
-
-                            <form
-                                action="{{ route('laporan.destroy', $laporan->id_laporan) }}"
-                                method="POST"
-                                onsubmit="return confirm('Yakin ingin menghapus laporan ini?')"
-                            >
-                                @csrf
-                                @method('DELETE')
-
+                            <div class="flex flex-wrap gap-2">
                                 <button
-                                    type="submit"
+                                    id="btn-edit-laporan"
+                                    type="button"
                                     @disabled(!($laporanSaya && $bolehDiubah))
-                                    class="inline-flex items-center gap-1.5 rounded-lg bg-danger px-3.5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-90 disabled:cursor-not-allowed disabled:text-[#8d99ac]"
+                                    class="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-90 disabled:cursor-not-allowed disabled:text-[#8d99ac]"
                                 >
                                     @if ($laporanSaya && $bolehDiubah)
-                                        <x-icon name="delete" size="17" />
+                                        <x-icon name="edit" size="17" />
                                     @else
                                         <x-icon name="lock" size="17" />
                                     @endif
-                                    Hapus Laporan
+                                    Edit Laporan
                                 </button>
-                            </form>
 
-                            <button
-                                type="button"
-                                onclick="navigator.clipboard.writeText(window.location.href)"
-                                class="inline-flex items-center gap-1.5 rounded-lg bg-[#e7eeff] px-3.5 py-2.5 text-sm font-medium text-[#111c2d] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-90"
-                            >
-                                <x-icon name="share" size="17" />
-                                Salin Tautan Publik
-                            </button>
+                                <form
+                                    action="{{ route('laporan.destroy', $laporan->id_laporan) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus laporan ini?')"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button
+                                        type="submit"
+                                        @disabled(!($laporanSaya && $bolehDiubah))
+                                        class="inline-flex items-center gap-1.5 rounded-lg bg-danger px-3.5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:brightness-90 disabled:cursor-not-allowed disabled:text-[#8d99ac]"
+                                    >
+                                        @if ($laporanSaya && $bolehDiubah)
+                                            <x-icon name="delete" size="17" />
+                                        @else
+                                            <x-icon name="lock" size="17" />
+                                        @endif
+                                        Hapus Laporan
+                                    </button>
+                                </form>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </section>
 
                 {{-- KANAN: Riwayat penanganan --}}

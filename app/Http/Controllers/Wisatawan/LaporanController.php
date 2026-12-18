@@ -104,18 +104,17 @@ class LaporanController extends Controller
             $item->riwayat_terakhir = $item->riwayat->last();
 
             $item->pesan_penanganan = match ($item->status) {
-            'belum_dilihat' => 'Laporan menunggu untuk ditinjau oleh pengelola.',
+                'belum_dilihat' => 'Laporan menunggu untuk ditinjau oleh pengelola.',
 
-            'dilihat' => 'Telah ditinjau pengawas lapangan. Menunggu jadwal penanganan.',
+                'dilihat' => 'Telah ditinjau pengawas lapangan. Menunggu jadwal penanganan.',
 
-            'ditindaklanjuti' => $item->riwayat_terakhir?->deskripsi
-                ?? 'Pengelola sedang menindaklanjuti laporan.',
+                'ditindaklanjuti' => 'Sedang dalam penanganan',
 
-            'selesai' => 'Telah diperbaiki oleh Tim Sarana Pengelola '
-                . ($item->riwayat_terakhir?->pengelola?->username ?? 'pengelola'),
+                'selesai' => 'Telah diperbaiki oleh Tim Sarana Pengelola '
+                    . ($item->riwayat_terakhir?->pengelola?->username ?? 'pengelola'),
 
-            default => '',
-        };
+                default => '',
+            };
 
             return $item;
         });
@@ -499,6 +498,10 @@ class LaporanController extends Controller
                 'id' => $komentar->id_komentar,
                 'isi' => $komentar->isi,
                 'penulis' => $komentar->penulis?->username,
+                'created_at' => $komentar->created_at
+                    ?->locale('id')
+                    ->translatedFormat('j F Y, H:i'),
+                'is_pelapor' => (int) $komentar->id_akun === (int) $laporan->id_akun,
                 'update_url' => route('laporan.komentar.update', [
                     'laporan' => $laporan->id_laporan,
                     'riwayat' => $riwayat->id_riwayat,

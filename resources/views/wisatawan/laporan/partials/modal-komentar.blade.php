@@ -294,6 +294,9 @@
         // Simpan action komentar utama dan mode formulir.
         let actionKomentarUtama = '';
 
+        // Simpan template komentar yang sedang aktif.
+        let templateKomentarAktif = null;
+
         const tombolSubmit = formKomentar.querySelector(
             'button[type="submit"]'
         );
@@ -408,7 +411,7 @@
             const kartu = document.createElement('div');
 
             kartu.dataset.komentarItem = data.id;
-            kartu.className = 'rounded-xl bg-soft p-4';
+            kartu.className = 'rounded-xl border border-line bg-white p-4';
 
             // Header komentar.
             const header = document.createElement('div');
@@ -417,7 +420,7 @@
 
             const identitas = document.createElement('div');
             identitas.className =
-                'flex min-w-0 items-center gap-3';
+                'flex min-w-0 items-start gap-3';
 
             const avatar = document.createElement('div');
             avatar.className =
@@ -433,7 +436,24 @@
             nama.className = 'text-sm font-semibold text-ink';
             nama.textContent = data.penulis || 'Pengguna';
 
-            informasi.appendChild(nama);
+            const labelIdentitas = document.createElement('div');
+            labelIdentitas.className = 'flex flex-wrap items-center gap-2';
+            labelIdentitas.appendChild(nama);
+
+            if (data.is_pelapor) {
+                const badgePelapor = document.createElement('span');
+                badgePelapor.className =
+                    'rounded-full bg-mint/50 px-2 py-0.5 text-[10px] font-semibold text-primary';
+                badgePelapor.textContent = 'Pelapor';
+
+                labelIdentitas.appendChild(badgePelapor);
+            }
+
+            const waktu = document.createElement('p');
+            waktu.className = 'mt-1 text-xs text-subtle';
+            waktu.textContent = `${data.created_at || ''} WITA`;
+
+            informasi.append(labelIdentitas, waktu);
             identitas.append(avatar, informasi);
 
             const nomor = document.createElement('span');
@@ -446,7 +466,7 @@
             const isi = document.createElement('p');
             isi.dataset.komentarIsi = '';
             isi.className =
-                'mt-1 whitespace-pre-line text-sm leading-6 text-muted';
+                'mt-3 whitespace-pre-line text-sm leading-6 text-muted';
             isi.textContent = data.isi;
 
             // Tombol edit dan hapus.
@@ -483,6 +503,8 @@
                 const templateId = this.dataset.komentarTemplate;
                 const templateKomentar = document.getElementById(templateId);
 
+                daftarKomentar.dataset.komentarTemplate = templateId;
+                templateKomentarAktif = templateKomentar;
                 actionKomentarUtama = this.dataset.komentarAction || '';
                 formKomentar.action = actionKomentarUtama;
 
@@ -559,11 +581,29 @@
 
                 const komentarBaru = buatKomentar(data.komentar);
 
+                // Tampilkan komentar baru di modal.
                 if (!daftarKomentar.querySelector('[data-komentar-item]')) {
                     daftarKomentar.replaceChildren();
                 }
 
                 daftarKomentar.appendChild(komentarBaru);
+
+                // Sinkronkan template agar komentar tetap muncul
+                // ketika modal ditutup dan dibuka kembali.
+                if (templateKomentarAktif) {
+                    const templateKosong = templateKomentarAktif.content.querySelector('p');
+
+                    if (
+                        templateKosong &&
+                        templateKosong.textContent.includes('Belum ada komentar')
+                    ) {
+                        templateKosong.remove();
+                    }
+
+                    templateKomentarAktif.content.appendChild(
+                        komentarBaru.cloneNode(true)
+                    );
+                }
 
                 textareaKomentar.value = '';
                 textareaKomentar.placeholder = 'Tulis komentar Anda...';
@@ -688,6 +728,20 @@
 
                         elemenIsi.textContent = data.komentar.isi;
 
+                        const templateAktif = document.getElementById(
+                            daftarKomentar.dataset.komentarTemplate
+                        );
+
+                        const itemTemplate = templateAktif?.content.querySelector(
+                            `[data-komentar-item="${item.dataset.komentarItem}"]`
+                        );
+
+                        const isiTemplate = itemTemplate?.querySelector('[data-komentar-isi]');
+
+                        if (isiTemplate) {
+                            isiTemplate.textContent = data.komentar.isi;
+                        }
+
                         elemenIsi.classList.remove('hidden');
                         editor.remove();
 
@@ -731,6 +785,16 @@
                     );
 
                     item.remove();
+
+                    const templateAktif = document.getElementById(
+                        daftarKomentar.dataset.komentarTemplate
+                    );
+
+                    const itemTemplate = templateAktif?.content.querySelector(
+                        `[data-komentar-item="${item.dataset.komentarItem}"]`
+                    );
+
+                    itemTemplate?.remove();
 
                     // Tampilkan pesan jika komentar utama sudah kosong.
                     if (!daftarKomentar.querySelector('[data-komentar-item]')) {
