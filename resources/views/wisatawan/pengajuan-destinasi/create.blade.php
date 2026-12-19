@@ -23,18 +23,6 @@
                         Admin akan memeriksa pengajuan Anda sebelum tempat wisata ditambahkan ke sistem resmi.
                     </p>
                 </div>
-
-                <div class="flex items-center gap-3 rounded-xl bg-[#eef2ff] px-4 py-3">
-                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#cce5e0] text-[#00634d]">
-                        <x-icon name="add_location_alt" class="h-5 w-5" />
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-semibold uppercase tracking-wide text-gray-500">
-                            Kuota Pengajuan
-                        </p>
-                        <p class="text-sm font-bold text-[#172238]">Maks. 10 / Wilayah</p>
-                    </div>
-                </div>
             </div>
 
             {{-- Informasi dan prosedur --}}
@@ -57,8 +45,8 @@
                         </div>
 
                         <p class="mb-8 text-xs leading-relaxed text-gray-600">
-                            Sebelum mengajukan, pastikan destinasi belum ada di direktori sistem.
-                            Duplikasi pengajuan akan otomatis ditolak saat proses audit kurasi dinas.
+                            Sebelum mengajukan, pastikan destinasi ini belum terdaftar di sistem.
+                            Pengajuan yang sama(duplikat) akan otomatis ditolak saat proses verifikasi oleh admin
                         </p>
 
                         <a href="{{ route('wisatawan.beranda') }}"
@@ -114,9 +102,8 @@
                     <div class="mt-4 flex gap-2 rounded-lg bg-[#e8efff] p-3 text-xs leading-relaxed text-gray-700">
                         <x-icon name="info" class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                         <p>
-                            <strong>Catatan:</strong> Persetujuan dilakukan secara manual oleh admin,
-                            sehingga <u class=" text-amber-700">tidak tersedia notifikasi email otomatis</u>. Harap pantau perkembangan
-                            status verifikasi Anda langsung di halaman ini atau tabel Pengajuan Saya.
+                            <strong>Catatan:</strong> Persetujuan dilakukan secara manual oleh admin. Harap pantau perkembangan
+                            status verifikasi Anda langsung di halaman ini atau tab Pengajuan Saya.
                         </p>
                     </div>
                 </div>
@@ -292,7 +279,7 @@
             </div>
 
             {{-- Riwayat pengajuan --}}
-            <section>
+            <section id="riwayat-pengajuan" class="scroll-mt-24">
                 <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#00634d] text-white">
@@ -381,7 +368,7 @@
                                                 Pengajuan ditolak. Silakan hubungi admin untuk informasi lebih lanjut.
                                             </p>
                                         @else
-                                            <p>Sedang dalam antrean peninjauan oleh tim admin dinas.</p>
+                                            <p>Sedang dalam antrean peninjauan oleh tim admin.</p>
                                         @endif
                                     </td>
                                 </tr>
