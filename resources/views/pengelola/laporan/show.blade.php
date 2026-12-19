@@ -415,7 +415,7 @@
                                             title="Lihat komentar dan berikan tanggapan"
                                             data-buka-komentar-pengelola
                                             data-riwayat-id="{{ $riwayat->id_riwayat }}"
-                                            data-tahap="Tahap: Ditindaklanjuti"
+                                            data-tahap="#{{ $laporan->id_laporan }} · Tahap: Ditindaklanjuti ({{ $laporan->judul }})"
                                             class="inline-flex h-6 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-mint/50 px-1.5 text-primary shadow-sm transition hover:opacity-80 cursor-pointer"
                                         >
                                             <x-icon name="chat" size="13" />
@@ -682,7 +682,7 @@
                                         title="Lihat komentar dan berikan tanggapan"
                                         data-buka-komentar-pengelola
                                         data-riwayat-id="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                        data-tahap="Tahap: Penyelesaian"
+                                        data-tahap="#{{ $laporan->id_laporan }} · Tahap: Penyelesaian ({{ $laporan->judul }})"
                                         class="inline-flex h-6 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md bg-mint/50 px-1.5 text-primary shadow-sm transition hover:opacity-80 cursor-pointer"
                                     >
                                         <x-icon name="chat" size="13" />
@@ -1624,6 +1624,7 @@
 
                 // Simpan komentar yang sedang dipilih.
                 let komentarAktif = null;
+                let templateKomentarAktif = null;
 
                 // Ambil token CSRF.
                 function ambilTokenCsrf() {
@@ -1639,6 +1640,43 @@
                     }
                 }
 
+                function sinkronkanTemplateKomentar() {
+                    if (!templateKomentarAktif || !daftarKomentar) {
+                        return;
+                    }
+
+                    templateKomentarAktif.content.replaceChildren(
+                        ...Array.from(daftarKomentar.childNodes).map(
+                            node => node.cloneNode(true)
+                        )
+                    );
+
+                    const riwayatId = templateKomentarAktif.dataset.komentarRiwayat;
+
+                    const jumlahKomentar =
+                        templateKomentarAktif.content.querySelectorAll('[data-komentar-induk]').length +
+                        templateKomentarAktif.content.querySelectorAll(
+                            '[data-komentar-induk] [data-komentar-item]'
+                        ).length;
+
+                    const elemenJumlah = document.querySelector(
+                        `[data-komentar-jumlah="${riwayatId}"]`
+                    );
+
+                    const elemenLabel = document.querySelector(
+                        `[data-komentar-label="${riwayatId}"]`
+                    );
+
+                    if (elemenJumlah) {
+                        elemenJumlah.textContent = jumlahKomentar;
+                        elemenJumlah.classList.toggle('hidden', jumlahKomentar === 0);
+                    }
+
+                    if (elemenLabel) {
+                        elemenLabel.classList.toggle('hidden', jumlahKomentar > 0);
+                    }
+                }
+
                 // Buka modal dan tampilkan komentar sesuai riwayat.
                 tombolBukaKomentar.forEach(function (tombol) {
                     tombol.addEventListener('click', function () {
@@ -1647,6 +1685,8 @@
                         const templateKomentar = document.querySelector(
                             'template[data-komentar-riwayat="' + riwayatId + '"]'
                         );
+
+                        templateKomentarAktif = templateKomentar;
 
                         if (tahapKomentar) {
                             tahapKomentar.textContent = this.dataset.tahap || '';
@@ -1851,6 +1891,8 @@
                                     elemenIsi.classList.remove('hidden');
                                     editor.remove();
 
+                                    sinkronkanTemplateKomentar();
+
                                 } catch (error) {
                                     alert(error.message);
 
@@ -1912,6 +1954,8 @@
                                 // Hapus tanggapan dari tampilan.
                                 item.remove();
 
+                                sinkronkanTemplateKomentar();
+                                
                                 const daftarBalasan = komentarInduk.querySelector(
                                     '[data-daftar-balasan]'
                                 );
@@ -1945,6 +1989,8 @@
                                     statusBalasan.replaceChildren(tombolBaru);
                                 }
 
+                                sinkronkanTemplateKomentar();
+                                
                                 // Tidak menampilkan notifikasi sukses.
 
                             } catch (error) {
@@ -2078,6 +2124,8 @@
 
                             item.append(identitas, isiBalasan, areaTombol);
                             daftarBalasan.appendChild(item);
+
+                            sinkronkanTemplateKomentar();
 
                             // Perbarui status komentar.
                             const status = document.createElement('span');

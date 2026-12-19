@@ -146,10 +146,6 @@
                             </p>
                         </div>
                     </div>
-
-                    <span class="shrink-0 text-xs text-subtle">
-                        #{{ $komentar->id_komentar }}
-                    </span>
                 </div>
 
                 {{-- Isi komentar utama --}}

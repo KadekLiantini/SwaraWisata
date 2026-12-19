@@ -61,7 +61,7 @@ class PengajuanDestinasiController extends Controller
         ]);
 
         return redirect()
-            ->route('wisatawan.beranda')
+            ->to(route('pengajuan.create') . '#riwayat-pengajuan')
             ->with('success', 'Pengajuan destinasi berhasil dikirim.');
     }
 }
