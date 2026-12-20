@@ -187,35 +187,48 @@ class PengelolaLaporanController extends Controller
     {
         $this->pastikanMilikDestinasi($laporan);
 
-        $validated = $request->validate([
-            'jenis_tindakan' => [
-                'required',
-                'in:tindak_lanjut,penyelesaian',
+        $validator = \Illuminate\Support\Facades\Validator::make(
+            $request->all(),
+            [
+                'jenis_tindakan' => [
+                    'required',
+                    'in:tindak_lanjut,penyelesaian',
+                ],
+                'deskripsi' => [
+                    'required',
+                    'string',
+                    'max:500',
+                ],
+                'foto' => [
+                    'required',
+                    'array',
+                    'min:1',
+                ],
+                'foto.*' => [
+                    'required',
+                    'image',
+                    'mimes:jpg,jpeg,png,webp',
+                    'max:2048',
+                ],
             ],
-            'deskripsi' => [
-                'required',
-                'string',
-                'max:500',
-            ],
-            'foto' => [
-                'required',
-                'array',
-                'min:1',
-            ],
-            'foto.*' => [
-                'required',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:2048',
-            ],
-        ], [
-            'jenis_tindakan.required' => 'Jenis tindakan wajib dipilih.',
-            'deskripsi.required' => 'Deskripsi penanganan wajib diisi.',
-            'foto.required' => 'Foto bukti wajib diunggah.',
-            'foto.min' => 'Minimal unggah satu foto bukti.',
-            'foto.*.image' => 'File bukti harus berupa gambar.',
-            'foto.*.max' => 'Ukuran setiap foto maksimal 2 MB.',
-        ]);
+            [
+                'jenis_tindakan.required' => 'Jenis tindakan wajib dipilih.',
+                'deskripsi.required' => 'Deskripsi penanganan wajib diisi.',
+                'foto.required' => 'Foto bukti wajib diunggah.',
+                'foto.min' => 'Minimal unggah satu foto bukti.',
+                'foto.*.image' => 'File bukti harus berupa gambar.',
+                'foto.*.max' => 'Ukuran setiap foto maksimal 2 MB.',
+            ]
+        );
+
+        if ($validator->fails()) {
+            return redirect()
+                ->to(route('pengelola.laporan.show', $laporan->id_laporan) . '#form-respons')
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $validated = $validator->validated();
 
         $fotoTersimpan = [];
         $fotoLama = [];
@@ -397,7 +410,13 @@ class PengelolaLaporanController extends Controller
             ->all();
 
         DB::transaction(function () use ($laporan, $riwayat) {
+            // Hapus seluruh komentar wisatawan dan balasan pengelola.
+            Komentar::where('id_riwayat', $riwayat->id_riwayat)->delete();
+
+            // Hapus riwayat penanganan.
             $riwayat->delete();
+
+            // Perbarui status laporan.
             $laporan->hitungUlangStatus();
         });
 
@@ -455,6 +474,10 @@ class PengelolaLaporanController extends Controller
         'id' => $balasan->id_komentar,
         'isi' => $balasan->isi,
         'penulis' => $balasan->penulis->username,
+        'created_at' => $balasan->created_at
+        ?->timezone('Asia/Makassar')
+        ->locale('id')
+        ->translatedFormat('j F Y, H:i'),
         'update_url' => route('pengelola.laporan.komentar.balasan.update', [
             $laporan->id_laporan,
             $riwayat->id_riwayat,

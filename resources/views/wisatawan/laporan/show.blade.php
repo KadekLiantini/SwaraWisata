@@ -435,7 +435,7 @@
                                         @if ($riwayatTindakLanjutTerakhir)
                                             <button type="button" data-buka-komentar
                                                 data-komentar-action="{{ route('laporan.komentar.store', ['laporan' => $laporan->id_laporan, 'riwayat' => $riwayatTindakLanjutTerakhir->id_riwayat]) }}"
-                                                data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Ditindaklanjuti ({{ $laporan->judul }})"
+                                                data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Ditindaklanjuti"
                                                 data-komentar-template="komentar-template-{{ $riwayatTindakLanjutTerakhir->id_riwayat }}"
                                                 class="inline-flex items-center gap-1 rounded-md bg-[#ecfbf5] px-2.5 py-1 text-[11px] font-semibold text-[#005f49] transition hover:bg-[#d8f5e9]">
                                                 <x-icon name="chat" size="14" />
@@ -526,7 +526,7 @@
                                         @if ($riwayatPenyelesaian)
                                             <button type="button" data-buka-komentar
                                                 data-komentar-action="{{ route('laporan.komentar.store', ['laporan' => $laporan->id_laporan, 'riwayat' => $riwayatPenyelesaian->id_riwayat]) }}"
-                                                data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Penyelesaian ({{ $laporan->judul }})"
+                                                data-komentar-tahap="#{{ $laporan->id_laporan }} · Tahap: Penyelesaian"
                                                 data-komentar-template="komentar-template-{{ $riwayatPenyelesaian->id_riwayat }}"
                                                 class="inline-flex items-center gap-1 rounded-md bg-[#ecfbf5] px-2.5 py-1 text-[11px] font-semibold text-[#005f49] transition hover:bg-[#d8f5e9]">
                                                 <x-icon name="chat" size="14" />
