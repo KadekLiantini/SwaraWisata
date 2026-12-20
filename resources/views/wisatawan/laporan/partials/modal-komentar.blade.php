@@ -160,7 +160,7 @@
                                 {{-- Tombol edit dan hapus hanya untuk pemilik balasan --}}
                                 @if ((int) $balasan->id_akun === (int) auth()->user()->id_akun)
 
-                                    <div class="mt-1 flex justify-end gap-0">
+                                    <div class="mt-1 flex justify-end gap-2">
 
                                         {{-- Edit --}}
                                         <button
@@ -475,7 +475,7 @@
             function buatAreaAksi(updateUrl, deleteUrl) {
                 const areaAksi = document.createElement('div');
 
-                areaAksi.className = 'mt-1 flex justify-end gap-0';
+                areaAksi.className = 'mt-1 flex justify-end gap-2';
 
                 areaAksi.append(
                     buatTombolAksi('Edit', 'data-edit-komentar', updateUrl),
@@ -785,6 +785,11 @@
                     if (item.querySelector('[data-editor-komentar]')) {
                         return;
                     }
+                    // Ambil wadah tombol Edit dan Hapus.
+                    const areaAksi = tombolEdit.parentElement;
+
+                    // Sembunyikan tombol Edit dan Hapus selama mode edit.
+                    areaAksi.classList.add('hidden');
 
                     const isiAwal = elemenIsi.textContent.trim();
 
@@ -835,10 +840,32 @@
                     elemenIsi.after(editor);
                     elemenIsi.classList.add('hidden');
 
+                   // Scroll setelah editor selesai dirender.
+                    requestAnimationFrame(() => {
+                        const wrapperKomentar = document.getElementById('daftar-komentar-wrapper');
+
+                        if (!wrapperKomentar) return;
+
+                        const posisiEditor = editor.getBoundingClientRect();
+                        const posisiWrapper = wrapperKomentar.getBoundingClientRect();
+
+                        const jarakBawah = posisiEditor.bottom - posisiWrapper.bottom;
+
+                        if (jarakBawah > 0) {
+                            wrapperKomentar.scrollTo({
+                                top: wrapperKomentar.scrollTop + jarakBawah + 24,
+                                behavior: 'smooth'
+                            });
+                        }
+                    });
+
                     // Batalkan perubahan dan kembalikan tampilan awal.
                     tombolBatal.addEventListener('click', function () {
                         elemenIsi.classList.remove('hidden');
+                        areaAksi.classList.remove('hidden');
                         editor.remove();
+                    
+                    
                     });
 
                     // Simpan perubahan komentar.
@@ -895,6 +922,7 @@
 
                             // Tutup editor setelah berhasil.
                             elemenIsi.classList.remove('hidden');
+                            areaAksi.classList.remove('hidden');
                             editor.remove();
 
                         } catch (error) {

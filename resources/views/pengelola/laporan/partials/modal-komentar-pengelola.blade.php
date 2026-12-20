@@ -497,6 +497,9 @@
                     if (item.querySelector('[data-editor-komentar]')) {
                         return;
                     }
+                    // Sembunyikan tombol Edit dan Hapus selama mode edit.
+                    const areaAksi = tombolEdit.parentElement;
+                    areaAksi.classList.add('hidden');
 
                     const isiAwal = elemenIsi.textContent.trim();
 
@@ -531,12 +534,45 @@
 
                     elemenIsi.after(editor);
                     elemenIsi.classList.add('hidden');
+                    // Scroll otomatis agar tombol Batal dan Simpan terlihat.
+                    requestAnimationFrame(() => {
+                        let containerScroll = daftarKomentar.parentElement;
+
+                        while (
+                            containerScroll &&
+                            containerScroll !== modalKomentar &&
+                            containerScroll.scrollHeight <= containerScroll.clientHeight
+                        ) {
+                            containerScroll = containerScroll.parentElement;
+                        }
+
+                        if (
+                            containerScroll &&
+                            containerScroll !== modalKomentar &&
+                            containerScroll.scrollHeight > containerScroll.clientHeight
+                        ) {
+                            const posisiEditor = editor.getBoundingClientRect();
+                            const posisiContainer = containerScroll.getBoundingClientRect();
+
+                            const jarakBawah =
+                                posisiEditor.bottom - (posisiContainer.bottom - 16);
+
+                            if (jarakBawah > 0) {
+                                containerScroll.scrollBy({
+                                    top: jarakBawah,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }
+                    });
 
                     // Batalkan perubahan.
                     tombolBatal.addEventListener('click', function () {
                         elemenIsi.classList.remove('hidden');
+                        areaAksi.classList.remove('hidden');
                         editor.remove();
                     });
+    
 
                     // Simpan perubahan.
                     tombolSimpan.addEventListener('click', async function () {
@@ -569,8 +605,9 @@
                                 throw new Error(data.message || 'Gagal memperbarui tanggapan.');
                             }
 
-                            elemenIsi.textContent = data.komentar?.isi || isiBaru;
+                           elemenIsi.textContent = data.komentar?.isi || isiBaru;
                             elemenIsi.classList.remove('hidden');
+                            areaAksi.classList.remove('hidden');
                             editor.remove();
 
                             sinkronkanKeTemplate(komentarInduk);

@@ -423,16 +423,12 @@
 
                                                             <span
                                                                 data-komentar-jumlah="{{ $riwayat->id_riwayat }}"
-                                                                class="{{ $riwayat->komentar->count() > 0 ? '' : 'hidden' }} text-[10px] font-bold"
-                                                            >
+                                                                class="text-[11px] font-bold">
                                                                 {{ $riwayat->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
                                                             </span>
-
-                                                            <span
-                                                                data-komentar-label="{{ $riwayat->id_riwayat }}"
-                                                                class="{{ $riwayat->komentar->count() > 0 ? 'hidden' : '' }} text-[10px] font-semibold"
-                                                            >
-                                                                Beri Komentar
+ 
+                                                            <span class="text-[11px] font-semibold">
+                                                                Komentar
                                                             </span>
                                                         </button>
                                                     </div>
@@ -709,16 +705,12 @@
 
                                                     <span
                                                         data-komentar-jumlah="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                                        class="{{ $riwayatPenyelesaian->komentar->count() > 0 ? '' : 'hidden' }} text-[10px] font-bold"
-                                                    >
+                                                        class="text-[11px] font-bold">
                                                         {{ $riwayatPenyelesaian->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
                                                     </span>
 
-                                                    <span
-                                                        data-komentar-label="{{ $riwayatPenyelesaian->id_riwayat }}"
-                                                        class="{{ $riwayatPenyelesaian->komentar->count() > 0 ? 'hidden' : '' }} text-[10px] font-semibold"
-                                                    >
-                                                        Beri Komentar
+                                                    <span class="text-[11px] font-semibold">
+                                                        Komentar
                                                     </span>
                                                 </button>
                                             </div>
