@@ -1953,8 +1953,6 @@
 
                                 // Hapus tanggapan dari tampilan.
                                 item.remove();
-
-                                sinkronkanTemplateKomentar();
                                 
                                 const daftarBalasan = komentarInduk.querySelector(
                                     '[data-daftar-balasan]'
