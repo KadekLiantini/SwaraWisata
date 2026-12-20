@@ -439,6 +439,9 @@
                                                 data-komentar-template="komentar-template-{{ $riwayatTindakLanjutTerakhir->id_riwayat }}"
                                                 class="inline-flex items-center gap-1 rounded-md bg-[#ecfbf5] px-2.5 py-1 text-[11px] font-semibold text-[#005f49] transition hover:bg-[#d8f5e9]">
                                                 <x-icon name="chat" size="14" />
+                                                <span data-jumlah-komentar>
+                                                    {{ $riwayatTindakLanjutTerakhir->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
+                                                </span>
                                                 Komentar
                                             </button>
                                         @endif
@@ -527,6 +530,9 @@
                                                 data-komentar-template="komentar-template-{{ $riwayatPenyelesaian->id_riwayat }}"
                                                 class="inline-flex items-center gap-1 rounded-md bg-[#ecfbf5] px-2.5 py-1 text-[11px] font-semibold text-[#005f49] transition hover:bg-[#d8f5e9]">
                                                 <x-icon name="chat" size="14" />
+                                                <span data-jumlah-komentar>
+                                                    {{ $riwayatPenyelesaian->komentar->sum(fn ($komentar) => 1 + $komentar->balasan->count()) }}
+                                                </span>
                                                 Komentar
                                             </button>
                                         @endif

@@ -3,18 +3,22 @@
 namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Akun extends Authenticatable
 {
+    use HasFactory;
+
     public const ROLE_WISATAWAN = 'wisatawan';
     public const ROLE_PENGELOLA = 'pengelola';
     public const ROLE_ADMIN = 'admin';
 
+    const CREATED_AT = 'created_at';
     const UPDATED_AT = null;
 
     protected $table = 'akun';
     protected $primaryKey = 'id_akun';
-    protected $fillable = ['username', 'password', 'role', 'id_destinasi'];
+    protected $fillable = ['username', 'password', 'role', 'id_destinasi', 'remember_token', 'created_at']; 
     protected $hidden = ['password', 'remember_token'];
 
     protected function casts(): array

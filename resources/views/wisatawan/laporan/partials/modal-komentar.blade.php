@@ -353,6 +353,25 @@
             let actionKomentarUtama = '';
             let templateKomentarAktif = null;
 
+                    // Perbarui jumlah komentar pada tombol riwayat.
+                    function sinkronkanJumlahKomentar() {
+                        if (!templateKomentarAktif) return;
+
+                        const jumlah = daftarKomentar.querySelectorAll(
+                            '[data-komentar-item]'
+                        ).length;
+
+                        const tombol = document.querySelector(
+                            `[data-komentar-template="${templateKomentarAktif.id}"]`
+                        );
+
+                        const angka = tombol?.querySelector('[data-jumlah-komentar]');
+
+                        if (angka) {
+                            angka.textContent = jumlah;
+                        }
+                    }
+
             // Tombol submit formulir komentar.
             const tombolSubmit = formKomentar.querySelector(
                 'button[type="submit"]'
@@ -708,7 +727,7 @@
                             komentarBaru.cloneNode(true)
                         );
                     }
-
+                    sinkronkanJumlahKomentar();
                     // Kosongkan formulir setelah berhasil.
                     textareaKomentar.value = '';
                     textareaKomentar.placeholder = 'Tulis komentar Anda...';
@@ -935,6 +954,7 @@
                         );
 
                         itemTemplate?.remove();
+                        sinkronkanJumlahKomentar();
 
                         // Tampilkan pesan jika daftar komentar sudah kosong.
                         if (!daftarKomentar.querySelector('[data-komentar-item]')) {
