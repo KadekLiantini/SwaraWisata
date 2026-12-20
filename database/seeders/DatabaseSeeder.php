@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             DestinasiSeeder::class,
             AkunSeeder::class,
             LaporanDemoSeeder::class,
+            DataDummySeeder::class,
         ]);
     }
 }

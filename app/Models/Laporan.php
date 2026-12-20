@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Laporan extends Model
 {
+    use HasFactory;
     use SoftDeletes;
 
     public const STATUS_BELUM_DILIHAT   = 'belum_dilihat';
@@ -17,7 +18,17 @@ class Laporan extends Model
 
     protected $table = 'laporan';
     protected $primaryKey = 'id_laporan';
-    protected $fillable = ['id_akun', 'id_destinasi', 'id_kategori_kerusakan', 'judul', 'deskripsi', 'lokasi_spesifik', 'status', 'dilihat_pada'];
+    protected $fillable = [ 
+        'id_akun',
+        'id_destinasi',
+        'id_kategori_kerusakan',
+        'judul',
+        'lokasi_spesifik',
+        'deskripsi',
+        'status',
+        'dilihat_pada',
+        'created_at',
+    ];
     protected $casts = ['dilihat_pada' => 'datetime'];
 
     public function pelapor()           { return $this->belongsTo(Akun::class, 'id_akun', 'id_akun'); }

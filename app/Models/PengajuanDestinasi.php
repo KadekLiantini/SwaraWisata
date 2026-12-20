@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;  
 
 class PengajuanDestinasi extends Model
 {
+    use HasFactory;
     public const MENUNGGU  = 'menunggu_verifikasi';
     public const DISETUJUI = 'disetujui';
     public const DITOLAK   = 'ditolak';
@@ -13,7 +15,16 @@ class PengajuanDestinasi extends Model
     const UPDATED_AT = null;
     protected $table = 'pengajuan_destinasi';
     protected $primaryKey = 'id_pengajuan';
-    protected $fillable = ['id_akun', 'id_verifikator', 'id_kecamatan', 'id_kategori_wisata', 'id_destinasi', 'nama_lokasi', 'link_maps', 'status', 'diverifikasi_pada'];
+    protected $fillable = [
+        'id_akun',
+        'id_kecamatan',
+        'id_kategori_wisata',
+        'nama_lokasi',
+        'link_maps',
+        'status',
+        'diverifikasi_pada',
+        'created_at',
+    ];    
     protected $casts = ['diverifikasi_pada' => 'datetime'];
 
     public function pengaju()        { return $this->belongsTo(Akun::class, 'id_akun', 'id_akun'); }
