@@ -827,6 +827,18 @@
 
                     daftarBalasan.appendChild(item);
 
+                    // Scroll otomatis ke tanggapan terbaru setelah berhasil dikirim.
+                    requestAnimationFrame(() => {
+                        const wrapperKomentar = daftarKomentar.parentElement;
+
+                        if (!wrapperKomentar) return;
+
+                        wrapperKomentar.scrollTo({
+                            top: wrapperKomentar.scrollHeight,
+                            behavior: 'smooth'
+                        });
+                    });
+
                     // Perbarui status komentar.
                     const status = document.createElement('span');
                     status.className =

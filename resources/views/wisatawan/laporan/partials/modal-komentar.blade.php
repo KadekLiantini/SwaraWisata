@@ -82,7 +82,12 @@
                     >{{ $komentar->isi }}</p>
 
                     {{-- Tombol edit dan hapus hanya untuk pemilik komentar --}}
-                    @if ((int) $komentar->id_akun === (int) auth()->user()->id_akun)
+                        @if (
+                            (int) $komentar->id_akun === (int) auth()->user()->id_akun &&
+                            !$komentar->balasan->contains(
+                                fn ($balasan) => $balasan->penulis?->role === \App\Models\Akun::ROLE_PENGELOLA
+                            )
+                        )                        
                         <div class="mt-1 flex justify-end gap-2">
 
                             {{-- Edit --}}
@@ -709,6 +714,18 @@
 
                     // Tambahkan komentar baru ke modal.
                     daftarKomentar.appendChild(komentarBaru);
+
+                    // Scroll otomatis ke komentar terbaru setelah berhasil dikirim.
+                    requestAnimationFrame(() => {
+                        const wrapperKomentar = document.getElementById('daftar-komentar-wrapper');
+
+                        if (!wrapperKomentar) return;
+
+                        wrapperKomentar.scrollTo({
+                            top: wrapperKomentar.scrollHeight,
+                            behavior: 'smooth'
+                        });
+                    });
 
                     // Sinkronkan template agar perubahan tetap tampil
                     // ketika modal dibuka kembali.
