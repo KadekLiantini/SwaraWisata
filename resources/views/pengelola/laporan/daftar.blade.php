@@ -1,9 +1,8 @@
-
 <x-layouts.pengelola title="Daftar Pelaporan">
     <div class="space-y-6">
 
         {{-- Header halaman --}}
-        <div class="flex flex-col justify-between gap-3 xl:flex-row xl:items-center">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
                 <h1 class="text-xl font-bold text-ink">
                     Daftar Laporan Kerusakan Destinasi
@@ -14,7 +13,7 @@
             </div>
 
             <a href="{{ route('pengelola.info') }}"
-                class="inline-flex items-center justify-center gap-2 rounded-lg border border-none bg-soft-strong px-3.5 py-2 text-sm font-semibold text-ink hover:bg-soft-blue">
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-none bg-soft-strong px-3.5 py-2 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-soft-blue sm:w-auto">
                 <img src="{{ asset('images/icon-buku.svg') }}" alt="" aria-hidden="true" class="h-4 w-4">
                 Panduan Penanganan
             </a>
@@ -114,7 +113,7 @@
         id="filter-laporan"
         action="{{ route('pengelola.laporan.index') }}"
         method="GET"
-        class="mt-3 flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between">
+        class="mt-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
 
         {{-- Pencarian judul, ID, atau pelapor --}}
         <div class="relative w-full sm:max-w-[360px]">
@@ -134,10 +133,10 @@
         </div>
 
         {{-- Dropdown filter --}}
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
 
             {{-- Filter status --}}
-            <div class="relative min-w-[155px]">
+            <div class="relative min-w-0 w-full sm:w-auto sm:min-w-[155px]">
                 <select
                    name="status"
                     onchange="this.form.requestSubmit()"
@@ -165,7 +164,7 @@
             </div>
 
             {{-- Filter kategori --}}
-            <div class="relative min-w-[155px]">
+            <div class="relative min-w-0 w-full sm:w-auto sm:min-w-[155px]">
                 <select
                     name="kategori"
                     onchange="this.form.requestSubmit()"
@@ -190,7 +189,7 @@
             </div>
 
             {{-- Pengurutan --}}
-            <div class="relative min-w-[115px]">
+            <div class="relative min-w-0 w-full sm:w-auto sm:min-w-[115px]">
                 <select
                     name="sort"
                     onchange="this.form.requestSubmit()"
@@ -329,6 +328,10 @@
 
                         $username = $item->pelapor?->username ?? 'Tidak diketahui';
 
+                        $warnaPelapor = $paletWarna[
+                            abs(crc32((string) data_get($item->pelapor, 'id_akun', 'tanpa-akun'))) % count($paletWarna)
+                        ];
+
                         $inisial = strtoupper(substr($username, 0, 1));
 
                         $lokasiDetail = data_get($item, 'lokasi_spesifik');
@@ -404,7 +407,7 @@
 
                         {{-- Pelapor --}}
                         <td class="whitespace-nowrap px-2 py-2">
-                            <div class="flex items-center gap-2">
+                            <div class="inline-flex items-center gap-2">
                                 @if ($fotoProfil)
                                     <img
                                         src="{{ asset('storage/' . $fotoProfil) }}"
@@ -428,7 +431,7 @@
                             <div class="flex justify-center">
                                 <a
                                     href="{{ route('pengelola.laporan.show', $item->id_laporan) }}"
-                                    class="inline-flex items-center justify-center gap-1 rounded-lg bg-soft px-2 py-1.5 text-[11px] font-semibold leading-tight text-muted transition hover:bg-muted/10"
+                                    class="inline-flex items-center justify-center gap-1 rounded-lg bg-soft px-2 py-1.5 text-[11px] font-semibold leading-tight text-muted transition-colors duration-200 hover:bg-muted/10"
                                 >
                                     <span class="text-left">
                                         Lihat Detail
@@ -464,7 +467,7 @@
     </div>
 
     {{-- Footer jumlah laporan dan pagination --}}
-    <div class="flex flex-col justify-between gap-2 px-2 py-3 xl:flex-row xl:items-center xl:gap-3">
+    <div class="flex flex-row items-center justify-between gap-2 px-2 py-3">
         <p class="text-xs text-muted">
             Menampilkan
             {{ $laporan->firstItem() ?? 0 }}
@@ -476,7 +479,6 @@
         </p>
 
         {{-- Pagination --}}
-        @if ($laporan->lastPage() > 1)
             @php
                 $currentPage = $laporan->currentPage();
                 $lastPage = $laporan->lastPage();
@@ -549,13 +551,10 @@
                 </a>
 
             </nav>
-        @endif
 
     </div>
 
 </x-card>
-
-
     </div>
 </x-layouts.pengelola>
 <script>
@@ -565,14 +564,24 @@
 
         const scrollKey = 'filterLaporanScrollY';
 
-        // Simpan posisi scroll sebelum form melakukan reload
+        // Simpan tujuan scroll setelah filter melakukan reload
         if (form) {
             form.addEventListener('submit', function () {
+                const filterDropdown = document.activeElement;
+
+                if (
+                    filterDropdown &&
+                    ['status', 'kategori', 'sort'].includes(filterDropdown.name)
+                ) {
+                    sessionStorage.setItem(scrollKey, 'pagination');
+                    return;
+                }
+
                 sessionStorage.setItem(scrollKey, window.scrollY);
             });
         }
 
-        // Simpan posisi scroll saat link detail atau pagination diklik
+        // Simpan posisi scroll sebelum link detail atau pagination diklik
         document.addEventListener('click', function (event) {
             const link = event.target.closest(
                 'a[data-simpan-scroll], [data-simpan-scroll] a'
@@ -582,20 +591,38 @@
                 return;
             }
 
+            // Pagination diarahkan ke footer setelah halaman dimuat
+            if (link.closest('nav[aria-label="Pagination"]')) {
+                sessionStorage.setItem(scrollKey, 'pagination');
+                return;
+            }
+
+            // Link detail tetap menggunakan posisi scroll sebelumnya
             sessionStorage.setItem(scrollKey, window.scrollY);
         });
 
-        // Pulihkan posisi scroll setelah halaman dimuat atau dikunjungi kembali
+        // Pulihkan posisi scroll setelah halaman dimuat
         window.addEventListener('pageshow', function () {
             const savedScrollY = sessionStorage.getItem(scrollKey);
 
-            if (savedScrollY !== null) {
-                sessionStorage.removeItem(scrollKey);
+            if (savedScrollY === null) return;
 
-                requestAnimationFrame(function () {
-                    window.scrollTo(0, Number(savedScrollY));
-                });
-            }
+            sessionStorage.removeItem(scrollKey);
+
+            requestAnimationFrame(function () {
+               if (savedScrollY === 'pagination') {
+                    requestAnimationFrame(function () {
+                        window.scrollTo({
+                            top: document.documentElement.scrollHeight,
+                            behavior: 'smooth'
+                        });
+                    });
+
+                    return;
+                }
+
+                window.scrollTo(0, Number(savedScrollY));
+            });
         });
 
         if (!form || !search) return;
