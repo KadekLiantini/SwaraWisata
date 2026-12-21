@@ -124,8 +124,8 @@ class PengelolaLaporanController extends Controller
             $sort === 'terbaru' ? 'desc' : 'asc'
         );
 
-        // Pagination: 6 laporan per halaman
-        $laporan = $query->paginate(6)->withQueryString();
+        // Pagination: 5 laporan per halaman
+        $laporan = $query->paginate(5)->withQueryString();
 
         // Daftar kategori untuk dropdown
         $daftarKategori = KategoriKerusakan::query()
